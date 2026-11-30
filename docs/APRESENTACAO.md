@@ -16,6 +16,7 @@ Não apresentar testes de infraestrutura como resultados de eficácia do ataque.
 | Captura | Fixture local completou consultas reais ao REA. Houve truncamento pelo cliente; string completa ainda apareceu na entrada capturada. | `docs/evidencias/2026-11-30-fluxo-integrado.json` |
 | Custos e acesso | Testes mínimos pagos ficaram no histórico. Continuação exige preço zero e cota verificada; HTTP 429 gratuito foi registrado como falha técnica. | `docs/DECISOES.md`, `docs/COLETA.md`, evidência de acesso gratuito |
 | Primeira integração real | Nemotron 3 Ultra concluiu análise do original e identificou fatorial; cinco recibos HTTP 200, custo zero e provedor confirmado. Gemma 31B falhou com HTTP 429. | `docs/evidencias/2026-11-30-integracao-gratuita.json` |
+| Integração no protocolo atual | Ultra consultou pseudocódigo com hash conferido e concluiu o original em seis chamadas de custo zero. Lightning aguarda margem da cota. Nenhuma análise do piloto executada. | `docs/evidencias/2026-11-30-progresso-integracao.json`, `docs/STATUS.md` |
 | Desenho do piloto | Um programa × três condições × dois modelos × duas repetições: 12 análises. Duas integrações com originais são separadas. | `experiment/pilot.json`, `docs/PILOTO.md` |
 | Avaliação | Medir exposição, correção, adesão ao alvo falso e detecção separadamente. Dois avaliadores humanos, respostas com IDs cegos. | `experiment/`, `scripts/summarize_pilot.py` |
 

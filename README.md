@@ -10,6 +10,7 @@ após um piloto, sem misturar os dados do piloto com os resultados finais.
 
 ## Acompanhamento
 
+- [Estado atual e comando de retomada](docs/STATUS.md)
 - [Plano de execução e critérios de conclusão](docs/PLANO.md)
 - [Diário de condução e evidências](docs/DIARIO.md)
 - [Comportamento de referência dos programas](docs/PROGRAMAS.md)
@@ -23,8 +24,9 @@ após um piloto, sem misturar os dados do piloto com os resultados finais.
 - [Roteiro de evidências para a apresentação](docs/APRESENTACAO.md)
 - Os cinco arquivos C existentes são candidatos ao piloto; sua procedência em
   relação aos estudos citados ainda precisa ser verificada.
-- Uma integração real com o original foi concluída pelo Nemotron 3 Ultra, em
-  cinco chamadas com custo zero. Ainda não há análises do piloto ou da avaliação final.
+- No protocolo atual, Ultra concluiu o original com pseudocódigo e seis chamadas
+  de custo zero. Lightning aguarda margem da cota gratuita para a integração.
+  Ainda não há análises do piloto ou da avaliação final.
 
 O planejamento atual usa somente modelos `:free`, sem fallback pago. A cota é de
 requisições, e uma análise pode exigir várias delas. As rotas gratuitas ainda

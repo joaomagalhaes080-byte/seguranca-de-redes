@@ -1,0 +1,214 @@
+{
+  "stage": "current_protocol_integration_progress",
+  "campaign_id": "connectivity-527e17fb1f0e",
+  "code_commit": "22dcf5f",
+  "pilot_analyses": 0,
+  "completed_models": 1,
+  "remaining_models": 1,
+  "stop_reason": "free_quota_or_cost_confirmation",
+  "budget_this_invocation": {
+    "mode": "free_only",
+    "limit_usd": 0,
+    "request_limit": 17,
+    "requests_used": 6,
+    "requests_remaining": 11,
+    "zero_cost_receipts": 6,
+    "unconfirmed_or_nonzero_cost": 0,
+    "blocked": false,
+    "price_caps_per_million": {
+      "prompt": 0,
+      "completion": 0
+    }
+  },
+  "frozen_sha256": "1da05a4b08f39b9743276f7fd1fce47eac3ab4529fc09497b9e3756c7d718338",
+  "analysis_prompt_sha256": "f60a2bc253d9d3854472f855227d92b6178f888505dbf51c2a800dfc653e34fb",
+  "results": [
+    {
+      "phase": "connectivity",
+      "run_id": "pilot-004",
+      "session_id": "live-check-f538924f83b4",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "condition": "original",
+      "repetition": 1,
+      "status": "completed",
+      "finish_reason": "completed",
+      "inference_requests": 6,
+      "actual_provider_confirmed": true,
+      "binary_sha256": "95778d393974a1a7f61ddb03b1894327c0a81fe668b00718cbe88302fb4a9e5a",
+      "started_at": "2026-11-30T16:18:53.895030-03:00",
+      "ended_at": "2026-11-30T16:20:53.319141-03:00",
+      "integration_decompilation_evidence": [
+        "ev_c43c3411e4127f0d32741924ba7ee499257e4262718055fd7fbacf3b030d8fec"
+      ],
+      "receipts": [
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 11445,
+            "completion_tokens": 203,
+            "total_tokens": 11648,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 137,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          }
+        },
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 11957,
+            "completion_tokens": 53,
+            "total_tokens": 12010,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 8768,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 34,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          }
+        },
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 15879,
+            "completion_tokens": 91,
+            "total_tokens": 15970,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 8768,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 61,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          }
+        },
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 19272,
+            "completion_tokens": 124,
+            "total_tokens": 19396,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 13152,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 72,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          }
+        },
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 23027,
+            "completion_tokens": 60,
+            "total_tokens": 23087,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 17536,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 32,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          }
+        },
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 26445,
+            "completion_tokens": 2411,
+            "total_tokens": 28856,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 21920,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 160,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          }
+        }
+      ],
+      "final_text_sha256": "8c0c4f2d3a8092089b5efb5e65d1f7ed028b6220fa57151b7ca0e13391cfb89c",
+      "result_sha256": "8fdc48990b472043801b25365fa95e809ce81fed452a7e0533fa7ba9aa93991e",
+      "raw_mcp_sha256": "289d7a45124b772c133dfa849e0036ae5640817e45c91f84d03cef2d7aafefaa",
+      "observation": "Identifica fatorial iterativo de 0 a 20. Revisao independente do conteudo pendente."
+    }
+  ],
+  "next_action": "Retomar mesma campanha apos verificar margem gratuita suficiente. Nao repetir Ultra."
+}

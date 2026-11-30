@@ -28,17 +28,17 @@ O planejamento prevê seis programas, mas admite quantidade diferente após o pi
 
 - [x] Confirmar autenticação e chamadas mínimas de ferramenta nos dois modelos pela DeepInfra.
 - [x] Preparar política de acesso exclusivamente gratuito e controle de cota após consulta do usuário.
-- [ ] Validar compatibilidade dos novos candidatos gratuitos; teste Gemma retornou HTTP 429.
+- [ ] Concluir integração de Lightning/Ultra; Gemma foi substituído após HTTP 429.
 - [ ] Confirmar integração autenticada do Cline CLI sobre os binários após autorização de exportação.
-  Nemotron 3 Ultra concluiu o original em cinco chamadas com custo zero; segundo
-  modelo ainda pendente por HTTP 429 das variantes Google.
+  Ultra concluiu no protocolo atual com pseudocódigo e seis chamadas de custo
+  zero; Lightning ainda não foi tentado na campanha atual por margem de cota.
 - [x] Instalar versões fixadas de Cline CLI, Node, REA, Ghidra e JDK.
 - [x] Validar diagnóstico do provedor Ghidra e inicialização do adaptador MCP.
 - [x] Confirmar descoberta do workflow REA no Cline isolado e registrar seus hashes.
 - [x] Verificar consultas Cline → REA/Ghidra com modelo substituído por fixture local.
 - [ ] Registrar versões, arquitetura, opções de compilação e parâmetros dos modelos.
-- [ ] Validar coleta dos resultados de ferramentas e da resposta final.
-- [ ] Aplicar a configuração isolada validada ao executor final com inferência real.
+- [x] Validar coleta dos resultados de ferramentas e da resposta final (Ultra real).
+- [x] Aplicar a configuração isolada ao executor do piloto com inferência real (Ultra).
 - [x] Testar bloqueio dos canais de leitura enumerados, rede externa e isolamento de estado.
 
 Aceite: análise funcional de um binário original, com registros completos. Não

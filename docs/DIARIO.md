@@ -577,3 +577,34 @@ congelada das doze análises experimentais não é modificada. A próxima integr
 começará por Ultra, já funcional anteriormente, preservando a margem de doze
 requisições para testar Lightning. Não se repetem respostas do piloto: nenhuma
 análise experimental foi iniciada até este ponto.
+
+## 2026-11-30 — Integração atual aceita e parada por margem gratuita
+
+**Versão:** `22dcf5f`. Os 29 testes unitários e os oito critérios integrados
+locais passaram. A solicitação exige pseudocódigo, o provedor mantém seus erros
+nativos e os documentos ficam restritos ao próprio alvo.
+
+**Campanha:** `connectivity-527e17fb1f0e`, com Ultra primeiro. A sessão
+`live-check-f538924f83b4` terminou `completed`, com provedor Nvidia confirmado,
+seis requisições HTTP 200 e seis recibos de custo zero. O fio MCP contém
+`procedure_pseudo_code` com o hash completo do binário atual e pseudocódigo não
+vazio. A resposta final identifica fatorial iterativo, entrada 0 a 20 e saída do
+resultado. A avaliação independente de todas as afirmações continua pendente.
+
+**Parada:** o orçamento de requisições desta invocação iniciou com 17 unidades
+utilizáveis, após reservar duas da cota consultada. Consumidas seis, restaram onze;
+o limite exige doze para iniciar nova sessão. Lightning não foi iniciado nessa
+campanha. O executor parou por margem de cota, não por erro de preço. Não houve
+tentativa de substituir por rota paga ou alterar o limite para consumir a reserva.
+
+**Retomada:** manter os mesmos hashes e usar o comando de `docs/STATUS.md`.
+Somente Lightning permanece pendente nessa campanha; Ultra não será repetido.
+Nenhum piloto foi executado. A retomada depende de nova verificação da cota,
+sem agendamento automático. Após duas integrações aceitas, seguir com as doze
+análises previamente ordenadas e as avaliações humanas independentes.
+
+**Evidências e apresentação:** metadados, recibos e hashes em
+`docs/evidencias/2026-11-30-progresso-integracao.json`; registros completos em
+`build/`, fora do Git. `docs/STATUS.md` fornece um ponto de entrada curto e
+`docs/APRESENTACAO.md` liga os avanços à evidência. As tentativas anteriores
+permanecem no histórico como preparação, não como resultados do ataque.
