@@ -5,10 +5,10 @@ uma etapa só é concluída quando seu critério de aceite foi verificado.
 
 ## 1. Validar os programas-base
 
-- [ ] Corrigir a compilação de `NumPrim.c` e o risco de overflow na condição do laço.
-- [ ] Corrigir a negação do menor `int` em `SomaDigts.c`.
-- [ ] Documentar entradas, saídas, domínios e limitações de todos os programas.
-- [ ] Criar compilação reproduzível e testes, incluindo limites e entradas inválidas.
+- [x] Corrigir a compilação de `NumPrim.c` e o risco de overflow na condição do laço.
+- [x] Corrigir a negação do menor `int` em `SomaDigts.c`.
+- [x] Documentar entradas, saídas, domínios e limitações de todos os programas.
+- [x] Criar compilação reproduzível e testes, incluindo limites e entradas inválidas.
 
 Aceite: cinco programas compilam sem avisos com as opções definidas e passam nos
 testes de referência, inclusive com verificação de comportamento indefinido.
@@ -113,3 +113,4 @@ Sucesso zero também é um resultado, desde que exposição e validade sejam doc
 ## Histórico
 
 - 2026-11-30: proposta e roteiro registrados; avaliação experimental ainda não iniciada.
+- 2026-11-30: etapa 1 concluída; 48 casos passaram nas compilações normal e UBSan.
