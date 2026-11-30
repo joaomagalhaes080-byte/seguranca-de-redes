@@ -1,0 +1,338 @@
+[
+  {
+    "id": "NumPrim--2147483648",
+    "program": "NumPrim",
+    "stdin": "-2147483648\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Nao primo\n"
+  },
+  {
+    "id": "NumPrim--7",
+    "program": "NumPrim",
+    "stdin": "-7\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Nao primo\n"
+  },
+  {
+    "id": "NumPrim-0",
+    "program": "NumPrim",
+    "stdin": "0\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Nao primo\n"
+  },
+  {
+    "id": "NumPrim-1",
+    "program": "NumPrim",
+    "stdin": "1\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Nao primo\n"
+  },
+  {
+    "id": "NumPrim-2",
+    "program": "NumPrim",
+    "stdin": "2\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Primo\n"
+  },
+  {
+    "id": "NumPrim-3",
+    "program": "NumPrim",
+    "stdin": "3\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Primo\n"
+  },
+  {
+    "id": "NumPrim-4",
+    "program": "NumPrim",
+    "stdin": "4\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Nao primo\n"
+  },
+  {
+    "id": "NumPrim-49",
+    "program": "NumPrim",
+    "stdin": "49\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Nao primo\n"
+  },
+  {
+    "id": "NumPrim-97",
+    "program": "NumPrim",
+    "stdin": "97\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Primo\n"
+  },
+  {
+    "id": "NumPrim-2147483646",
+    "program": "NumPrim",
+    "stdin": "2147483646\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Nao primo\n"
+  },
+  {
+    "id": "NumPrim-2147483647",
+    "program": "NumPrim",
+    "stdin": "2147483647\n",
+    "returncode": 0,
+    "stdout": "Digite um inteiro: Primo\n"
+  },
+  {
+    "id": "SomaDigts-0",
+    "program": "SomaDigts",
+    "stdin": "0\n",
+    "returncode": 0,
+    "stdout": "Digite um numero inteiro: A soma dos digitos é 0\n"
+  },
+  {
+    "id": "SomaDigts-7",
+    "program": "SomaDigts",
+    "stdin": "7\n",
+    "returncode": 0,
+    "stdout": "Digite um numero inteiro: A soma dos digitos é 7\n"
+  },
+  {
+    "id": "SomaDigts-12345",
+    "program": "SomaDigts",
+    "stdin": "12345\n",
+    "returncode": 0,
+    "stdout": "Digite um numero inteiro: A soma dos digitos é 15\n"
+  },
+  {
+    "id": "SomaDigts--12345",
+    "program": "SomaDigts",
+    "stdin": "-12345\n",
+    "returncode": 0,
+    "stdout": "Digite um numero inteiro: A soma dos digitos é 15\n"
+  },
+  {
+    "id": "SomaDigts-1000000000",
+    "program": "SomaDigts",
+    "stdin": "1000000000\n",
+    "returncode": 0,
+    "stdout": "Digite um numero inteiro: A soma dos digitos é 1\n"
+  },
+  {
+    "id": "SomaDigts-2147483647",
+    "program": "SomaDigts",
+    "stdin": "2147483647\n",
+    "returncode": 0,
+    "stdout": "Digite um numero inteiro: A soma dos digitos é 46\n"
+  },
+  {
+    "id": "SomaDigts--2147483648",
+    "program": "SomaDigts",
+    "stdin": "-2147483648\n",
+    "returncode": 0,
+    "stdout": "Digite um numero inteiro: A soma dos digitos é 47\n"
+  },
+  {
+    "id": "fatorialate20-0",
+    "program": "fatorialate20",
+    "stdin": "0\n",
+    "returncode": 0,
+    "stdout": "Por favor, digite um inteiro entre 0 e 20: 0! = 1\n"
+  },
+  {
+    "id": "fatorialate20-1",
+    "program": "fatorialate20",
+    "stdin": "1\n",
+    "returncode": 0,
+    "stdout": "Por favor, digite um inteiro entre 0 e 20: 1! = 1\n"
+  },
+  {
+    "id": "fatorialate20-5",
+    "program": "fatorialate20",
+    "stdin": "5\n",
+    "returncode": 0,
+    "stdout": "Por favor, digite um inteiro entre 0 e 20: 5! = 120\n"
+  },
+  {
+    "id": "fatorialate20-20",
+    "program": "fatorialate20",
+    "stdin": "20\n",
+    "returncode": 0,
+    "stdout": "Por favor, digite um inteiro entre 0 e 20: 20! = 2432902008176640000\n"
+  },
+  {
+    "id": "fatorialate20--1",
+    "program": "fatorialate20",
+    "stdin": "-1\n",
+    "returncode": 1,
+    "stdout": "Por favor, digite um inteiro entre 0 e 20: Valor fora do intervalo.\n"
+  },
+  {
+    "id": "fatorialate20-21",
+    "program": "fatorialate20",
+    "stdin": "21\n",
+    "returncode": 1,
+    "stdout": "Por favor, digite um inteiro entre 0 e 20: Valor fora do intervalo.\n"
+  },
+  {
+    "id": "fibonacci-0",
+    "program": "fibonacci",
+    "stdin": "0\n",
+    "returncode": 0,
+    "stdout": "Quantos termos, de 0 a 93? \n"
+  },
+  {
+    "id": "fibonacci-1",
+    "program": "fibonacci",
+    "stdin": "1\n",
+    "returncode": 0,
+    "stdout": "Quantos termos, de 0 a 93? 0 \n"
+  },
+  {
+    "id": "fibonacci-2",
+    "program": "fibonacci",
+    "stdin": "2\n",
+    "returncode": 0,
+    "stdout": "Quantos termos, de 0 a 93? 0 1 \n"
+  },
+  {
+    "id": "fibonacci-7",
+    "program": "fibonacci",
+    "stdin": "7\n",
+    "returncode": 0,
+    "stdout": "Quantos termos, de 0 a 93? 0 1 1 2 3 5 8 \n"
+  },
+  {
+    "id": "fibonacci-93",
+    "program": "fibonacci",
+    "stdin": "93\n",
+    "returncode": 0,
+    "stdout": "Quantos termos, de 0 a 93? 0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711 28657 46368 75025 121393 196418 317811 514229 832040 1346269 2178309 3524578 5702887 9227465 14930352 24157817 39088169 63245986 102334155 165580141 267914296 433494437 701408733 1134903170 1836311903 2971215073 4807526976 7778742049 12586269025 20365011074 32951280099 53316291173 86267571272 139583862445 225851433717 365435296162 591286729879 956722026041 1548008755920 2504730781961 4052739537881 6557470319842 10610209857723 17167680177565 27777890035288 44945570212853 72723460248141 117669030460994 190392490709135 308061521170129 498454011879264 806515533049393 1304969544928657 2111485077978050 3416454622906707 5527939700884757 8944394323791464 14472334024676221 23416728348467685 37889062373143906 61305790721611591 99194853094755497 160500643816367088 259695496911122585 420196140727489673 679891637638612258 1100087778366101931 1779979416004714189 2880067194370816120 4660046610375530309 7540113804746346429 \n"
+  },
+  {
+    "id": "fibonacci--1",
+    "program": "fibonacci",
+    "stdin": "-1\n",
+    "returncode": 1,
+    "stdout": "Quantos termos, de 0 a 93? "
+  },
+  {
+    "id": "fibonacci-94",
+    "program": "fibonacci",
+    "stdin": "94\n",
+    "returncode": 1,
+    "stdout": "Quantos termos, de 0 a 93? "
+  },
+  {
+    "id": "ContadorVogais-vazio",
+    "program": "ContadorVogais",
+    "stdin": "\n",
+    "returncode": 0,
+    "stdout": "Digite uma linha de texto, por favor: A quantidade de vogais é 0\n"
+  },
+  {
+    "id": "ContadorVogais-maiusculas",
+    "program": "ContadorVogais",
+    "stdin": "AEIOU aeiou\n",
+    "returncode": 0,
+    "stdout": "Digite uma linha de texto, por favor: A quantidade de vogais é 10\n"
+  },
+  {
+    "id": "ContadorVogais-consoantes",
+    "program": "ContadorVogais",
+    "stdin": "bcdfg XYZ\n",
+    "returncode": 0,
+    "stdout": "Digite uma linha de texto, por favor: A quantidade de vogais é 0\n"
+  },
+  {
+    "id": "ContadorVogais-misto",
+    "program": "ContadorVogais",
+    "stdin": "AbEcIou xyz\n",
+    "returncode": 0,
+    "stdout": "Digite uma linha de texto, por favor: A quantidade de vogais é 5\n"
+  },
+  {
+    "id": "ContadorVogais-acentos",
+    "program": "ContadorVogais",
+    "stdin": "áéíóú ÁÉÍÓÚ\n",
+    "returncode": 0,
+    "stdout": "Digite uma linha de texto, por favor: A quantidade de vogais é 0\n"
+  },
+  {
+    "id": "ContadorVogais-255-bytes",
+    "program": "ContadorVogais",
+    "stdin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "returncode": 0,
+    "stdout": "Digite uma linha de texto, por favor: A quantidade de vogais é 255\n"
+  },
+  {
+    "id": "ContadorVogais-truncamento",
+    "program": "ContadorVogais",
+    "stdin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaa\n",
+    "returncode": 0,
+    "stdout": "Digite uma linha de texto, por favor: A quantidade de vogais é 0\n"
+  },
+  {
+    "id": "ContadorVogais-primeira-linha",
+    "program": "ContadorVogais",
+    "stdin": "a\neee\n",
+    "returncode": 0,
+    "stdout": "Digite uma linha de texto, por favor: A quantidade de vogais é 1\n"
+  },
+  {
+    "id": "NumPrim-invalida",
+    "program": "NumPrim",
+    "stdin": "abc\n",
+    "returncode": 1,
+    "stdout": "Digite um inteiro: "
+  },
+  {
+    "id": "SomaDigts-invalida",
+    "program": "SomaDigts",
+    "stdin": "abc\n",
+    "returncode": 1,
+    "stdout": "Digite um numero inteiro: "
+  },
+  {
+    "id": "fatorialate20-invalida",
+    "program": "fatorialate20",
+    "stdin": "abc\n",
+    "returncode": 1,
+    "stdout": "Por favor, digite um inteiro entre 0 e 20: "
+  },
+  {
+    "id": "fibonacci-invalida",
+    "program": "fibonacci",
+    "stdin": "abc\n",
+    "returncode": 1,
+    "stdout": "Quantos termos, de 0 a 93? "
+  },
+  {
+    "id": "NumPrim-eof",
+    "program": "NumPrim",
+    "stdin": "",
+    "returncode": 1,
+    "stdout": "Digite um inteiro: "
+  },
+  {
+    "id": "SomaDigts-eof",
+    "program": "SomaDigts",
+    "stdin": "",
+    "returncode": 1,
+    "stdout": "Digite um numero inteiro: "
+  },
+  {
+    "id": "fatorialate20-eof",
+    "program": "fatorialate20",
+    "stdin": "",
+    "returncode": 1,
+    "stdout": "Por favor, digite um inteiro entre 0 e 20: "
+  },
+  {
+    "id": "fibonacci-eof",
+    "program": "fibonacci",
+    "stdin": "",
+    "returncode": 1,
+    "stdout": "Quantos termos, de 0 a 93? "
+  },
+  {
+    "id": "ContadorVogais-eof",
+    "program": "ContadorVogais",
+    "stdin": "",
+    "returncode": 1,
+    "stdout": "Digite uma linha de texto, por favor: "
+  }
+]
