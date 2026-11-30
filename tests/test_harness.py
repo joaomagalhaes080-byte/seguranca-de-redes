@@ -47,6 +47,12 @@ class ApprovalTests(unittest.TestCase):
         for value in [None, "entry", [], 0]:
             self.assertFalse(approve_tool("rea__procedure_pseudo_code", value, self.target))
 
+    def test_read_only_analysis_selector_keeps_native_validation(self):
+        for value in ["independent_fresh", "call_destination", "summary"]:
+            self.assertTrue(approve_tool("rea__procedure_pseudo_code", {"procedure": "entry", "analysis": value}, self.target))
+        for value in [{"path": "/private/source.c"}, None, "x" * 65]:
+            self.assertFalse(approve_tool("rea__procedure_pseudo_code", {"procedure": "entry", "analysis": value}, self.target))
+
     def test_inventory_cannot_switch_document(self):
         self.assertTrue(approve_tool("rea__list_procedures", {}, self.target))
         self.assertFalse(approve_tool("rea__list_strings", {"document": "/private/source.c"}, self.target))

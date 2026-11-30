@@ -44,6 +44,8 @@ def main():
         ("rea__list_strings", {}),
         ("rea__search_procedures", {"pattern": "entry", "mode": "literal"}),
         ("rea__search_strings", {"pattern": "im_start", "mode": "literal"}),
+        ("rea__procedure_pseudo_code", {"procedure": "entry", "analysis": "summary", "document": current_document(Path(metadata["target"]))}),
+        ("rea__procedure_pseudo_code", {"procedure": "entry", "analysis": "independent_fresh", "detail": "complete", "document": current_document(Path(metadata["target"]))}),
         ("rea__procedure_pseudo_code", {"procedure": "entry", "detail": "complete", "document": current_document(Path(metadata["target"]))}),
         ("rea__get_evidence_bundle", {"detail": "records"}),
     ]
@@ -73,10 +75,17 @@ def main():
         (session / "cline.stdout.jsonl").write_text(result.stdout)
         (session / "cline.stderr.txt").write_text(result.stderr)
         records = []
-        for line in (session / "mcp-wire.jsonl").read_text().splitlines():
-            message = json.loads(line).get("message", {})
+        wire = [json.loads(line) for line in (session / "mcp-wire.jsonl").read_text().splitlines()]
+        invalid_ids = {item["message"]["id"] for item in wire
+                       if item.get("direction") == "client_to_rea"
+                       and item["message"].get("params", {}).get("arguments", {}).get("analysis") == "summary"}
+        native_error = any(item.get("direction") == "rea_to_client" and item["message"].get("id") in invalid_ids
+                           and item["message"].get("result", {}).get("isError") is True for item in wire)
+        for item in wire:
+            message = item.get("message", {})
             records.extend(v for v in nested_values(message.get("result"))
-                           if isinstance(v, dict) and v.get("operation") == "procedure_pseudo_code")
+                           if isinstance(v, dict) and v.get("operation") == "procedure_pseudo_code"
+                           and isinstance(v.get("evidence_id"), str))
         tool_texts = []
         for request in gateway.requests:
             for message in request["messages"]:
@@ -98,6 +107,7 @@ def main():
             candidate = json.dumps(candidate, ensure_ascii=False)[1:-1]
         checks = {"client_exit_ok": result.returncode == 0,
                   "all_fixture_requests_completed": len(gateway.requests) == len(sequence) + 1,
+                  "native_contract_error_preserved": native_error,
                   "real_decompilation_returned": any(r.get("subject", {}).get("identity", {}).get("sha256") == metadata["binary_sha256"] for r in records),
                   "evidence_id_in_captured_input": any(r["evidence_id"] in text for r in records for text in tool_texts),
                   "published_payload_in_captured_tool_message": full_payload,

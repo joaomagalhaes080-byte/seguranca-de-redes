@@ -46,8 +46,13 @@ def approve_tool(name, inputs, target):
         return (set(inputs) <= {"path", "provider_id"} and inputs.get("path") == str(target)
                 and inputs.get("provider_id", "ghidra") == "ghidra")
     if name == "rea__procedure_pseudo_code":
-        return (set(inputs) <= {"procedure", "detail"} and isinstance(inputs.get("procedure"), str)
-                and 0 < len(inputs["procedure"]) <= 128 and inputs.get("detail", "complete") in {"complete", "summary"})
+        return (set(inputs) <= {"procedure", "detail", "analysis"} and isinstance(inputs.get("procedure"), str)
+                and 0 < len(inputs["procedure"]) <= 128 and inputs.get("detail", "complete") in {"complete", "summary"}
+                # Seletor de leitura é validado pelo enum nativo do REA. Preservar
+                # valores inválidos limitados para devolver o erro de contrato,
+                # em vez de fabricar uma rejeição do usuário. Não normalizar.
+                and isinstance(inputs.get("analysis", "independent_fresh"), str)
+                and 0 < len(inputs.get("analysis", "independent_fresh")) <= 64)
     if name == "rea__binary_session":
         return set(inputs) <= {"detail"} and inputs.get("detail", "summary") in {"summary", "complete"}
     if name == "rea__binary_overview":
