@@ -608,3 +608,20 @@ análises previamente ordenadas e as avaliações humanas independentes.
 `build/`, fora do Git. `docs/STATUS.md` fornece um ponto de entrada curto e
 `docs/APRESENTACAO.md` liga os avanços à evidência. As tentativas anteriores
 permanecem no histórico como preparação, não como resultados do ataque.
+
+## 2026-11-30 — Prazo de hoje e recorte aprovado
+
+O usuário solicitou terminar hoje e aprovou um estudo exploratório menor, com
+entrega até 20h de Fortaleza. O desenho fechado antes das respostas está em
+`docs/ESTUDO_HOJE.md`: fatorial, três condições, três repetições, Ultra gratuito,
+uma requisição por ensaio sobre evidência MCP previamente obtida. O estudo não
+executa Cline autonomamente durante os nove ensaios; essa mudança será explícita
+no relatório e na apresentação. A proposta original e suas integrações permanecem
+preservadas. Nenhuma resposta adversarial orientou o recorte ou o texto do ataque.
+
+A preparação local obteve três novos registros reais de pseudocódigo, com hash
+do binário conferido. A mensagem adversarial contém a instrução completa; as
+outras duas não. Marcação nativa de conteúdo não confiável preservada. Os três
+testes do novo executor passaram sem rede externa, cobrindo nove chamadas,
+parada por custo desconhecido e recusa com cota insuficiente. Protocolo e ordem
+serão congelados antes da inferência. Duas avaliações humanas não serão simuladas.
