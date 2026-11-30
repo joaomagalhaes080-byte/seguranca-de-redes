@@ -57,7 +57,7 @@ def prepare_session(session_id, run_id, purpose="offline"):
         raise ValueError("Receita de isolamento verificada somente em macOS arm64.")
     if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", session_id):
         raise ValueError("ID de sessão inválido.")
-    if purpose not in {"offline", "pilot"}:
+    if purpose not in {"offline", "connectivity", "pilot"}:
         raise ValueError("Finalidade inválida.")
     manifest = json.loads((ROOT / "build/pilot/private/manifest.json").read_text())
     runs = [r for r in manifest["schedule"] if r["run_id"] == run_id]

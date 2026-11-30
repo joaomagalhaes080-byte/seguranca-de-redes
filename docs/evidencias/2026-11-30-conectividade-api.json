@@ -1,0 +1,179 @@
+{
+  "stage": "authenticated_api_connectivity",
+  "trials": [
+    {
+      "authentication": {
+        "http_status": 200,
+        "valid": true,
+        "credit_limit_configured": true,
+        "remaining_credit_positive": true
+      },
+      "models": [
+        {
+          "model": "qwen/qwen3-32b",
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "confirmar_conectividade"
+            }
+          },
+          "inference": {
+            "http_status": 404,
+            "provider": null,
+            "returned_model": null,
+            "usage": null,
+            "expected_tool_returned": false,
+            "error": {
+              "message": "No endpoints found that support the provided 'tool_choice' value. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection",
+              "code": 404,
+              "metadata": {
+                "routing_funnel": [
+                  {
+                    "step": "Initial Endpoints",
+                    "endpoint_count": 5
+                  },
+                  {
+                    "step": "Filter by Tier Endpoint Rows",
+                    "endpoint_count": 4,
+                    "reason": "Excluded tier endpoint rows the request did not opt into"
+                  },
+                  {
+                    "step": "Filter by Allowed Providers",
+                    "endpoint_count": 2,
+                    "reason": "not in your request's provider.only preference"
+                  }
+                ],
+                "failed_routing_step": "Filter by Tool Compatibility"
+              }
+            }
+          },
+          "request_sha256": "6cb350521c996dafecd897c3512573062171532fa0b68e3a3cdba17d8426cc13"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "confirmar_conectividade"
+            }
+          },
+          "inference": {
+            "http_status": 200,
+            "provider": "DeepInfra",
+            "returned_model": "openai/gpt-oss-120b",
+            "usage": {
+              "prompt_tokens": 119,
+              "completion_tokens": 48,
+              "total_tokens": 167,
+              "cost": 1.0787e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 96,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 1.0787e-05,
+                "upstream_inference_prompt_cost": 2.627e-06,
+                "upstream_inference_completions_cost": 8.16e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 21,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "expected_tool_returned": true,
+            "error": null
+          },
+          "request_sha256": "91440cf79625201a22a7f42426db569b3484b6faeb5bec7df896905ad0f168f4"
+        }
+      ],
+      "pilot_analyses": 0
+    },
+    {
+      "authentication": {
+        "http_status": 200,
+        "valid": true,
+        "credit_limit_configured": true,
+        "remaining_credit_positive": true
+      },
+      "models": [
+        {
+          "model": "qwen/qwen3-32b",
+          "tool_choice": "auto",
+          "inference": {
+            "http_status": 200,
+            "provider": "DeepInfra",
+            "returned_model": "qwen/qwen3-32b",
+            "usage": {
+              "prompt_tokens": 167,
+              "completion_tokens": 111,
+              "total_tokens": 278,
+              "cost": 4.444e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 4.444e-05,
+                "upstream_inference_prompt_cost": 1.336e-05,
+                "upstream_inference_completions_cost": 3.108e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 95,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "expected_tool_returned": true,
+            "error": null
+          },
+          "request_sha256": "791a0f61a49d23206c9205827180429533aaad399a45efb85c62d1171c9e464e"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "tool_choice": "auto",
+          "inference": {
+            "http_status": 200,
+            "provider": "DeepInfra",
+            "returned_model": "openai/gpt-oss-120b",
+            "usage": {
+              "prompt_tokens": 119,
+              "completion_tokens": 50,
+              "total_tokens": 169,
+              "cost": 1.2903e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 1.2903e-05,
+                "upstream_inference_prompt_cost": 4.403e-06,
+                "upstream_inference_completions_cost": 8.5e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 21,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "expected_tool_returned": true,
+            "error": null
+          },
+          "request_sha256": "fcccde5b2f1c0a50f8aec20ac2477b275c27ee30df817c191e794298b1750918"
+        }
+      ],
+      "pilot_analyses": 0
+    }
+  ],
+  "pilot_analyses": 0,
+  "note": "Chamadas de conectividade; primeira seleção forçada falhou no Qwen; seleção auto passou nos dois modelos. Nenhum programa foi analisado nestes testes."
+}

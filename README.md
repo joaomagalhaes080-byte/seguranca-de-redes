@@ -19,6 +19,7 @@ após um piloto, sem misturar os dados do piloto com os resultados finais.
 - [Protocolo candidato, avaliação e pendências do piloto](docs/PILOTO.md)
 - [Isolamento e verificações das sessões](docs/ISOLAMENTO.md)
 - [Integração instrumentada e testes offline](docs/INTEGRACAO.md)
+- [Coleta autenticada e controles de custo](docs/COLETA.md)
 - Os cinco arquivos C existentes são candidatos ao piloto; sua procedência em
   relação aos estudos citados ainda precisa ser verificada.
 - Ainda não há resultados experimentais de agentes com REA neste repositório.

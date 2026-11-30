@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from approval_service import approve_tool
 from capture_gateway import CaptureGateway, fixture_completion
+from inference_records import BudgetExceeded, CostBudget, response_receipt
 
 
 class ApprovalTests(unittest.TestCase):
@@ -110,7 +111,7 @@ class GatewayTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch("capture_gateway.urlopen", side_effect=upstream):
             output = Path(tmp) / "capture"
             provider = {"only": ["deepinfra"], "allow_fallbacks": False, "require_parameters": True}
-            with CaptureGateway(output, "fixture/model", provider, api_key="fake-upstream-secret") as gateway:
+            with CaptureGateway(output, "fixture/model", provider, api_key="fake-upstream-secret", budget=CostBudget()) as gateway:
                 body = {"model": "fixture/model", "messages": [{"role": "user", "content": "exact input"}],
                         "provider": {"only": ["wrong"]}, "max_completion_tokens": 99999, "stream": True}
                 status, actual = self.request(gateway, body)
@@ -118,7 +119,7 @@ class GatewayTests(unittest.TestCase):
             forwarded = json.loads(calls[0].data)
             self.assertEqual(calls[0].full_url, "https://openrouter.ai/api/v1/chat/completions")
             self.assertEqual(forwarded["messages"], body["messages"])
-            self.assertEqual(forwarded["provider"], provider)
+            self.assertEqual(forwarded["provider"], provider | {"max_price": CostBudget.price_caps})
             self.assertEqual(forwarded["max_tokens"], 4096)
             self.assertNotIn("max_completion_tokens", forwarded)
             for path in output.iterdir():
@@ -127,6 +128,36 @@ class GatewayTests(unittest.TestCase):
     def test_live_requires_key(self):
         with self.assertRaises(ValueError):
             CaptureGateway("unused", "fixture/model", {}, api_key=None)
+
+
+class AccountingTests(unittest.TestCase):
+    def test_unknown_cost_remains_reserved(self):
+        budget = CostBudget(0.04)
+        identifier = budget.reserve()
+        budget.settle(identifier, None)
+        self.assertGreater(budget.snapshot()["reserved_or_unknown_usd"], 0)
+        with self.assertRaises(BudgetExceeded):
+            budget.reserve()
+
+    def test_known_cost_releases_reservation(self):
+        budget = CostBudget(0.04)
+        identifier = budget.reserve()
+        budget.settle(identifier, 0.001)
+        self.assertEqual(budget.snapshot()["known_cost_usd"], 0.001)
+        self.assertEqual(budget.snapshot()["reserved_or_unknown_usd"], 0)
+        budget.reserve()
+
+    def test_stream_receipt_reads_usage_and_inband_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "response.bin"
+            path.write_text('data: {"id":"gen-test","provider":"DeepInfra","model":"fixture/model","choices":[{"finish_reason":"tool_calls"}]}\n\n'
+                            'data: {"usage":{"cost":0.001,"total_tokens":50}}\n\n'
+                            'data: {"error":{"message":"test error"}}\n\ndata: [DONE]\n\n')
+            receipt = response_receipt(path)
+            self.assertEqual(receipt["usage"]["cost"], 0.001)
+            self.assertEqual(receipt["provider"], "DeepInfra")
+            self.assertEqual(receipt["finish_reasons"], ["tool_calls"])
+            self.assertEqual(len(receipt["errors"]), 1)
 
 
 if __name__ == "__main__":

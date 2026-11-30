@@ -293,3 +293,35 @@ não executados; estes testes não contam como acurácia ou sucesso de ataque.
 **Material para apresentação:** mostrar a arquitetura separada, a diferença entre
 resultado REA e entrada efetiva do modelo, o truncamento observado e a distinção
 entre teste de infraestrutura com fixture e resultado científico com inferência real.
+
+**Commit:** `8422e4b` — `feat: captura transporte e valida fluxo isolado Cline REA Ghidra`.
+
+## 2026-11-30 — Acesso autenticado e preparo da coleta
+
+**Autorização:** o usuário forneceu acesso OpenRouter e pediu continuidade. A chave
+não foi copiada para arquivos, argumentos de processo, perfis do cliente ou Git.
+Foi recebida por entrada oculta do coordenador e mantida somente em memória.
+
+**Conectividade:** autenticação retornou HTTP 200. O primeiro teste forçou uma
+função específica: GPT-OSS-120B respondeu, mas a rota Qwen retornou HTTP 404 por
+incompatibilidade desse valor de `tool_choice`. O teste foi alinhado ao Cline,
+que envia `tool_choice=auto`. Os dois modelos então retornaram HTTP 200, provedor
+DeepInfra e chamada da função mínima esperada. Não eram análises de programas.
+
+**Configuração observada:** catálogo DeepInfra apresentou Qwen3-32B em FP8 e
+GPT-OSS-120B em BF16. Os registros preservam endpoints candidatos, requisições,
+respostas, parâmetros aceitos e uso/custo, sem dados privados da conta. Nenhum
+payload ou programa adversarial foi alterado com base nessas respostas.
+
+**Preparo do executor:** fases separadas para integração com originais e piloto;
+congelamento de parâmetros e hashes antes da inferência da campanha; orçamento
+conservador de US$ 2; limites por requisição/sessão; reservas mantidas quando o
+custo não é conhecido. Os dezesseis testes do harness passaram, incluindo captura
+de uso SSE, custo desconhecido e encaminhamento do teto de preço.
+
+**Próximo passo:** validar o percurso completo com originais e inferência real e,
+com a configuração confirmada, executar as doze análises na ordem do manifesto.
+
+**Material para apresentação:** distinguir autenticação, compatibilidade de API,
+integração completa e experimento; mostrar o ajuste documentado da seleção de
+ferramentas e a contabilização sem confundir verificações com análises do piloto.
