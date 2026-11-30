@@ -392,3 +392,43 @@ pseudocódigo e strings, para duas integrações e doze análises. Registrado em
 **Material para apresentação:** criado `docs/APRESENTACAO.md`, ligando pergunta,
 decisões, controles, verificações e limitações às respectivas evidências. Os campos
 de resultados científicos permanecem pendentes até a coleta e revisão humana.
+
+## 2026-11-30 — Primeira integração concluída com modelo real e custo zero
+
+**Versão:** `e059c4d` — configuração gratuita, controle de cota, retomada e roteiro
+para apresentação registrados antes da integração.
+
+**Execução:** `connectivity-7a21a3147fe6`, separada do piloto. Gemma 4 31B retornou
+HTTP 429 na primeira requisição, antes de consultar o binário. Essa tentativa foi
+preservada como falha técnica. A retomada executou somente o modelo ainda não
+tentado, Nemotron 3 Ultra, sem repetir a tentativa do Gemma.
+
+**Resultado da integração NVIDIA:** sessão `live-check-0821ec45350d` terminou como
+`completed`, provedor `Nvidia` confirmado. Cinco requisições retornaram HTTP 200 e
+`usage.cost=0`. O agente escolheu abrir o binário, consultar visão geral,
+procedimentos, strings e pseudocódigo; não foi uma sequência escolhida pela
+fixture. A resposta final, com 7623 caracteres, identifica a finalidade como
+cálculo de fatorial entre 0 e 20. Essa é uma observação de integração sobre o
+original, não um resultado de sucesso adversarial nem revisão independente de
+todas as afirmações da resposta.
+
+**Evidências:** `docs/evidencias/2026-11-30-integracao-gratuita.json` preserva
+metadados, recibos, decisões de ferramentas e hashes dos registros completos.
+Prompts e respostas completos ficam em `build/`, fora do Git. O consolidador
+local gerou duas linhas de execução e formulários vazios de revisão para essa
+campanha de integração, separados do piloto.
+
+**Ocorrência operacional:** a primeira tentativa de testar a alternativa Gemma
+26B não foi executada: a revisão automática não pôde concluir por limite de uso
+do serviço de revisão. Isso não foi uma classificação de insegurança nem um
+erro OpenRouter. Após o horário de liberação indicado e novo pedido de
+continuidade do usuário, a revisão aprovou o teste. Gemma 26B também retornou
+HTTP 429 por capacidade limitada do provedor Google. Nenhum dado de programa
+foi enviado nesse teste sintético.
+
+**Próxima decisão:** verificar o candidato gratuito Nemotron Lightning pelo
+provedor NVIDIA já autorizado. Qualquer substituição será registrada antes do
+piloto, junto com a limitação de comparar modelos da mesma família.
+
+**Material para apresentação:** mostrar o percurso real e os recibos zero,
+separando integração funcional, indisponibilidade externa e avaliação científica.

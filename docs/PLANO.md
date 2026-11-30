@@ -30,6 +30,8 @@ O planejamento prevê seis programas, mas admite quantidade diferente após o pi
 - [x] Preparar política de acesso exclusivamente gratuito e controle de cota após consulta do usuário.
 - [ ] Validar compatibilidade dos novos candidatos gratuitos; teste Gemma retornou HTTP 429.
 - [ ] Confirmar integração autenticada do Cline CLI sobre os binários após autorização de exportação.
+  Nemotron 3 Ultra concluiu o original em cinco chamadas com custo zero; segundo
+  modelo ainda pendente por HTTP 429 das variantes Google.
 - [x] Instalar versões fixadas de Cline CLI, Node, REA, Ghidra e JDK.
 - [x] Validar diagnóstico do provedor Ghidra e inicialização do adaptador MCP.
 - [x] Confirmar descoberta do workflow REA no Cline isolado e registrar seus hashes.

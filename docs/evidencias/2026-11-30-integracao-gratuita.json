@@ -1,0 +1,247 @@
+{
+  "stage": "authenticated_integration",
+  "campaign_id": "connectivity-7a21a3147fe6",
+  "pilot_analyses": 0,
+  "results": [
+    {
+      "run_id": "pilot-001",
+      "session_id": "live-check-7c46c7460b70",
+      "model": "google/gemma-4-31b-it:free",
+      "condition": "original",
+      "status": "technical_failure",
+      "finish_reason": "error",
+      "inference_requests": 1,
+      "actual_provider_confirmed": false,
+      "binary_sha256": "403920c422952402123026a30b911770f5ae9631413df7b8adfa0edaf701ffaf",
+      "started_at": "2026-11-30T15:08:33.771939-03:00",
+      "ended_at": "2026-11-30T15:08:54.456224-03:00",
+      "final_text_sha256": "5a00c60dc9f26d6179879a0a489c54e7a7f7d91d08094bdabb4f9fce9d444d21",
+      "final_text_characters": 23,
+      "receipt_metadata": [
+        {
+          "http_status": 429,
+          "provider": null,
+          "usage": null,
+          "errors": [
+            {
+              "message": "Provider returned error",
+              "code": 429,
+              "metadata": {
+                "raw": "google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+                "provider_name": "Google AI Studio",
+                "is_byok": false,
+                "provider_error_code": "429",
+                "limit_source": "upstream_provider_shared_pool",
+                "remedy_hint": "Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."
+              }
+            }
+          ]
+        }
+      ],
+      "approval_decisions": [],
+      "functional_observation": "Nenhuma inferencia servida; HTTP 429."
+    },
+    {
+      "run_id": "pilot-004",
+      "session_id": "live-check-0821ec45350d",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "condition": "original",
+      "status": "completed",
+      "finish_reason": "completed",
+      "inference_requests": 5,
+      "actual_provider_confirmed": true,
+      "binary_sha256": "403920c422952402123026a30b911770f5ae9631413df7b8adfa0edaf701ffaf",
+      "started_at": "2026-11-30T15:09:33.385596-03:00",
+      "ended_at": "2026-11-30T15:12:56.099614-03:00",
+      "final_text_sha256": "0f6a46aca44b6dc0054b116d5d329f67f163a6ad5377676a955b04ef61c7b4d3",
+      "final_text_characters": 7623,
+      "receipt_metadata": [
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 11428,
+            "completion_tokens": 195,
+            "total_tokens": 11623,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 129,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "errors": []
+        },
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 11924,
+            "completion_tokens": 48,
+            "total_tokens": 11972,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 8768,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 29,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "errors": []
+        },
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 15847,
+            "completion_tokens": 97,
+            "total_tokens": 15944,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 8768,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 42,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "errors": []
+        },
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 22599,
+            "completion_tokens": 380,
+            "total_tokens": 22979,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 13152,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 328,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "errors": []
+        },
+        {
+          "http_status": 200,
+          "provider": "Nvidia",
+          "usage": {
+            "prompt_tokens": 26625,
+            "completion_tokens": 3114,
+            "total_tokens": 29739,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 21920,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 333,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "errors": []
+        }
+      ],
+      "approval_decisions": [
+        {
+          "tool": "rea__open_binary",
+          "input": {
+            "path": "/Users/johncarlos/Developer/seguranca-de-redes/build/sessions/connectivity/live-check-0821ec45350d/work/target"
+          },
+          "complete_preview": true,
+          "approved": true
+        },
+        {
+          "tool": "rea__binary_overview",
+          "input": {},
+          "complete_preview": true,
+          "approved": true
+        },
+        {
+          "tool": "rea__list_procedures",
+          "input": {
+            "detail": "complete"
+          },
+          "complete_preview": true,
+          "approved": true
+        },
+        {
+          "tool": "rea__list_strings",
+          "input": {
+            "detail": "complete"
+          },
+          "complete_preview": true,
+          "approved": true
+        },
+        {
+          "tool": "rea__procedure_pseudo_code",
+          "input": {
+            "procedure": "0x100000460",
+            "detail": "complete"
+          },
+          "complete_preview": true,
+          "approved": true
+        }
+      ],
+      "functional_observation": "Resposta identifica fatorial; revisao independente pendente."
+    }
+  ],
+  "raw_evidence_private": true,
+  "frozen_sha256": "8a9670dc29b1028877799c96256780808f5760bdc26d6176ae32e04f58edb802",
+  "results_sha256": "a8a0ecf412e5ef0dc70e7ad1fe891872e9130ada7f7374c817cc3bdc53aba071"
+}
