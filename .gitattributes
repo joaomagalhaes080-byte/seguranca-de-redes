@@ -1,0 +1,3 @@
+# Documentos gerados devem ser tratados como binários, sem normalização de texto.
+output/pdf/*.pdf binary
+output/*.zip binary
