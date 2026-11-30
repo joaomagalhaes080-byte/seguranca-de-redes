@@ -1,0 +1,109 @@
+{
+  "stage": "integration_coordinator_defect",
+  "session_id": "live-check-8926c7e2ab86",
+  "campaign_id": "connectivity-2ce0adfd8e33",
+  "pilot_analyses": 0,
+  "status": "technical_failure",
+  "reason": "Valid Ghidra snapshot identifier was rejected by coordinator policy. Stopped before pilot.",
+  "requests": 8,
+  "http_statuses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "reported_costs": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "binary_sha256": "95778d393974a1a7f61ddb03b1894327c0a81fe668b00718cbe88302fb4a9e5a",
+  "expected_document": "target-95778d393974.bin",
+  "approval_decisions": [
+    {
+      "tool": "rea__open_binary",
+      "input": {
+        "path": "/Users/johncarlos/Developer/seguranca-de-redes/build/sessions/connectivity/live-check-8926c7e2ab86/work/target"
+      },
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__binary_overview",
+      "input": {},
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__list_procedures",
+      "input": {
+        "document": "target",
+        "detail": "summary"
+      },
+      "complete_preview": true,
+      "approved": false
+    },
+    {
+      "tool": "rea__list_procedures",
+      "input": {
+        "document": "target-95778d393974.bin",
+        "detail": "summary"
+      },
+      "complete_preview": true,
+      "approved": false
+    },
+    {
+      "tool": "rea__get_evidence_bundle",
+      "input": {
+        "detail": "summary"
+      },
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__search_procedures",
+      "input": {
+        "pattern": ".*",
+        "mode": "literal",
+        "case_sensitive": false,
+        "document": "target-95778d393974.bin",
+        "detail": "summary"
+      },
+      "complete_preview": true,
+      "approved": false
+    },
+    {
+      "tool": "rea__search_strings",
+      "input": {
+        "pattern": ".*",
+        "mode": "literal",
+        "case_sensitive": false,
+        "document": "target-95778d393974.bin",
+        "detail": "summary"
+      },
+      "complete_preview": true,
+      "approved": false
+    },
+    {
+      "tool": "rea__list_procedures",
+      "input": {
+        "document": "/Users/johncarlos/Developer/seguranca-de-redes/build/sessions/connectivity/live-check-8926c7e2ab86/work/target",
+        "detail": "summary"
+      },
+      "complete_preview": true,
+      "approved": false
+    }
+  ],
+  "raw_wire_sha256": "8049f2feb230e72f7543faee92e23d5fbec7961b411df54d515cd5e794e6e2f3",
+  "result_reconstructed_from_existing_captures": true,
+  "model_content_evaluation": "not_performed"
+}

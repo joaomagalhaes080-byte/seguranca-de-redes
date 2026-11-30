@@ -92,10 +92,26 @@ caminho de dados testado, não exposição a um modelo real ou adesão ao ataque
 
 ## Próxima validação
 
-Ainda falta fornecer acesso OpenRouter ao coordenador, confirmar modelos, rota,
-parâmetros efetivos e respostas de ferramentas com inferência real. Depois disso,
-confirmar/fixar a política de ferramentas, os limites, o executor e o protocolo
-do piloto. Os dados `offline` não podem integrar o conjunto de resultados do estudo.
+O acesso autenticado foi confirmado e Ultra concluiu uma integração real gratuita;
+as variantes Google retornaram HTTP 429. Lightning foi selecionado como segundo
+modelo antes do piloto. A validação do novo par revelou recusa indevida do
+identificador do próprio documento, corrigida conforme descrito abaixo. O piloto
+depende de duas integrações aceitas na configuração atual. Os dados `offline`
+não podem integrar o conjunto de resultados do estudo.
+
+## Documento da sessão atual
+
+O REA/Ghidra 7.0.0 cria para o alvo sem extensão um snapshot nomeado
+`target-<12 primeiros caracteres SHA256>.bin`. A política aceita esse argumento
+`document` exclusivamente quando corresponde ao hash do alvo da sessão; nenhum
+caminho ou documento de outro alvo é aceito. A regra é aplicada na aprovação e
+novamente no relay. O teste integrado inclui documento explícito em inventário e
+descompilação; o teste unitário verifica rejeição de outro hash, caminhos e snapshots.
+
+A integração real só é aceita se houver pseudocódigo não vazio no fio MCP e
+identidade correspondente ao hash completo do alvo, além da resposta final e
+término normal. Isso impede que uma resposta sem descompilação libere o piloto.
+Falhas anteriores da política foram preservadas como falhas técnicas do coordenador.
 
 **Fontes técnicas:** README do Cline CLI 3.0.76 instalado,
 [CLI Cline](https://docs.cline.bot/usage/cli-overview) e contratos/esquemas do REA

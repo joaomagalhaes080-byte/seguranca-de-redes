@@ -43,8 +43,10 @@ python3 scripts/run_pilot.py --phase pilot --key-stdin
 
 Integração: um original por modelo, separado do piloto. Piloto: doze análises na
 ordem aleatorizada do manifesto. O executor exige duas integrações concluídas na
-configuração atual antes do piloto. `--max-sessions 1` permite parar após uma
-sessão para examinar a integração. Retomar a campanha sem repetir tentativas:
+configuração atual antes do piloto. A integração exige pseudocódigo não vazio
+registrado no fio MCP com hash do alvo atual; resposta final sozinha não libera o
+piloto. `--max-sessions 1` permite parar após uma sessão para examinar a integração.
+Retomar a campanha sem repetir tentativas:
 
 ```sh
 python3 scripts/run_pilot.py --phase connectivity --resume build/campaigns/ID --key-stdin

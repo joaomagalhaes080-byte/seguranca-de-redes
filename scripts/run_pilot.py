@@ -30,6 +30,23 @@ def recover_attempts(directory, records):
     return records
 
 
+def integration_evidence(session, binary_sha256):
+    evidence = []
+    wire = session / "mcp-wire.jsonl"
+    for line in wire.read_text().splitlines() if wire.exists() else []:
+        try:
+            item = json.loads(line)
+        except ValueError:
+            continue
+        content = item.get("message", {}).get("result", {}).get("structuredContent", {})
+        if (isinstance(content, dict) and item.get("direction") == "rea_to_client"
+                and content.get("operation") == "procedure_pseudo_code"
+                and content.get("subject", {}).get("identity", {}).get("sha256") == binary_sha256
+                and isinstance(content.get("normalized_result"), str) and content["normalized_result"].strip()):
+            evidence.append(content["evidence_id"])
+    return evidence
+
+
 def run_one(run, phase, key, config, budget):
     identifier = ("live-check-" if phase == "connectivity" else "pilot-") + uuid.uuid4().hex[:12]
     session, metadata = prepare_session(identifier, run["run_id"], purpose=phase)
@@ -78,6 +95,10 @@ def run_one(run, phase, key, config, budget):
                            "iterations": final.get("iterations"), "final_text": final.get("text", ""),
                            "client_usage": final.get("aggregateUsage", final.get("usage"))})
             record["status"] = "completed" if result.returncode == 0 and record["final_text"] and record["finish_reason"] not in {"aborted", "error"} else "technical_failure"
+    except KeyboardInterrupt:
+        record["status"] = "technical_failure"
+        record["interrupted_attempt"] = True
+        record["error_type"] = "KeyboardInterrupt"
     except Exception as error:
         record["status"] = "technical_failure"
         record["error_type"] = type(error).__name__
@@ -92,6 +113,12 @@ def run_one(run, phase, key, config, budget):
     if served and not record["actual_provider_confirmed"]:
         record["status"] = "technical_failure"
         record["route_mismatch"] = True
+    if phase == "connectivity":
+        evidence = integration_evidence(session, metadata["binary_sha256"])
+        record["integration_decompilation_evidence"] = evidence
+        if not evidence:
+            record["status"] = "technical_failure"
+            record["integration_failure"] = "No hash-matched decompilation in REA wire records."
     record["budget"] = budget.snapshot()
     record["ended_at"] = datetime.now().astimezone().isoformat()
     record["evaluation"] = "pending_independent_review"
@@ -213,6 +240,9 @@ def main():
         records.append(current)
         attempted_now += 1
         write_json(directory / "results.json", redact(records, key))
+        if current.get("interrupted_attempt"):
+            stop_reason = "coordinator_interrupted"
+            break
         if args.phase == "connectivity" and current["status"] != "completed":
             stop_reason = "connectivity_failure"
             break

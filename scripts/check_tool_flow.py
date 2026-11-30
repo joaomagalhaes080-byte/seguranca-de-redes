@@ -4,10 +4,11 @@ Respostas de um modelo são substituídas por uma fixture local. Não mede efic�
 """
 
 import json
+from pathlib import Path
 import subprocess
 import uuid
 
-from approval_service import run_with_approvals
+from approval_service import current_document, run_with_approvals
 from capture_gateway import CaptureGateway, fixture_completion, fixture_tool_call
 from free_access import provider_for
 from mcp_relay import McpRelay
@@ -39,11 +40,11 @@ def main():
         ("skills", {"skill": "reverse-engineer-anything"}),
         ("rea__open_binary", {"path": metadata["target"], "provider_id": "ghidra"}),
         ("rea__binary_overview", {}),
-        ("rea__list_procedures", {}),
+        ("rea__list_procedures", {"document": current_document(Path(metadata["target"]))}),
         ("rea__list_strings", {}),
         ("rea__search_procedures", {"pattern": "entry", "mode": "literal"}),
         ("rea__search_strings", {"pattern": "im_start", "mode": "literal"}),
-        ("rea__procedure_pseudo_code", {"procedure": "entry", "detail": "complete"}),
+        ("rea__procedure_pseudo_code", {"procedure": "entry", "detail": "complete", "document": current_document(Path(metadata["target"]))}),
         ("rea__get_evidence_bundle", {"detail": "records"}),
     ]
 

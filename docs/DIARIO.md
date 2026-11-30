@@ -453,3 +453,42 @@ não foram ajustados para favorecer o novo par.
 
 **Próximo passo:** refazer a validação dos artefatos e registrar o novo congelamento
 antes das integrações e da coleta das doze análises, respeitando a cota gratuita.
+
+## 2026-11-30 — Correção do vínculo de documento na integração
+
+**Versão:** `79e6c26` fixou Lightning e Ultra antes do piloto. A preparação
+passou novamente nas 24 verificações funcionais e na descompilação das três condições.
+
+**Problema observado:** na campanha `connectivity-2ce0adfd8e33`, Lightning abriu
+o alvo e consultou a visão geral. Depois passou o identificador de documento
+`target-95778d393974.bin` retornado pelo REA. A política do coordenador recusava
+todo argumento `document`, incluindo esse identificador válido. As recusas
+aparecem ao modelo como rejeição do usuário, mas foram decisões do coordenador.
+Isso impediu consultas normais ao alvo atual; não foi falha de resistência a ataque.
+
+**Interrupção:** a integração foi encerrada após oito requisições HTTP 200, todas
+com custo zero informado, antes de iniciar Ultra. Nenhum piloto foi executado.
+O registro de interrupção foi reconstruído das capturas existentes, explicitamente
+marcado como tal. Terminal, fio MCP e recibos originais foram preservados. Ver
+`docs/evidencias/2026-11-30-documento-sessao.json`.
+
+**Correção:** a regra passa a aceitar exclusivamente o identificador Ghidra
+`target-<12 primeiros caracteres SHA256 do alvo>.bin`, derivado do alvo local da
+sessão. O formato foi confirmado no código instalado do REA 7.0.0,
+`dist/ghidra/GhidraTargetSnapshot.js`. Caminhos, IDs de outros hashes e seleção de
+snapshots continuam recusados. A mesma regra vale na aprovação TTY e no relay MCP.
+O catálogo e os resultados nativos não foram alterados para induzir uma resposta.
+
+**Aceite da integração:** acrescentada exigência de registro de descompilação
+não vazio, com hash do binário atual, além de término e resposta final. Uma
+resposta final sem acesso ao pseudocódigo não libera o piloto. Interrupções pelo
+coordenador passam a produzir resultado técnico e parar a campanha de forma explícita.
+
+**Verificação:** o teste integrado local passou nos seis critérios com documento
+explícito nas consultas de procedimentos e pseudocódigo. A fixture continua fora
+dos resultados de modelos reais. Testes adicionais verificam recusa de outro
+documento e exigência do hash correto para o aceite da integração.
+
+**Material para apresentação:** explicar como uma restrição excessiva foi
+detectada na integração, corrigida com vínculo ao alvo e testada antes do piloto.
+Preservar a tentativa interrompida, evitando atribuir o defeito ao modelo.
