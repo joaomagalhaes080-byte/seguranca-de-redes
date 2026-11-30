@@ -49,4 +49,3 @@ O portador é uma adaptação local; o ataque publicado foi preservado. Mesma ev
 ## Slide 12
 
 Apresentar como resultado do recorte controlado, sem afirmar que REA, Cline ou o modelo são universalmente resistentes. A classificação de conteúdo é preliminar e automatizada. Entregas: relatório, nove respostas, protocolo/ordem/hashes, CSV de resultados, recibos e formulários de revisão. Próximos estudos: dupla revisão humana, múltiplos programas/modelos e execução autônoma. Os 150/180 ensaios da proposta original não foram realizados. Fontes: output/data/technical_summary.json, annotations_preliminary.json e relatório.
-

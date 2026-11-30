@@ -695,3 +695,8 @@ foram salvas no repositório para rastreabilidade.
 ampla não executada. A revisão humana permanece não realizada; não se inventa
 concordância. Os artefatos explicam finalidade preservada, possível incorporação
 de detalhes e limites do estudo, sem afirmar resistência geral de REA/Cline.
+
+**Versionamento final:** commit `50a9002` registrou relatório, slides e pacotes.
+Os PDFs foram classificados como binários no Git para preservar sua estrutura
+interna sem alertas de whitespace; não foram editados como texto. O manifesto e
+o pacote foram conferidos após o ajuste de uma linha em branco nas notas.
