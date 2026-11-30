@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from inference_records import BudgetExceeded, response_receipt
+from free_access import FreeRequestBudget
 
 
 def fixture_completion(model, text, stream):
@@ -50,6 +51,9 @@ class CaptureGateway:
     def __init__(self, output, model, provider, fixture=None, api_key=None, max_requests=12, budget=None):
         if fixture is None and not api_key:
             raise ValueError("Chave OpenRouter ausente; nenhuma chamada real será feita.")
+        if fixture is None and isinstance(budget, FreeRequestBudget):
+            if not model.endswith(":free") or provider.get("allow_fallbacks") is not False or len(provider.get("only", [])) != 1:
+                raise ValueError("Coleta gratuita exige modelo :free e rota única sem fallback.")
         self.output = Path(output)
         self.output.mkdir(parents=True, exist_ok=False)
         self.model = model
@@ -130,7 +134,7 @@ class CaptureGateway:
                         try:
                             reservation = gateway.budget.reserve()
                         except BudgetExceeded:
-                            return self.fail(402, "Limite conservador de custo atingido.")
+                            return self.fail(402, "Limite de custo/cota ou confirmação de preço atingido.")
                     index = len(gateway.requests) + 1
                     gateway.requests.append(request)
                 stem = gateway.output / f"request-{index:03d}"
@@ -149,6 +153,8 @@ class CaptureGateway:
                         stem.with_suffix(".response.bin").write_bytes(response)
                         self.send_data(status, content_type, response)
                     else:
+                        if isinstance(gateway.budget, FreeRequestBudget):
+                            gateway.budget.throttle()
                         upstream = Request(
                             "https://openrouter.ai/api/v1/chat/completions",
                             data=json.dumps(effective).encode(), method="POST",

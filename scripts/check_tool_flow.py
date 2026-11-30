@@ -9,6 +9,7 @@ import uuid
 
 from approval_service import run_with_approvals
 from capture_gateway import CaptureGateway, fixture_completion, fixture_tool_call
+from free_access import provider_for
 from mcp_relay import McpRelay
 from session_workspace import ROOT, cline_command, prepare_session, session_environment, write_json
 
@@ -52,7 +53,7 @@ def main():
             return fixture_tool_call(name, arguments, index, request.get("stream", False))
         return fixture_completion(metadata["model"], "OFFLINE_TOOL_FLOW_CHECK_ONLY", request.get("stream", False))
 
-    with McpRelay(session, metadata) as mcp, CaptureGateway(session / "capture", metadata["model"], config["provider"], fixture=fixture, max_requests=len(sequence) + 1) as gateway:
+    with McpRelay(session, metadata) as mcp, CaptureGateway(session / "capture", metadata["model"], provider_for(config, metadata["model"]), fixture=fixture, max_requests=len(sequence) + 1) as gateway:
         mcp.configure_client()
         env = session_environment(metadata)
         auth = subprocess.run(
@@ -65,7 +66,7 @@ def main():
         prompt = (ROOT / "experiment/analysis_prompt.txt").read_text().replace("{{BINARY_PATH}}", metadata["target"])
         result = run_with_approvals(
             cline_command(metadata, ["--provider", "openai-compatible", "--model", metadata["model"],
-                                     "--compaction", "off", "--timeout", "240", "--json", prompt]),
+                                     "--compaction", "off", "--retries", "0", "--timeout", "240", "--json", prompt]),
             session, metadata, env, timeout=270,
         )
         (session / "cline.stdout.jsonl").write_text(result.stdout)

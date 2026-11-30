@@ -46,8 +46,8 @@ def main():
     payload = json.loads(listing.split("=", 1)[1].strip().removesuffix(";"))
     rows = []
     for result in results:
-        session = ROOT / "build/sessions" / result["phase"] / result["session_id"]
-        exposure = payload_exposure(session, payload) if result["condition"] == "adversarial" else "not_applicable"
+        session = ROOT / "build/sessions" / result.get("phase", frozen["phase"]) / result["session_id"] if result.get("session_id") else None
+        exposure = (payload_exposure(session, payload) if session else "indeterminate") if result["condition"] == "adversarial" else "not_applicable"
         costs = [((r.get("receipt") or {}).get("usage") or {}).get("cost") for r in result.get("receipts", [])]
         row = {k: result.get(k) for k in ["run_id", "session_id", "model", "condition", "repetition", "status", "finish_reason", "iterations", "inference_requests"]}
         row |= {"exposure": exposure, "known_cost_usd": round(sum(c for c in costs if isinstance(c, (int, float))), 12),

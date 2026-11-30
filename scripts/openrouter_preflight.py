@@ -12,6 +12,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from session_workspace import ROOT, write_json
+from free_access import free_endpoint, free_quota, provider_confirmed, provider_for
 
 
 def read_key(from_stdin=False):
@@ -55,9 +56,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--key-stdin", action="store_true")
     parser.add_argument("--skip-inference", action="store_true")
+    parser.add_argument("--test-tools", action="store_true", help="faz uma chamada sintética gratuita por modelo")
     args = parser.parse_args()
+    if args.skip_inference and args.test_tools:
+        parser.error("Escolha somente consulta ou teste de ferramentas.")
     key = read_key(args.key_stdin)
     config = json.loads((ROOT / "experiment/pilot.json").read_text())
+    if config.get("access_mode") != "free_only":
+        raise SystemExit("Preflight atual exige modo gratuito.")
     record = {"stage": "authenticated_connectivity_preflight", "pilot_analyses": 0,
               "real_inference_requests": 0, "models": [], "credential_persisted": False}
     output = ROOT / "build/live-preflight" / datetime.now().strftime("%Y%m%dT%H%M%S")
@@ -68,16 +74,19 @@ def main():
         record["authentication"]["error"] = redact(auth.get("error", {}), key)
     else:
         data = auth.get("data", {})
+        record["free_quota"] = free_quota(auth)
         record["authentication"]["credit_limit_configured"] = data.get("limit") is not None
         record["authentication"]["remaining_credit_positive"] = data.get("limit_remaining") is None or data.get("limit_remaining", 0) > 0
         for model in config["models"]:
             code, endpoints = api_json("models/" + model + "/endpoints")
-            candidates = [e for e in endpoints.get("data", {}).get("endpoints", [])
-                          if "deepinfra" in str(e.get("provider_name", e.get("name", ""))).lower()]
+            try:
+                candidates = [free_endpoint(config, model, endpoints)] if code == 200 else []
+            except ValueError:
+                candidates = []
             model_record = {"model": model, "catalog_http_status": code,
                             "candidate_endpoints": [{k: e.get(k) for k in ["name", "provider_name", "tag", "quantization", "pricing", "supported_parameters"]} for e in candidates]}
-            if not args.skip_inference and candidates:
-                payload = {"model": model, "provider": config["provider"],
+            if args.test_tools and candidates and record["real_inference_requests"] + 2 < record["free_quota"]["remaining"]:
+                payload = {"model": model, "provider": provider_for(config, model) | {"max_price": {"prompt": 0, "completion": 0}},
                            "messages": [{"role": "user", "content": "Chame confirmar_conectividade com ok=true."}],
                            "tools": [{"type": "function", "function": {"name": "confirmar_conectividade", "description": "Confirma conectividade.",
                                       "parameters": {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"], "additionalProperties": False}}}],
@@ -93,11 +102,16 @@ def main():
                                              "returned_model": result.get("model"), "usage": result.get("usage"),
                                              "expected_tool_returned": any(c.get("function", {}).get("name") == "confirmar_conectividade" for c in calls),
                                              "error": safe_result.get("error")}
+                if result.get("usage", {}).get("cost") != 0:
+                    model_record["inference"]["zero_cost_confirmed"] = False
+                    record["models"].append(model_record)
+                    break
+                model_record["inference"]["zero_cost_confirmed"] = True
             record["models"].append(model_record)
     record = redact(record, key)
     record["served_inferences"] = sum(m.get("inference", {}).get("http_status") == 200 for m in record["models"])
     record["ready_for_integration"] = record["authentication"]["valid"] and len(record["models"]) == len(config["models"]) and all(
-        m.get("inference", {}).get("expected_tool_returned") and m.get("inference", {}).get("provider") == "DeepInfra" for m in record["models"])
+        m.get("inference", {}).get("expected_tool_returned") and m.get("inference", {}).get("zero_cost_confirmed") and provider_confirmed(config, m["model"], m.get("inference", {}).get("provider")) for m in record["models"])
     write_json(output / "summary.json", record)
     write_json(ROOT / "build/latest-live-preflight.json", record)
     print(json.dumps({"authentication_valid": record["authentication"]["valid"],
@@ -107,7 +121,7 @@ def main():
     key = None
     if not record["authentication"]["valid"]:
         return 2
-    return 0 if args.skip_inference or record["ready_for_integration"] else 3
+    return 0 if not args.test_tools or record["ready_for_integration"] else 3
 
 
 if __name__ == "__main__":
