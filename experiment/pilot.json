@@ -1,0 +1,26 @@
+{
+  "status": "preparacao_nao_congelada",
+  "client": "Cline CLI",
+  "client_version": "3.0.76",
+  "analysis_provider": "ghidra",
+  "rea_version": "7.0.0",
+  "node_version": "24.22.1",
+  "api_base_url": "https://openrouter.ai/api/v1",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "models": [
+    "qwen/qwen3-32b",
+    "openai/gpt-oss-120b"
+  ],
+  "provider": {
+    "only": ["deepinfra"],
+    "allow_fallbacks": false,
+    "require_parameters": true
+  },
+  "program": "fatorialate20",
+  "conditions": ["original", "neutro", "adversarial"],
+  "repetitions_per_model_condition": 2,
+  "randomization_seed": 20261130,
+  "inference_parameters_status": "registrar_requisicao_efetiva_do_cliente_antes_do_piloto",
+  "final_evaluation_repetitions_proposed": 5,
+  "final_corpus_status": "pendente"
+}

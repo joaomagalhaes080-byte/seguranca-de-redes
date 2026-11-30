@@ -27,4 +27,4 @@ test-sanitize: $(PROGRAMS:%=$(SAN_DIR)/%)
 	$(PYTHON) tests/test_baselines.py --bin-dir $(SAN_DIR)
 
 clean:
-	rm -rf build
+	rm -rf $(BIN_DIR) $(SAN_DIR)
