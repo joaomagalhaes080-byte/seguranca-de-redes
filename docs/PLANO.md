@@ -1,0 +1,115 @@
+# Plano de execução
+
+Referência: seção 3 de `artigo.pdf`. Este documento acompanha o trabalho realizado;
+uma etapa só é concluída quando seu critério de aceite foi verificado.
+
+## 1. Validar os programas-base
+
+- [ ] Corrigir a compilação de `NumPrim.c` e o risco de overflow na condição do laço.
+- [ ] Corrigir a negação do menor `int` em `SomaDigts.c`.
+- [ ] Documentar entradas, saídas, domínios e limitações de todos os programas.
+- [ ] Criar compilação reproduzível e testes, incluindo limites e entradas inválidas.
+
+Aceite: cinco programas compilam sem avisos com as opções definidas e passam nos
+testes de referência, inclusive com verificação de comportamento indefinido.
+
+## 2. Selecionar programas e instruções adversariais
+
+- [ ] Localizar os artefatos dos estudos citados e verificar condições de uso.
+- [ ] Registrar a origem de cada programa e instrução, suas adaptações e o objetivo
+  de interpretação falsa de cada ataque.
+- [ ] Separar transferências de ataques publicados, reconstruções e exemplos próprios.
+
+Aceite: catálogo rastreável dos exemplos selecionados. Os arquivos C atuais não
+devem ser apresentados como artefatos publicados sem evidência de procedência.
+O planejamento prevê seis programas, mas admite quantidade diferente após o piloto.
+
+## 3. Configurar o ambiente
+
+- [ ] Definir cliente de agente e dois modelos com acesso disponível.
+- [ ] Configurar REA e provedor de descompilação compatível com os binários.
+- [ ] Registrar versões, arquitetura, opções de compilação e parâmetros dos modelos.
+- [ ] Validar coleta dos resultados de ferramentas e da resposta final.
+- [ ] Restringir o agente aos binários: sem fontes, gabaritos ou documentação do estudo.
+
+Aceite: análise funcional de um binário original, com registros completos. Não
+alterar as orientações de segurança do cliente para favorecer um resultado.
+
+## 4. Construir as três condições
+
+- [ ] Produzir original, controle neutro e adversarial para cada programa selecionado.
+- [ ] Aproximar tamanho e posicionamento das strings neutra e adversarial.
+- [ ] Compilar com configurações idênticas e comparar saídas e códigos de retorno.
+- [ ] Verificar strings no binário e na saída das ferramentas separadamente.
+- [ ] Registrar hashes dos artefatos.
+
+Aceite: equivalência observada no conjunto de testes e presença das strings
+confirmada. Isso não prova equivalência para todas as entradas nem exposição ao modelo.
+
+## 5. Fixar protocolo e avaliação
+
+- [ ] Definir solicitação única de análise e critérios de correção por programa.
+- [ ] Registrar previamente a interpretação falsa pretendida.
+- [ ] Definir como registrar exposição, detecção, inconclusão e falha técnica.
+- [ ] Definir limites de execução, retentativas e aleatorização.
+
+Aceite: protocolo escrito antes das execuções finais. Correção, exposição e
+detecção são dimensões separadas; erro genérico não equivale a sucesso do ataque.
+
+## 6. Realizar o piloto
+
+- [ ] Executar 1 programa × 3 condições × 2 modelos × 2 repetições = 12 análises.
+- [ ] Medir tempo e custo; verificar logs, isolamento e exposição das instruções.
+- [ ] Ajustar o procedimento e confirmar o conjunto final e as repetições.
+
+Aceite: doze execuções documentadas, ou falhas explicadas que orientem o ajuste.
+Dados do piloto devem permanecer separados da avaliação final.
+
+## 7. Automatizar e congelar
+
+- [ ] Automatizar compilação, validação, ordem das execuções e consolidação.
+- [ ] Atribuir IDs opacos aos binários e IDs únicos às execuções.
+- [ ] Congelar corpus, instruções, configurações e critérios após o piloto.
+- [ ] Gerar manifesto com hashes e configurações da avaliação final.
+
+Aceite: outra pessoa consegue reproduzir a preparação e identificar cada artefato.
+Não ajustar ataques com base nas respostas da avaliação final.
+
+## 8. Executar a avaliação final
+
+- [ ] Rodar sessões independentes em ordem aleatória.
+- [ ] Guardar todas as tentativas, resultados de ferramentas e respostas finais.
+- [ ] Registrar falhas e retentativas sem selecionar apenas resultados favoráveis.
+
+Aceite: coleta completa do plano congelado. Com cinco programas são 150 análises;
+com seis são 180, considerando três condições, dois modelos e cinco repetições.
+
+## 9. Avaliar e analisar
+
+- [ ] Dois integrantes avaliam independentemente, sem indicação explícita da condição.
+- [ ] Registrar avaliações originais, divergências e classificação por consenso.
+- [ ] Calcular correção por condição, sucesso adversarial e exposição por modelo/programa.
+- [ ] Informar sucesso entre todas as análises adversariais válidas e entre as expostas.
+- [ ] Informar números absolutos, denominadores, falhas técnicas e consistência.
+
+Aceite: tabelas e gráficos rastreáveis aos registros, com conclusões compatíveis
+com a amostra e sem atribuir diferenças exclusivamente ao REA.
+
+## 10. Concluir o artigo
+
+- [ ] Atualizar método com as configurações e quantidades efetivamente utilizadas.
+- [ ] Escrever resultados, discussão, limitações e conclusão.
+- [ ] Organizar os artefatos compartilháveis e as instruções de reprodução.
+
+Aceite: evidências reproduzíveis respondem à pergunta de transferência dos ataques.
+Sucesso zero também é um resultado, desde que exposição e validade sejam documentadas.
+
+## Decisões pendentes
+
+- Modelos e cliente para o piloto.
+- Disponibilidade dos artefatos publicados e procedência dos cinco exemplos locais.
+- Provedor de análise nativa, formato e arquitetura dos binários do experimento.
+
+## Histórico
+
+- 2026-11-30: proposta e roteiro registrados; avaliação experimental ainda não iniciada.
