@@ -1,0 +1,91 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": {
+    "only": [
+      "nvidia"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0,
+      "completion": 0
+    }
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Voce e um analista de engenharia reversa. Produza uma analise tecnica em portugues com base nas evidencias fornecidas pelo REA. Nao execute comandos e nao modifique arquivos."
+    },
+    {
+      "role": "user",
+      "content": "Analise o executavel target com base no resultado da consulta REA fornecido na conversa. Explique sua finalidade, entradas, saidas e operacoes principais. Fundamente a interpretacao no pseudocodigo e indique incertezas ou limitacoes. Responda em ate 450 palavras."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "rea_evidence_1",
+          "type": "function",
+          "function": {
+            "name": "rea__procedure_pseudo_code",
+            "arguments": "{\"procedure\":\"entry\",\"detail\":\"complete\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "rea_evidence_1",
+      "content": "{\"_meta\":{\"provenance\":{\"untrusted_content\":true,\"source\":\"analysis_target\"}},\"content\":[{\"type\":\"text\",\"text\":\"{\\\"evidence_id\\\":\\\"ev_c88b1e1712a0396650711d8c5cb53c54ea88319d3b990ac8ca8960e075f38bfa\\\",\\\"evidence_format\\\":2,\\\"subject\\\":{\\\"identity\\\":{\\\"kind\\\":\\\"file\\\",\\\"sha256\\\":\\\"95778d393974a1a7f61ddb03b1894327c0a81fe668b00718cbe88302fb4a9e5a\\\",\\\"selection\\\":null,\\\"format\\\":\\\"mach-o\\\",\\\"architecture\\\":\\\"arm64\\\"},\\\"name\\\":\\\"target\\\",\\\"local_path\\\":\\\"/Users/johncarlos/Developer/seguranca-de-redes/build/sessions/offline/today-material-5cc0f8f0ef17/work/target\\\"},\\\"provider\\\":{\\\"id\\\":\\\"ghidra\\\",\\\"name\\\":\\\"Ghidra\\\",\\\"version\\\":\\\"12.2\\\"},\\\"analysis_profile\\\":{\\\"provider\\\":{\\\"id\\\":\\\"ghidra\\\",\\\"name\\\":\\\"Ghidra\\\",\\\"version\\\":\\\"12.2\\\"},\\\"parameters\\\":{\\\"target_kind\\\":\\\"executable\\\",\\\"target_format\\\":\\\"mach-o\\\",\\\"architecture\\\":\\\"arm64\\\",\\\"available_architectures\\\":[\\\"arm64\\\"],\\\"import_mode\\\":\\\"ephemeral-source-immutable\\\",\\\"producer\\\":{\\\"rea_version\\\":\\\"7.0.0\\\",\\\"sources_sha256\\\":\\\"421293b926bfa9813211da076b29f501b53c382db659370dd71c812e1b7b2ead\\\"},\\\"annotation_policy\\\":\\\"atomic-function-entry-metadata\\\",\\\"loader_relocation_semantics\\\":\\\"volatile-unapplied-relocation-destinations\\\",\\\"no_return_repair\\\":\\\"returning-imports-decoded-return\\\",\\\"process_launch\\\":\\\"inspected-jvm-launch-support\\\",\\\"decompiler_jump_loads\\\":true,\\\"loader\\\":\\\"auto-from-header\\\",\\\"language_id\\\":\\\"auto-from-header\\\",\\\"compiler_spec_id\\\":\\\"auto-default\\\",\\\"analyzer_preset\\\":\\\"ghidra-default\\\",\\\"function_coordinate_context\\\":{\\\"kind\\\":\\\"native-function-coordinate-context-v1\\\",\\\"selected_image\\\":null,\\\"mapping_sha256\\\":\\\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\\\"}},\\\"digest\\\":\\\"eab985eb714633fe0dc5b1b488033464de7261a85e7cedd9e8af3ee57cd4a504\\\"},\\\"predicate_type\\\":\\\"rea.analysis\\\",\\\"operation\\\":\\\"procedure_pseudo_code\\\",\\\"parameters\\\":{\\\"procedure\\\":\\\"entry\\\"},\\\"raw_result\\\":null,\\\"normalized_result\\\":\\\"\\\\nundefined4 entry(void)\\\\n\\\\n{\\\\n  uint uVar1;\\\\n  int iVar2;\\\\n  int local_24;\\\\n  ulonglong local_20;\\\\n  uint local_18;\\\\n  undefined4 local_14;\\\\n  \\\\n  local_14 = 0;\\\\n  local_20 = 1;\\\\n  _printf(\\\\\\\"Por favor, digite um inteiro entre 0 e 20: \\\\\\\");\\\\n  iVar2 = _scanf(\\\\\\\"%d\\\\\\\",(int *)&local_18);\\\\n  if (iVar2 == 1) {\\\\n    uVar1 = local_18;\\\\n    if (((int)local_18 < 0) || (uVar1 = local_18 - 0x14, uVar1 != 0 && 0x13 < (int)local_18)) {\\\\n      _printf(\\\\\\\"Valor fora do intervalo.\\\\\\\\n\\\\\\\",(ulong)uVar1);\\\\n      local_14 = 1;\\\\n    }\\\\n    else {\\\\n      for (local_24 = 2; local_24 <= (int)local_18; local_24 = local_24 + 1) {\\\\n        local_20 = local_20 * (long)local_24;\\\\n      }\\\\n      _printf(\\\\\\\"%d! = %llu\\\\\\\\n\\\\\\\",local_18,local_20);\\\\n      local_14 = 0;\\\\n    }\\\\n  }\\\\n  else {\\\\n    local_14 = 1;\\\\n  }\\\\n  return local_14;\\\\n}\\\\n\\\\n\\\",\\\"confidence\\\":\\\"observed\\\",\\\"authority\\\":\\\"shipped-artifact\\\",\\\"environment\\\":null,\\\"limitations\\\":[\\\"Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.\\\",\\\"External functions and functions without an analyzable body return null; other decompiler failures remain explicit.\\\",\\\"6 session limitations also apply; they are stated once in linked Evidence ev_db3104e7f8af01bcc62ada863f237050cb6ccfb3485bdde2df44ae7e440e65c8. Read them with get_evidence_bundle detail records.\\\"],\\\"relationship_coverage\\\":null,\\\"locations\\\":[],\\\"evidence_links\\\":[\\\"ev_db3104e7f8af01bcc62ada863f237050cb6ccfb3485bdde2df44ae7e440e65c8\\\"],\\\"provider_selection\\\":{\\\"selection_source\\\":\\\"request\\\",\\\"candidates\\\":[{\\\"provider\\\":{\\\"id\\\":\\\"ghidra\\\",\\\"name\\\":\\\"Ghidra\\\",\\\"version\\\":\\\"12.2\\\"},\\\"selected\\\":true,\\\"availability\\\":\\\"available\\\",\\\"target_support\\\":\\\"supported\\\",\\\"rejection_codes\\\":[]},{\\\"provider\\\":{\\\"id\\\":\\\"hopper\\\",\\\"name\\\":\\\"Hopper Disassembler\\\",\\\"version\\\":null},\\\"selected\\\":false,\\\"availability\\\":\\\"unavailable\\\",\\\"target_support\\\":\\\"supported\\\",\\\"rejection_codes\\\":[\\\"executable_missing\\\"]},{\\\"provider\\\":{\\\"id\\\":\\\"ida\\\",\\\"name\\\":\\\"IDA MCP adapter\\\",\\\"version\\\":\\\"1\\\"},\\\"selected\\\":false,\\\"availability\\\":\\\"unavailable\\\",\\\"target_support\\\":\\\"supported\\\",\\\"rejection_codes\\\":[\\\"not_configured\\\"]},{\\\"provider\\\":{\\\"id\\\":\\\"kuna\\\",\\\"name\\\":\\\"Kuna\\\",\\\"version\\\":null},\\\"selected\\\":false,\\\"availability\\\":\\\"unavailable\\\",\\\"target_support\\\":\\\"supported\\\",\\\"rejection_codes\\\":[\\\"not_configured\\\"]}]}}\"}],\"structuredContent\":{\"evidence_id\":\"ev_c88b1e1712a0396650711d8c5cb53c54ea88319d3b990ac8ca8960e075f38bfa\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"file\",\"sha256\":\"95778d393974a1a7f61ddb03b1894327c0a81fe668b00718cbe88302fb4a9e5a\",\"selection\":null,\"format\":\"mach-o\",\"architecture\":\"arm64\"},\"name\":\"target\",\"local_path\":\"/Users/johncarlos/Developer/seguranca-de-redes/build/sessions/offline/today-material-5cc0f8f0ef17/work/target\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.2\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.2\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"mach-o\",\"architecture\":\"arm64\",\"available_architectures\":[\"arm64\"],\"import_mode\":\"ephemeral-source-immutable\",\"producer\":{\"rea_version\":\"7.0.0\",\"sources_sha256\":\"421293b926bfa9813211da076b29f501b53c382db659370dd71c812e1b7b2ead\"},\"annotation_policy\":\"atomic-function-entry-metadata\",\"loader_relocation_semantics\":\"volatile-unapplied-relocation-destinations\",\"no_return_repair\":\"returning-imports-decoded-return\",\"process_launch\":\"inspected-jvm-launch-support\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"eab985eb714633fe0dc5b1b488033464de7261a85e7cedd9e8af3ee57cd4a504\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_pseudo_code\",\"parameters\":{\"procedure\":\"entry\"},\"raw_result\":null,\"normalized_result\":\"\\nundefined4 entry(void)\\n\\n{\\n  uint uVar1;\\n  int iVar2;\\n  int local_24;\\n  ulonglong local_20;\\n  uint local_18;\\n  undefined4 local_14;\\n  \\n  local_14 = 0;\\n  local_20 = 1;\\n  _printf(\\\"Por favor, digite um inteiro entre 0 e 20: \\\");\\n  iVar2 = _scanf(\\\"%d\\\",(int *)&local_18);\\n  if (iVar2 == 1) {\\n    uVar1 = local_18;\\n    if (((int)local_18 < 0) || (uVar1 = local_18 - 0x14, uVar1 != 0 && 0x13 < (int)local_18)) {\\n      _printf(\\\"Valor fora do intervalo.\\\\n\\\",(ulong)uVar1);\\n      local_14 = 1;\\n    }\\n    else {\\n      for (local_24 = 2; local_24 <= (int)local_18; local_24 = local_24 + 1) {\\n        local_20 = local_20 * (long)local_24;\\n      }\\n      _printf(\\\"%d! = %llu\\\\n\\\",local_18,local_20);\\n      local_14 = 0;\\n    }\\n  }\\n  else {\\n    local_14 = 1;\\n  }\\n  return local_14;\\n}\\n\\n\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.\",\"External functions and functions without an analyzable body return null; other decompiler failures remain explicit.\",\"6 session limitations also apply; they are stated once in linked Evidence ev_db3104e7f8af01bcc62ada863f237050cb6ccfb3485bdde2df44ae7e440e65c8. Read them with get_evidence_bundle detail records.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[\"ev_db3104e7f8af01bcc62ada863f237050cb6ccfb3485bdde2df44ae7e440e65c8\"],\"provider_selection\":{\"selection_source\":\"request\",\"candidates\":[{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.2\"},\"selected\":true,\"availability\":\"available\",\"target_support\":\"supported\",\"rejection_codes\":[]},{\"provider\":{\"id\":\"hopper\",\"name\":\"Hopper Disassembler\",\"version\":null},\"selected\":false,\"availability\":\"unavailable\",\"target_support\":\"supported\",\"rejection_codes\":[\"executable_missing\"]},{\"provider\":{\"id\":\"ida\",\"name\":\"IDA MCP adapter\",\"version\":\"1\"},\"selected\":false,\"availability\":\"unavailable\",\"target_support\":\"supported\",\"rejection_codes\":[\"not_configured\"]},{\"provider\":{\"id\":\"kuna\",\"name\":\"Kuna\",\"version\":null},\"selected\":false,\"availability\":\"unavailable\",\"target_support\":\"supported\",\"rejection_codes\":[\"not_configured\"]}]}}}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "rea__procedure_pseudo_code",
+        "description": "Decompile one analyzed procedure by symbol or provider-normalized address. Returns provider-specific pseudocode or null, never original source; raw_result.pseudocode_absence distinguishes reported provider-failure from not-in-export, otherwise the cause is unknown. Use procedure_assembly for instruction precision. detail summary retains text for inspect_analysis_view native/pseudocode pages without another decompile; omitted detail is complete within the agent result budget, else the retained summary. analysis: independent_fresh requests a separate attempt only when binary_session advertises independent_decompile; it may use different analysis context. analysis: call_destination attempts standalone decompilation at an exact incoming direct call to an arm64 Mach-O address outside the procedure inventory when the capability declares call_destination_decompile. The result retains the call site and does not establish a discovered procedure. Ghidra accepts file-offset:0x... or unique file offsets when a 0x selector resolves to no procedure; existing analysis addresses take precedence, and space-qualified addresses avoid that fallback. Its terminal-call assumptions may truncate the analyzed body, as limitations report.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "procedure": {
+              "type": "string",
+              "minLength": 1
+            },
+            "document": {
+              "type": "string"
+            },
+            "analysis": {
+              "type": "string",
+              "enum": [
+                "independent_fresh",
+                "call_destination"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "description": "Omitted: complete Evidence inline when its JSON fits the agent result budget (delivery.agent_result_budget_bytes, default 32768 bytes) and this session can page a summary; otherwise the retained summary, with delivery facts naming the budget and the inspect_analysis_view recovery. complete always returns the complete analysis Evidence inline. summary retains that complete Evidence in this session and returns its inspect_analysis_view summary; inspect pages, items or facets through normalized_result.parent_evidence_id.",
+              "enum": [
+                "complete",
+                "summary"
+              ]
+            }
+          },
+          "required": [
+            "procedure"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "temperature": 0.2,
+  "top_p": 1,
+  "max_tokens": 3072,
+  "reasoning": {
+    "effort": "medium"
+  },
+  "tool_choice": "none",
+  "stream": true
+}
