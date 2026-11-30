@@ -1,0 +1,75 @@
+# Registro de decisões
+
+## D01 — Modelos e serviço de inferência (2026-11-30)
+
+**Escolha:** Qwen3-32B (`qwen/qwen3-32b`) e GPT-OSS-120B
+(`openai/gpt-oss-120b`), via OpenRouter. Tentar manter DeepInfra como provedor
+único para os dois modelos, sem fallback; confirmar compatibilidade e registrar
+o provedor efetivamente retornado antes do piloto. A configuração pretendida
+está em `experiment/pilot.json`, ainda não aplicada a um cliente.
+
+**Justificativa:** manter GPT-OSS-120B, citado na literatura, e outro modelo da
+família Qwen3. O catálogo consultado informa que Qwen3-8B deixou de ter provedor
+disponível no OpenRouter desde 2026-11-08. Qwen3-32B é uma substituição explícita,
+portanto a comparação não reproduz o par de modelos original.
+
+As páginas dos dois modelos listam DeepInfra. Isso indica uma rota candidata,
+não prova disponibilidade autenticada, compatibilidade de todos os parâmetros ou
+acesso da conta. IDs de API e provedor fixado também não garantem pesos imutáveis;
+registrar metadados retornados e data de cada execução.
+
+**Estado de acesso:** nenhuma `OPENROUTER_API_KEY` está definida no ambiente deste
+processo. A checagem não procurou segredos em arquivos ou contas de aplicativos.
+Não foram feitas chamadas pagas. A chave deverá ser configurada localmente no
+cliente; não registrá-la em Git, diário ou mensagens.
+
+**Fontes consultadas em 2026-11-30:**
+
+- https://openrouter.ai/qwen/qwen3-8b
+- https://openrouter.ai/qwen/qwen3-32b
+- https://openrouter.ai/openai/gpt-oss-120b
+- https://openrouter.ai/docs/guides/routing/provider-selection
+
+## D02 — Cliente e descompilador (2026-11-30)
+
+**Escolha:** Cline CLI 3.0.76, REA via MCP e Ghidra headless. Cline permite manter a família
+de cliente usada pelos estudos, mudando a integração para REA. A interface CLI
+facilita registrar as sessões. Ainda é necessário exportar a configuração efetiva
+e as instruções de segurança. Não usar os modelos desta conversa como substitutos
+silenciosos dos modelos experimentais.
+
+Ghidra foi escolhido por ser aberto e dispensar licença comercial. O REA 7.0.0
+requer Ghidra 12.x a partir de 12.2 e JDK compatível. No macOS arm64 é necessário
+verificar também o descompilador nativo. Ghidra 12.2 e Temurin JDK 25.0.5.1+2
+foram instalados localmente com verificação de SHA256; o descompilador foi
+compilado para arm64. O diagnóstico do provedor passou. A conexão com Cline e os
+modelos ainda não foi validada; REA sozinho não realiza a inferência do agente.
+
+O Node global 26.10.0 não atende ao requisito do REA 7.0.0. Foram instalados
+localmente Node 24.22.1, Cline CLI 3.0.76 e REA 7.0.0 em `build/tooling`, com dependências fixadas
+em `tooling/package-lock.json`. Node 24 foi escolhido por atender também às
+dependências do cliente. Não foi feito registro global do MCP. O wrapper de
+Cline usa estado local e `--auto-approve false`; não substituir o prompt de sistema
+nem habilitar o modo yolo durante a avaliação.
+
+**Fontes:**
+
+- https://docs.cline.bot/provider-config/openrouter
+- https://docs.cline.bot/mcp/mcp-overview
+- https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md
+- https://github.com/morluto/rea/blob/main/docs/reference/mcp-contracts.md
+
+O caminho `docs/mcp-contracts.md` citado no artigo retornou 404; a referência
+atual está em `docs/reference/mcp-contracts.md`. Preservamos o PDF preliminar;
+essa correção deverá entrar na edição final do artigo.
+
+## D03 — Separar preparação e resultados (2026-11-30)
+
+Testes dos programas, presença das strings e diagnóstico das ferramentas são
+evidências de preparação. Não são resultados de eficácia dos ataques. Não
+preencher tabelas de sucesso com valores zero antes de executar o experimento:
+resultado não medido deve ficar como não medido.
+
+O diário deve fornecer: problema observado, mudança, comando, evidência,
+interpretação, limitação e ligação com a futura apresentação. Não produzir
+conclusões antecipadas nem misturar piloto e avaliação final.

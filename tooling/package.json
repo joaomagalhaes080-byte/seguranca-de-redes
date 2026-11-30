@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "Ferramentas locais do experimento; instalar em build/tooling",
+  "dependencies": {
+    "cline": "3.0.76",
+    "node": "24.22.1",
+    "rea-agents": "7.0.0"
+  }
+}

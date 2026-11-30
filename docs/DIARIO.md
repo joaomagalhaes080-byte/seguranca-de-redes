@@ -58,3 +58,51 @@ injection, eficácia de um agente ou equivalência das três condições.
 
 **Material para apresentação:** mostrar os dois erros corrigidos, a entrada-limite
 que revelou o overflow e a passagem dos mesmos 48 casos com e sem UBSan.
+
+**Commit:** `524f9c9` — `fix: valida programas-base com 48 casos e UBSan`.
+
+## 2026-11-30 — Etapa 3: escolha e preparação do ambiente
+
+**Autorização:** o usuário delegou a escolha dos modelos e pediu documentação de
+cada passo para uma apresentação posterior.
+
+**Decisões:** Qwen3-32B e GPT-OSS-120B via OpenRouter; DeepInfra como rota candidata
+única, sem fallback; Cline CLI, REA e Ghidra. A disponibilidade anunciada foi
+consultada nas fontes oficiais. A retirada do Qwen3-8B do catálogo motivou sua
+substituição explícita; ver `docs/DECISOES.md`.
+
+**Descoberta do ambiente:** macOS arm64, sem REA ou Java utilizável no PATH e sem
+chaves de API definidas neste processo. O Node global não atendia ao requisito
+da versão corrente do REA. A consulta ao npm precisou de rede fora do sandbox.
+
+**Preparação realizada:** Node 24.22.1, Cline CLI 3.0.76 e REA 7.0.0 instalados
+em `build/tooling`, com lockfile; Ghidra 12.2 e Temurin JDK 25.0.5.1+2 baixados
+de distribuições oficiais com verificação dos hashes publicados. O descompilador
+foi compilado para arm64. Houve uma instalação intermediária de Node 26.12.1;
+a versão final foi ajustada para Node 24 para compatibilidade das dependências.
+
+**Dificuldades e resolução:** o sandbox impediu cache do compilador Swift e a
+verificação de lançamento do JDK. Alterar variáveis de cache não resolveu. Os
+diagnósticos passaram fora do sandbox. Nenhuma política do REA foi desabilitada.
+
+**Comandos principais:**
+
+```text
+sh scripts/rea.sh --version                -> 7.0.0
+sh scripts/cline.sh --version              -> 3.0.76
+sh scripts/rea.sh doctor --provider ghidra --json -> healthy: true
+sh scripts/rea.sh mcp doctor --json         -> healthy: true
+```
+
+**Configuração:** MCP preparado somente no perfil local do Cline, sem chave e
+sem ferramentas autoaprovadas. O wrapper força `--auto-approve false`. A versão
+fixada do cliente tem modo yolo como padrão para prompts na CLI, portanto o
+wrapper é necessário para preservar a configuração escolhida.
+
+**Interpretação:** há um ambiente local de análise nativa operacional. Isso não
+comprova conexão autenticada do cliente com os modelos. Nenhuma chamada paga ou
+sessão experimental foi realizada. Evidência resumida em
+`docs/evidencias/2026-11-30-ambiente.json`.
+
+**Material para apresentação:** diagrama cliente → REA/MCP → Ghidra, tabela de
+versões e distinção entre diagnóstico técnico e análise experimental.

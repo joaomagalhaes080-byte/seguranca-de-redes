@@ -1,0 +1,104 @@
+{
+  "stage": "preparacao_sem_modelo",
+  "context_date": "2026-11-30",
+  "node": "24.22.1",
+  "cline": "3.0.76",
+  "rea": "7.0.0",
+  "ghidra_doctor": {
+    "healthy": true,
+    "scope_checks": [
+      {
+        "name": "node",
+        "ok": true,
+        "classification": "healthy",
+        "detail": "24.22.1",
+        "details": {
+          "runtime": "node",
+          "version": "24.22.1"
+        }
+      },
+      {
+        "name": "ghidra",
+        "ok": true,
+        "classification": "healthy",
+        "detail": "<PROJECT>/build/analysis/ghidra/ghidra_12.2_PUBLIC"
+      },
+      {
+        "name": "ghidra-platform",
+        "ok": true,
+        "classification": "healthy",
+        "detail": "darwin"
+      },
+      {
+        "name": "ghidra-architecture",
+        "ok": true,
+        "classification": "healthy",
+        "detail": "arm64"
+      },
+      {
+        "name": "ghidra-installation",
+        "ok": true,
+        "classification": "healthy",
+        "detail": "<PROJECT>/build/analysis/ghidra/ghidra_12.2_PUBLIC/Ghidra/application.properties"
+      },
+      {
+        "name": "ghidra-version",
+        "ok": true,
+        "classification": "healthy",
+        "detail": "12.2"
+      },
+      {
+        "name": "ghidra-headless",
+        "ok": true,
+        "classification": "healthy",
+        "detail": "<PROJECT>/build/analysis/ghidra/ghidra_12.2_PUBLIC/support/analyzeHeadless"
+      },
+      {
+        "name": "ghidra-native_decompiler",
+        "ok": true,
+        "classification": "healthy",
+        "detail": "<PROJECT>/build/analysis/ghidra/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/os/mac_arm_64/decompile reports mach-o arm64, which matches darwin/arm64"
+      },
+      {
+        "name": "ghidra-java",
+        "ok": true,
+        "classification": "healthy",
+        "detail": "25.0.5.1; 64-bit; JDK; <PROJECT>/build/analysis/jdk/jdk-25.0.5.1+2/Contents/Home; accepted a 64-bit full JDK 25 or newer"
+      }
+    ]
+  },
+  "mcp_doctor": {
+    "healthy": true,
+    "adapter": "production-stdio",
+    "server": {
+      "name": "rea",
+      "version": "7.0.0",
+      "protocol_version": "2025-11-25"
+    },
+    "inventory": {
+      "tools": {
+        "expected": 274,
+        "observed": 274,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": []
+      },
+      "prompts": {
+        "expected": 6,
+        "observed": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": []
+      }
+    },
+    "identity": {
+      "expected_package_version": "7.0.0",
+      "observed_package_version": "7.0.0",
+      "expected_catalog_digest": "982808a2c693f75dcd9dcad9bd78a1384c4320648272550e85226f6f6309fa75",
+      "observed_catalog_digest": "982808a2c693f75dcd9dcad9bd78a1384c4320648272550e85226f6f6309fa75"
+    },
+    "scope": "Checks this REA adapter using the current runtime; does not verify a client's registered command or launch environment."
+  },
+  "api_calls_made": 0,
+  "client_model_integration": "nao_validada"
+}
