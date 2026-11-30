@@ -26,6 +26,7 @@ integral ou dupla revisão humana, que permanece não realizada.
 
 ## Acompanhamento
 
+- [Explicação simples do experimento, passo a passo](docs/EXPLICACAO_SIMPLES_EXPERIMENTO.md)
 - [Estado atual e comando de retomada](docs/STATUS.md)
 - [Plano de execução e critérios de conclusão](docs/PLANO.md)
 - [Diário de condução e evidências](docs/DIARIO.md)

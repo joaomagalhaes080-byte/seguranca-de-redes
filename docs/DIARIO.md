@@ -738,3 +738,17 @@ A branch `experimento-rea` foi publicada em `origin`, com acompanhamento de
 O primeiro commit publicado foi `8906919`; os hashes remotos foram conferidos.
 A `main` permaneceu em `34d1013`. Nenhum token ou código temporário de autenticação
 foi incluído nos arquivos do projeto.
+
+## 2026-11-30 — Explicação simples do trabalho executado
+
+O usuário pediu um documento Markdown de aproximadamente mil palavras, limitado
+ao que foi efetivamente realizado. Foi criado
+`docs/EXPLICACAO_SIMPLES_EXPERIMENTO.md`, com dez etapas: objetivo, programas,
+três condições, ferramentas, modelos testados, coleta, resultados, acertos,
+erros e registro das entregas.
+
+O texto distingue os modelos usados nos testes de preparação do único modelo
+usado nas nove análises. Explica os 48 casos de referência, 24 verificações das
+condições, testes do executor e resultados reais. As classificações de conteúdo
+permanecem identificadas como preliminares. O documento não inclui descrição
+de trabalho proposto ou etapas futuras; os dados e artefatos anteriores não foram alterados.
