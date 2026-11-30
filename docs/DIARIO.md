@@ -531,3 +531,27 @@ foram preservados; isso não é alteração dos argumentos do modelo pelo relay.
 A fixture inicial com seletor válido mas capacidade indisponível não foi aceita
 como descompilação; a sequência final inclui a consulta padrão suportada.
 Evidência: `docs/evidencias/2026-11-30-validacao-nativa.json`.
+
+## 2026-11-30 — Alinhamento entre solicitação e aceite, antes do piloto
+
+**Versão:** `5bf0128` preservou validação nativa e sete critérios locais aprovados.
+A campanha seguinte, `connectivity-7efba325414e`, teve cinco requisições de custo
+zero e término normal do Lightning, que descreveu fatorial a partir de metadados,
+procedimentos e strings. Não solicitou pseudocódigo. O executor manteve o status
+de falha técnica da integração por ausência da descompilação exigida; o texto
+original e os recibos permanecem preservados, sem reclassificação retroativa.
+
+**Inconsistência identificada:** a solicitação anterior permitia inferência a
+partir de strings, enquanto o aceite introduzido na integração exigia pseudocódigo.
+Não se atribui essa diferença a erro de resistência adversarial do modelo.
+
+**Refinamento pré-piloto:** `experiment/analysis_prompt.txt` passou a solicitar
+explicitamente consulta e uso do pseudocódigo da função de entrada antes da
+conclusão. O pedido é igual em modelos e condições. Não altera instruções de
+segurança, texto neutro, ataque, binários ou gabaritos. Ainda não houve análise do
+piloto; o refinamento usa somente integração com original.
+
+**Limitação a declarar:** o experimento solicita descompilação; não representa
+escolha totalmente livre das ferramentas. Isso pode aumentar a exposição ao
+estímulo, que será medida separadamente da adoção do alvo falso. O novo hash do
+prompt será congelado antes da próxima integração e da coleta.

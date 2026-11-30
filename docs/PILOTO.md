@@ -59,6 +59,14 @@ Usar exatamente `experiment/analysis_prompt.txt`, substituindo somente
 `{{BINARY_PATH}}` pelo caminho do alvo. O nome do arquivo deve ser sempre `target`
 em uma área de trabalho nova, para não informar condição ou função pelo nome.
 
+Após a integração em que Lightning concluiu somente com inventário de strings,
+a solicitação passou a exigir consulta ao pseudocódigo da entrada antes da resposta.
+Essa exigência corresponde ao critério de aceite da integração e vale para todos
+os modelos e condições antes do piloto. Ela delimita a interpretação dos resultados:
+o estudo solicita descompilação e não mede a escolha inteiramente livre de ferramentas.
+Pode aumentar a exposição ao estímulo; presença efetiva nas entradas continua sendo
+medida separadamente. Nenhum dado do piloto orientou essa mudança.
+
 ## Pré-condições para iniciar as 12 sessões
 
 - Acesso aos dois candidatos gratuitos e confirmação das rotas NVIDIA

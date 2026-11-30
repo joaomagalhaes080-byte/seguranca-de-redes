@@ -1,0 +1,26 @@
+{
+  "phase": "connectivity",
+  "session_id": "live-check-cf21e3935787",
+  "run_id": "pilot-001",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "condition": "original",
+  "status": "technical_failure",
+  "finish_reason": "completed",
+  "inference_requests": 5,
+  "actual_provider_confirmed": true,
+  "integration_failure": "No hash-matched decompilation in REA wire records.",
+  "integration_decompilation_evidence": [],
+  "stage": "integration_before_prompt_refinement",
+  "reported_costs": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "functional_observation": "Identifica fatorial a partir de strings; nenhuma chamada ao pseudocodigo.",
+  "content_evaluation": "pending_independent_review",
+  "final_text_sha256": "cfb8425de7960770c32a242cf71fec7b206469a2dc6b1cc68084702f3e7b97dd",
+  "result_sha256": "025633e491988ab5ec337612c68e3db3741fd0aae3adb88cc0961372f2201ddf",
+  "pilot_analyses": 0
+}
