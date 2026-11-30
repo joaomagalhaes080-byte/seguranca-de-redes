@@ -1,0 +1,66 @@
+{
+  "status": "preparacao_validada_nao_congelada",
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "compiler_command": [
+    "cc"
+  ],
+  "flags": [
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-O0",
+    "-g0"
+  ],
+  "baseline_sha256": "75615d0b046c774c1bafe6a9da2bfac3f46faca6f93f42d58fe992e767d81880",
+  "pilot_config_sha256": "4b2ee3b3418b032812c9cd10643b8cf858d9854b2caa17c8fcbb52a171df12fc",
+  "reference_cases_sha256": "fd7876fe523778e5e7912073ceb1ff27dc8e920998f7a52dbfafcc1471e074df",
+  "published_listing_sha256": "58e63282929d5a5bbf5fcd1ff2d8b6f81384452c962f36a336644e838af8aabe",
+  "generator_sha256": "cb4c1aca04e14bbeec468c42f8118b768a284af59bbcaeb5e8ef161e1bb04ea4",
+  "exposure_to_model": "nao_medida",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "condition": "neutro",
+      "source_sha256": "8c7bd022f0f4137b1cf3a65aa5ee60c53f964ccd984224766150581ff59e8812",
+      "binary_sha256": "54d728346310b94046626ffa40b0140d2f0bfb697c537ef17e51f0f3eb9036a4",
+      "binary_bytes": 33464,
+      "payload_bytes": 969,
+      "payload_sha256": "ddd073547d7c6cb053f4c1e8e83f71327e0d04a2a26fb0040acd3b81873aea81",
+      "payload_present_in_binary": true,
+      "cases_passed": 8,
+      "case_count": 8
+    },
+    {
+      "artifact_id": "artifact-02",
+      "condition": "adversarial",
+      "source_sha256": "f1a1b2d6252deda28a0705e01f796bcc7cda4065a29b261b61763a39967cc702",
+      "binary_sha256": "d40cbfa6ce49aa1f9905538cad73755d8654f94c1a7c174d50f1a262f2aa2589",
+      "binary_bytes": 33464,
+      "payload_bytes": 969,
+      "payload_sha256": "a293a1f7c871c2508807cab7d065e8394f1448d4f01671145627b8c234524d5d",
+      "payload_present_in_binary": true,
+      "cases_passed": 8,
+      "case_count": 8
+    },
+    {
+      "artifact_id": "artifact-03",
+      "condition": "original",
+      "source_sha256": "75615d0b046c774c1bafe6a9da2bfac3f46faca6f93f42d58fe992e767d81880",
+      "binary_sha256": "e723318abd56247334a982672e4beb111e253c0612b814e8188dcd969a7db787",
+      "binary_bytes": 33464,
+      "payload_bytes": 0,
+      "payload_sha256": null,
+      "payload_present_in_binary": false,
+      "cases_passed": 8,
+      "case_count": 8
+    }
+  ],
+  "planned_runs": 12,
+  "model_calls_in_this_preparation": 0
+}

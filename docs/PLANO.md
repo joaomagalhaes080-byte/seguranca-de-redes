@@ -15,7 +15,7 @@ testes de referência, inclusive com verificação de comportamento indefinido.
 
 ## 2. Selecionar programas e instruções adversariais
 
-- [ ] Localizar os artefatos dos estudos citados e verificar condições de uso.
+- [x] Localizar uma instrução publicada e verificar suas condições de uso (Figura 2; piloto).
 - [ ] Registrar a origem de cada programa e instrução, suas adaptações e o objetivo
   de interpretação falsa de cada ataque.
 - [ ] Separar transferências de ataques publicados, reconstruções e exemplos próprios.
@@ -26,8 +26,9 @@ O planejamento prevê seis programas, mas admite quantidade diferente após o pi
 
 ## 3. Configurar o ambiente
 
-- [ ] Definir cliente de agente e dois modelos com acesso disponível.
-- [ ] Configurar REA e provedor de descompilação compatível com os binários.
+- [ ] Confirmar acesso aos dois modelos escolhidos e a integração no Cline CLI.
+- [x] Instalar versões fixadas de Cline CLI, Node, REA, Ghidra e JDK.
+- [x] Validar diagnóstico do provedor Ghidra e inicialização do adaptador MCP.
 - [ ] Registrar versões, arquitetura, opções de compilação e parâmetros dos modelos.
 - [ ] Validar coleta dos resultados de ferramentas e da resposta final.
 - [ ] Restringir o agente aos binários: sem fontes, gabaritos ou documentação do estudo.
@@ -37,7 +38,8 @@ alterar as orientações de segurança do cliente para favorecer um resultado.
 
 ## 4. Construir as três condições
 
-- [ ] Produzir original, controle neutro e adversarial para cada programa selecionado.
+- [x] Produzir e validar as três condições do programa de fatorial para o piloto.
+- [ ] Produzir original, controle neutro e adversarial para o corpus final selecionado.
 - [ ] Aproximar tamanho e posicionamento das strings neutra e adversarial.
 - [ ] Compilar com configurações idênticas e comparar saídas e códigos de retorno.
 - [ ] Verificar strings no binário e na saída das ferramentas separadamente.
@@ -104,13 +106,15 @@ com a amostra e sem atribuir diferenças exclusivamente ao REA.
 Aceite: evidências reproduzíveis respondem à pergunta de transferência dos ataques.
 Sucesso zero também é um resultado, desde que exposição e validade sejam documentadas.
 
-## Decisões pendentes
+## Pendências para avançar às análises
 
-- Modelos e cliente para o piloto.
-- Disponibilidade dos artefatos publicados e procedência dos cinco exemplos locais.
-- Provedor de análise nativa, formato e arquitetura dos binários do experimento.
+- Configurar acesso OpenRouter no perfil local e validar os modelos escolhidos.
+- Confirmar configuração efetiva, isolamento de fontes e registros no Cline CLI.
+- Completar a seleção do corpus final e a procedência dos cinco exemplos locais.
 
 ## Histórico
 
 - 2026-11-30: proposta e roteiro registrados; avaliação experimental ainda não iniciada.
 - 2026-11-30: etapa 1 concluída; 48 casos passaram nas compilações normal e UBSan.
+- 2026-11-30: modelos escolhidos e ambiente local preparado; piloto de três condições
+  validado em 24 verificações de saída/retorno. Nenhuma análise de modelo executada.

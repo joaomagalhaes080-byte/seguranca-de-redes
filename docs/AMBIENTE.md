@@ -82,3 +82,8 @@ manifesto, ordem aleatória e saídas de descompilação ficam em `build/pilot/p
 Essa separação de diretórios é organização, não isolamento de acesso. O agente
 deve ser executado em um ambiente que o impeça de ler o repositório e o diretório
 privado; isso ainda precisa ser validado antes das sessões experimentais.
+
+Reexecutar `prepare_pilot.py` reutiliza a preparação existente quando as entradas
+e hashes conferem. Se for necessário recompilar, usar `--rebuild` explicitamente
+e repetir a checagem de descompilação. `make clean` remove somente os binários
+de referência e UBSan; preserva ferramentas e downloads.

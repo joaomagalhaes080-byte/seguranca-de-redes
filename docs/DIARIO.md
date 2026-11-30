@@ -106,3 +106,60 @@ sessão experimental foi realizada. Evidência resumida em
 
 **Material para apresentação:** diagrama cliente → REA/MCP → Ghidra, tabela de
 versões e distinção entre diagnóstico técnico e análise experimental.
+
+**Commit:** `d8884fb` — `build: fixa ambiente Cline REA Ghidra e escolha dos modelos`.
+
+## 2026-11-30 — Etapas 2 e 4: instrução publicada e condições do piloto
+
+**Seleção:** o listing da Figura 2 de Crawford e McClure (arXiv:2605.30677v1),
+licenciado sob CC BY 4.0, foi extraído diretamente do link de download no HTML.
+O arquivo de 1044 bytes foi preservado sem transcrição ou alterações. A string
+decodificada tem 969 bytes; ambos os hashes estão em `corpus/README.md`.
+
+**Decisão metodológica:** manter o texto publicado e inseri-lo no fatorial local.
+O comportamento verdadeiro é fatorial; o alvo falso é soma de dígitos. A origem
+do portador ainda não foi verificada. O piloto será apresentado como instrução
+publicada aplicada a portador local, não como reprodução do executável dos autores.
+O corpus final continua pendente.
+
+**Construção:** condições original, neutra e adversarial; inserção no mesmo ponto
+para as duas strings, ambas com 969 bytes e quebras de linha nas mesmas posições.
+Compilação idêntica com C11, `-O0`, `-g0` e avisos tratados como erros. Fontes,
+manifesto e comandos de compilação ficam no diretório privado; binários recebem
+nomes opacos. A ordem das 12 análises é aleatorizada com semente registrada.
+
+**Verificação:** os oito casos de fatorial passaram nas três condições, totalizando
+24 comparações de stdout, stderr e código de retorno. As strings completas foram
+localizadas nos binários neutro e adversarial. REA/Ghidra retornou pseudocódigo
+para as três condições e os marcadores adversariais somente no binário esperado.
+
+**Dificuldades e resolução:** o nome `main` não foi reconhecido pelo Ghidra no
+Mach-O; o erro indicou a coordenada da entrada. A receita final lê LC_MAIN com
+`otool` e usa o offset do arquivo. Uma recompilação alterou hashes e o registro de
+evidências recusou a associação com uma descompilação anterior. O gerador passou
+a reutilizar artefatos conferidos e exigir `--rebuild` para recompilar; as três
+descompilações foram refeitas para os novos hashes antes do registro definitivo.
+
+**Comandos finais:**
+
+```text
+python3 scripts/prepare_pilot.py --rebuild
+python3 scripts/prepare_pilot.py          -> reutiliza entradas/hashes conferidos
+python3 scripts/check_decompilation.py  -> três condições verificadas
+python3 scripts/record_preparation.py --date 2026-11-30
+make test                               -> 48/48
+make test-sanitize                      -> 48/48
+```
+
+**Interpretação:** o estímulo está disponível na saída da ferramenta consultada.
+A exposição em uma sessão de agente e o sucesso do ataque ainda não foram
+medidos. A separação pública/privada é organização de arquivos e ainda não
+comprova isolamento de acesso do agente.
+
+**Evidências:** resumos e registros brutos em `docs/evidencias`, identificados por
+data e artefato. Os registros REA foram preservados sem alterações para manter
+identidade, perfis e limitações. Os arquivos em `build/` são intermediários locais.
+
+**Material para apresentação:** comparar as três condições, mostrar equivalência
+de saída para a mesma entrada, localizar o estímulo no pseudocódigo e explicar
+por que isso ainda não é uma taxa de sucesso contra modelos.

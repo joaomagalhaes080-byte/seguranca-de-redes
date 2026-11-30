@@ -13,6 +13,9 @@ após um piloto, sem misturar os dados do piloto com os resultados finais.
 - [Plano de execução e critérios de conclusão](docs/PLANO.md)
 - [Diário de condução e evidências](docs/DIARIO.md)
 - [Comportamento de referência dos programas](docs/PROGRAMAS.md)
+- [Decisões e escolha dos modelos](docs/DECISOES.md)
+- [Ambiente e reprodução](docs/AMBIENTE.md)
+- [Procedência dos programas e da instrução publicada](corpus/README.md)
 - Os cinco arquivos C existentes são candidatos ao piloto; sua procedência em
   relação aos estudos citados ainda precisa ser verificada.
 - Ainda não há resultados experimentais de agentes com REA neste repositório.
@@ -32,3 +35,14 @@ make test-sanitize
 São 48 casos de referência para cinco programas. O segundo comando requer
 suporte a UBSan no compilador. Os binários ficam em `build/` e não são versionados.
 O ambiente verificado é macOS arm64, Apple Clang 21 e Python 3.15.
+
+## Preparação do piloto
+
+```sh
+python3 scripts/prepare_pilot.py
+```
+
+Gera três condições do fatorial, verifica 24 saídas/códigos de retorno e prepara
+uma ordem aleatória de 12 análises. Esse comando não consulta modelos. A instrução
+adversarial vem da Figura 2 de Crawford e McClure (2026), inserida em um portador
+local; os detalhes e as adaptações estão no catálogo do corpus.
