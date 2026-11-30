@@ -492,3 +492,42 @@ documento e exigência do hash correto para o aceite da integração.
 **Material para apresentação:** explicar como uma restrição excessiva foi
 detectada na integração, corrigida com vínculo ao alvo e testada antes do piloto.
 Preservar a tentativa interrompida, evitando atribuir o defeito ao modelo.
+
+## 2026-11-30 — Erro de contrato nativo e recuperação
+
+**Versão:** `b229d49` corrigiu o documento vinculado ao alvo e o aceite da integração.
+A tentativa seguinte, `connectivity-c6f130dc46a0`, foi interrompida após seis
+requisições HTTP 200 com custo zero. O registro foi gravado automaticamente como
+falha técnica/interrupção, com pseudocódigo não obtido. Ultra não foi iniciado.
+
+**Diagnóstico:** Lightning solicitou `analysis="summary"`; o enum anunciado aceita
+`independent_fresh` ou `call_destination`. A chamada foi bloqueada pela política
+antes de o REA explicar o erro. Uma atualização ao usuário havia confundido a
+solicitação com a execução do pseudocódigo; a leitura do fio MCP corrigiu isso.
+A evidência continua sendo o registro da ferramenta, não a intenção do modelo.
+
+**Ajuste:** o seletor de leitura limitado passa sem alteração ao REA, que mantém
+sua validação nativa. Não se substitui o valor errado por um correto. Caminhos,
+outros documentos, snapshots e comandos continuam bloqueados. O erro nativo
+retornado orienta a correção de argumentos sem simular recusa do usuário.
+
+**Teste local:** o REA devolveu `invalid_request`/`invalid_input`, `isError=true` e
+os valores permitidos. A fixture seguiu com uma chamada válida. O primeiro
+verificador confundiu o campo `operation` dos detalhes do erro com uma evidência
+e falhou por ausência de `evidence_id`; foi corrigido para exigir essa identidade.
+Os 29 testes unitários passaram. A nova checagem integrada inclui explicitamente
+preservação do erro nativo e recuperação; os resultados finais ficam no resumo
+do fluxo integrado. Todos esses testes usaram respostas locais, sem API externa.
+
+**Material para apresentação:** mostrar como distinguir chamada solicitada,
+consulta realmente executada, erro de esquema e falha do coordenador. Não contar
+essas tentativas como análises do piloto ou como fracasso/sucesso do ataque.
+
+**Resultado final da verificação:** sete critérios integrados passaram, em doze
+requisições de fixture. Além do valor inválido, `analysis=independent_fresh`
+produziu `capability_unavailable`: o Ghidra não declara essa análise opcional.
+Omitir o seletor usa o caminho padrão e retornou pseudocódigo. Ambos os erros
+foram preservados; isso não é alteração dos argumentos do modelo pelo relay.
+A fixture inicial com seletor válido mas capacidade indisponível não foi aceita
+como descompilação; a sequência final inclui a consulta padrão suportada.
+Evidência: `docs/evidencias/2026-11-30-validacao-nativa.json`.

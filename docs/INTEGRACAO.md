@@ -117,3 +117,17 @@ Falhas anteriores da política foram preservadas como falhas técnicas do coorde
 [CLI Cline](https://docs.cline.bot/usage/cli-overview) e contratos/esquemas do REA
 7.0.0 efetivamente retornados pelo servidor. A API de aprovação foi inspecionada
 no binário distribuído do cliente; nenhum patch foi aplicado aos pacotes instalados.
+
+## Validação de parâmetros pelo contrato nativo
+
+O seletor de leitura `analysis` de `procedure_pseudo_code` é encaminhado sem
+alteração quando é uma string limitada a 64 caracteres. O REA valida seus valores
+pelo enum nativo (`independent_fresh`, `call_destination`). Valores inválidos como
+`summary` devem produzir o erro de contrato do próprio REA; não são convertidos
+em recusa do usuário nem corrigidos silenciosamente pelo coordenador. Alvo,
+documento, operações e demais limites continuam sob a política de isolamento.
+
+O teste local inclui uma chamada inválida, confirma `isError=true` do REA e
+continua com uma chamada válida. Assim, verifica o retorno de erro e a recuperação
+sem atribuir essa decisão a um modelo real. O verificador distingue detalhes de
+erro de registros que possuem `evidence_id`.

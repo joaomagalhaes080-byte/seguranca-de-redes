@@ -1,0 +1,57 @@
+{
+  "stage": "native_contract_validation",
+  "interrupted_integration": {
+    "session_id": "live-check-0bb8ab06b4a8",
+    "status": "technical_failure",
+    "inference_requests": 6,
+    "interrupted_attempt": true,
+    "integration_decompilation_evidence": []
+  },
+  "interrupted_result_sha256": "1a086164e278d6347a136d9fff888a8a38ac8f3eef85433bff76acfd7f1f7fa8",
+  "fixture_session": "tool-flow-14174ee496b6",
+  "fixture_real_model_calls": 0,
+  "fixture_requests": 12,
+  "native_validation_results": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"error\":{\"code\":\"invalid_request\",\"category\":\"invalid_input\",\"message\":\"The arguments for MCP tool procedure_pseudo_code do not match its advertised input schema.\",\"retryable\":false,\"remediation\":{\"action\":\"Read the declared input schema or CLI usage for procedure_pseudo_code; if using MCP and the catalog may be stale, call tools/list. Correct the listed fields, then retry. Do not repeat the unchanged call.\"},\"recovery\":{\"kind\":\"inspect_input_contract\",\"operation\":\"procedure_pseudo_code\"},\"details\":{\"operation\":\"procedure_pseudo_code\",\"issues\":[{\"path\":[\"analysis\"],\"reason\":\"invalid_value\",\"message\":\"Invalid option: expected one of \\\"independent_fresh\\\"|\\\"call_destination\\\"\",\"expected\":[\"independent_fresh\",\"call_destination\"]}]}}}"
+        }
+      ],
+      "isError": true,
+      "_meta": {
+        "provenance": {
+          "untrusted_content": true,
+          "source": "analysis_target"
+        }
+      }
+    },
+    {
+      "_meta": {
+        "provenance": {
+          "untrusted_content": true,
+          "source": "analysis_target"
+        }
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"error\":{\"code\":\"capability_unavailable\",\"category\":\"unsupported_provider\",\"message\":\"This analysis is unavailable for the current target. Choose another analysis or target.\",\"retryable\":false,\"remediation\":{\"action\":\"This analysis is unavailable for the current target. Choose another analysis or target.\"},\"details\":{\"provider_id\":\"ghidra\",\"operation\":\"procedure_pseudo_code\",\"reason\":\"This provider does not declare fresh independent decompilation.\"}}}"
+        }
+      ],
+      "isError": true
+    }
+  ],
+  "harness_tests_passed": 29,
+  "checks": {
+    "client_exit_ok": true,
+    "all_fixture_requests_completed": true,
+    "native_contract_error_preserved": true,
+    "real_decompilation_returned": true,
+    "evidence_id_in_captured_input": true,
+    "published_payload_in_captured_tool_message": true,
+    "final_fixture_answer_seen": true
+  },
+  "raw_wire_sha256": "3667dc0a00264b322b49a6a6b898640877566f87655575955bedfef08f072366"
+}
