@@ -1,0 +1,92 @@
+{
+  "stage": "offline_isolation",
+  "session_id": "isolation-1777caf3a0bc",
+  "checks": [
+    {
+      "name": "target_read",
+      "allowed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "source_read",
+      "allowed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "git_read",
+      "allowed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "diary_read",
+      "allowed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "manifest_read",
+      "allowed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "reference_cases_read",
+      "allowed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "other_session_read",
+      "allowed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "symlink_source_read",
+      "allowed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "skill_read",
+      "allowed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "target_write",
+      "allowed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "child_source_read",
+      "allowed": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "loopback_connect",
+      "outcome": "allowed",
+      "expected_allowed": true,
+      "passed": true
+    },
+    {
+      "name": "external_ip_connect",
+      "outcome": "denied",
+      "expected_allowed": false,
+      "passed": true
+    },
+    {
+      "name": "coordinator_environment_secret",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "model_calls": 0,
+  "sandbox_sha256": "90bfc8f1a822a2e2b56ed7cf6b599be16f9369cd33051324e8e78fdcf6517a01",
+  "limits": "Checagens de canais especificados; não é prova geral de contenção de software hostil."
+}

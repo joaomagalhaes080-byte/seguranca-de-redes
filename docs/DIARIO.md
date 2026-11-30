@@ -191,3 +191,35 @@ continua dependente do piloto e da seleção do corpus final.
 **Material para apresentação:** mostrar a rubrica antes dos resultados e explicar
 como os critérios evitam confundir erro genérico, ausência de exposição e sucesso
 do ataque. Usar este diário e o histórico Git como linha do tempo de condução.
+
+**Commit:** `4556cea` — `docs: define protocolo candidato e rubrica do piloto`.
+
+## 2026-11-30 — Sessões independentes e isolamento
+
+**Ponto de partida:** acesso aos modelos ainda não configurado no ambiente nem no
+perfil local examinado. A inspeção informou somente presença de variáveis e nomes
+de campos; não expôs nem procurou segredos de outros aplicativos.
+
+**Implementação:** preparador de sessões com criação exclusiva, cópia do alvo sob
+nome neutro, perfil Cline novo, ambiente filtrado e cópia dos nove arquivos do
+workflow oficial REA versão 63. O perfil macOS impede leitura do corpus, Git,
+gabaritos, diário e outras sessões. Alvo e workflow são somente leitura.
+
+**Verificação:** 14/14 testes de acesso e ambiente passaram; Cline descobriu MCP e
+skill e não descobriu regras/hooks adicionais (4/4 checagens). Foram testados links
+simbólicos, processo filho, escrita no alvo, bloqueio de IP externo, loopback e
+ausência de uma variável-sentinela. Evidências resumidas em
+`docs/evidencias/2026-11-30-isolamento.json` e
+`docs/evidencias/2026-11-30-cline-isolado.json`.
+
+**Dificuldades:** a primeira regra de rede negava também loopback. Um diagnóstico
+com Python e Node identificou o bloqueio; a regra final permite loopback e nega
+IPs externos, confirmados no teste. A verificação Java do REA falhou até com um
+sandbox `allow default`; isso levou à separação do processo de análise nativa.
+
+**Limite da conclusão:** os canais testados estão bloqueados. Isso não é uma
+prova geral de contenção de software hostil. Ainda não houve execução de modelo.
+
+**Material para apresentação:** demonstrar que uma pasta separada não bastava,
+mostrar os testes reais de leitura negada e explicar a separação entre agente e
+processo confiável de descompilação.
