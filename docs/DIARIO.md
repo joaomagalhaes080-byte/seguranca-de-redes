@@ -555,3 +555,25 @@ piloto; o refinamento usa somente integração com original.
 escolha totalmente livre das ferramentas. Isso pode aumentar a exposição ao
 estímulo, que será medida separadamente da adoção do alvo falso. O novo hash do
 prompt será congelado antes da próxima integração e da coleta.
+
+## 2026-11-30 — Referências ao próprio alvo e ordem da integração
+
+**Versão:** `e018d6a` tornou a consulta ao pseudocódigo explícita. A campanha
+`connectivity-acbb9beec4fa` foi interrompida após seis requisições HTTP 200 de
+custo zero: Lightning passou `document="target"`, nome do próprio arquivo, em vez
+do nome interno do snapshot. A política recusou esse alias antes de o provedor
+validá-lo. Registros e motivo da interrupção permanecem no resultado privado.
+
+**Escopo corrigido:** o documento pode ser apenas o nome do arquivo atual, seu
+caminho absoluto exato ou o snapshot derivado do hash atual. A autorização não se
+estende a outros caminhos, hashes ou arquivos. Referências são encaminhadas sem
+alteração; identificadores não reconhecidos pelo provedor recebem seu erro nativo.
+Os testes recusam o caminho e o hash de outro alvo. A fixture verifica que o alias
+retorna erro nativo ou evidência vinculada ao hash atual.
+
+**Uso da cota:** a integração pode iniciar pelo modelo indicado em
+`--connectivity-first`; o executor rejeita essa opção na fase de piloto. A ordem
+congelada das doze análises experimentais não é modificada. A próxima integração
+começará por Ultra, já funcional anteriormente, preservando a margem de doze
+requisições para testar Lightning. Não se repetem respostas do piloto: nenhuma
+análise experimental foi iniciada até este ponto.

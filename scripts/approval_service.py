@@ -35,9 +35,10 @@ def approve_tool(name, inputs, target):
         "rea__search_procedures", "rea__search_strings", "rea__procedure_pseudo_code",
     }:
         document = inputs["document"]
-        if not isinstance(document, str) or not re.fullmatch(r"target-[0-9a-f]{12}\.bin", document):
+        if not isinstance(document, str):
             return False
-        if document != current_document(target):
+        expected = current_document(target)
+        if expected is None or document not in {expected, target.name, str(target)}:
             return False
         inputs = {k: v for k, v in inputs.items() if k != "document"}
     if name == "skills":

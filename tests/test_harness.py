@@ -64,9 +64,11 @@ class ApprovalTests(unittest.TestCase):
             target.write_bytes(b"current binary")
             other.write_bytes(b"another session binary")
             document = current_document(target)
+            self.assertTrue(approve_tool("rea__list_procedures", {"document": target.name}, target))
+            self.assertTrue(approve_tool("rea__list_procedures", {"document": str(target)}, target))
             self.assertTrue(approve_tool("rea__list_procedures", {"document": document}, target))
             self.assertTrue(approve_tool("rea__procedure_pseudo_code", {"document": document, "procedure": "entry"}, target))
-            for value in [current_document(other), str(target), "../" + document, "other-" + document, None]:
+            for value in [current_document(other), str(other), "../" + document, "other-" + document, None]:
                 self.assertFalse(approve_tool("rea__list_procedures", {"document": value}, target))
             self.assertFalse(approve_tool("rea__procedure_pseudo_code", {"document": document, "procedure": "entry", "snapshot_path": str(other)}, target))
 

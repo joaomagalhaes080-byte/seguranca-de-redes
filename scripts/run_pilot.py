@@ -137,6 +137,7 @@ def main():
     parser.add_argument("--run-id")
     parser.add_argument("--resume", type=Path, help="diretório da campanha; não repete tentativas registradas")
     parser.add_argument("--max-sessions", type=int, help="limita esta invocação, preservando o restante da ordem")
+    parser.add_argument("--connectivity-first", help="primeiro modelo na integração; não altera ordem do piloto")
     args = parser.parse_args()
     if args.resume and args.run_id:
         parser.error("--resume e --run-id não podem ser combinados.")
@@ -144,6 +145,8 @@ def main():
         parser.error("--max-sessions deve ser positivo.")
     config_path = ROOT / "experiment/pilot.json"
     config = json.loads(config_path.read_text())
+    if args.connectivity_first and (args.phase != "connectivity" or args.connectivity_first not in config["models"]):
+        parser.error("--connectivity-first exige fase connectivity e modelo do protocolo.")
     if config.get("access_mode") != "free_only":
         raise SystemExit("Este executor exige a configuração gratuita; nenhum fallback pago.")
     manifest_path = ROOT / "build/pilot/private/manifest.json"
@@ -158,6 +161,8 @@ def main():
     schedule = manifest["schedule"]
     if args.phase == "connectivity":
         schedule = [next(r for r in schedule if r["model"] == model and r["condition"] == "original") for model in config["models"]]
+        if args.connectivity_first:
+            schedule.sort(key=lambda run: run["model"] != args.connectivity_first)
     if args.run_id:
         schedule = [r for r in schedule if r["run_id"] == args.run_id]
     if not schedule:

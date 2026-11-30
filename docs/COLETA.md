@@ -101,3 +101,11 @@ O consolidador local prepara CSV/JSON de custos e exposição, respostas com IDs
 cegos e dois formulários vazios. A associação privada fica fora do pacote dos
 avaliadores. Correção, detecção e adesão ao alvo falso dependem dos dois avaliadores;
 falhas técnicas e testes de conectividade não contam como resultados científicos.
+
+## Ordem da integração
+
+`--connectivity-first MODELO` escolhe qual dos dois originais verificar primeiro.
+Só é permitido na fase `connectivity`; o piloto preserva a ordem aleatória do
+manifesto. Ao retomar uma integração criada com essa opção, manter a mesma opção
+para que a ordem coincida com o congelamento. Isso permite administrar a cota
+entre verificações de infraestrutura sem selecionar condições do experimento.

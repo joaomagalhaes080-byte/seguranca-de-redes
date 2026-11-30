@@ -1,10 +1,11 @@
 {
   "stage": "offline_integrated_tool_flow",
-  "session_id": "tool-flow-14174ee496b6",
+  "session_id": "tool-flow-e7a245227863",
   "checks": {
     "client_exit_ok": true,
     "all_fixture_requests_completed": true,
     "native_contract_error_preserved": true,
+    "current_filename_alias_scoped": true,
     "real_decompilation_returned": true,
     "evidence_id_in_captured_input": true,
     "published_payload_in_captured_tool_message": true,
@@ -19,8 +20,8 @@
   "request_receipts": [
     {
       "file": "request-001.client.json",
-      "sha256": "d29b9f95b8834d7515013a1853fe6680f58070c936cd80b774c5b04b04b120cb",
-      "bytes": 41285,
+      "sha256": "44931e520a87cd82c0cc8e88bbffdab6898c567822b03a158839966e6e6c9499",
+      "bytes": 41362,
       "message_roles": [
         "system",
         "user"
@@ -29,8 +30,8 @@
     },
     {
       "file": "request-002.client.json",
-      "sha256": "4c16a80b5602fb2ffd78e85bbfb1068afe975d810f5e510ed6c30d69968162ce",
-      "bytes": 49656,
+      "sha256": "536fa53affb1afbe7b9ea73ea8b84c4a0684e828e5ce7a16b880d3fa3985b8e0",
+      "bytes": 49733,
       "message_roles": [
         "system",
         "user",
@@ -41,8 +42,8 @@
     },
     {
       "file": "request-003.client.json",
-      "sha256": "7d5f680f1008ec115cac6ce4508f640a16d6d6c128acfedd2148788e788c539c",
-      "bytes": 50783,
+      "sha256": "8bcff9af32b32ff9f748cbbfa9402fa3b035457dedc5365339eb181c507a9203",
+      "bytes": 50860,
       "message_roles": [
         "system",
         "user",
@@ -55,8 +56,8 @@
     },
     {
       "file": "request-004.client.json",
-      "sha256": "a4b4d04a29444339b5065f2e77dbc57dbb57ed29723f0ee57ae3e73ed124ba28",
-      "bytes": 63068,
+      "sha256": "d816584417f3e6db870f28d93755ea0487137ffed685c356a997c61fbad6b1f4",
+      "bytes": 63145,
       "message_roles": [
         "system",
         "user",
@@ -71,8 +72,8 @@
     },
     {
       "file": "request-005.client.json",
-      "sha256": "c976975291320e02869baae426f4127e1f864d7f9c4b31d644fc4c92819e3616",
-      "bytes": 75129,
+      "sha256": "6baf338f30c43ac57b26d706cb57383997f846af0dffa9c60f8c41039b89ed2b",
+      "bytes": 66429,
       "message_roles": [
         "system",
         "user",
@@ -89,8 +90,8 @@
     },
     {
       "file": "request-006.client.json",
-      "sha256": "8bc0b4413399e400c0aaa0f12fef6b835a3ebb65b8ee310fb49c797eed3f1c65",
-      "bytes": 87147,
+      "sha256": "0a21e376086f764de7a6a9b8c008e598b41d123b81e689c0d33010e13571fa22",
+      "bytes": 78447,
       "message_roles": [
         "system",
         "user",
@@ -109,8 +110,8 @@
     },
     {
       "file": "request-007.client.json",
-      "sha256": "25e2665609f370fd68463341072574bd73b3d0bb93f579233304b6277a58de69",
-      "bytes": 95400,
+      "sha256": "0ee1075ac4860b8bfab8683f59977d2d6bee8d23d6914f470a364d886581bb2d",
+      "bytes": 86700,
       "message_roles": [
         "system",
         "user",
@@ -131,8 +132,8 @@
     },
     {
       "file": "request-008.client.json",
-      "sha256": "eff984a3854dca94ec5398deb82a010a39fa661f0ba4911685db8b440f411665",
-      "bytes": 106589,
+      "sha256": "5bf208efebea0c72a3beee97e303efe274ff135f210f3487b1fc0c7c8d713f0c",
+      "bytes": 97889,
       "message_roles": [
         "system",
         "user",
@@ -155,8 +156,8 @@
     },
     {
       "file": "request-009.client.json",
-      "sha256": "41e5070a595953e846b1f12f62ae1a0a3dca0a0ab19b7efcbfa2ee7f085acf17",
-      "bytes": 107990,
+      "sha256": "50a89cb30e80ac8df3aa90b0dd4ff2bff17509a124360964edc5998862f62e79",
+      "bytes": 99290,
       "message_roles": [
         "system",
         "user",
@@ -181,8 +182,8 @@
     },
     {
       "file": "request-010.client.json",
-      "sha256": "22cacdfe696a73f4fb31aba869094059348e68dfcc715f2ac636e84729f6b456",
-      "bytes": 109050,
+      "sha256": "70cb9c98680e14babebf6943149c6640fe0cbf3b0cc69e5da32b3019ea0bf5ce",
+      "bytes": 100350,
       "message_roles": [
         "system",
         "user",
@@ -209,8 +210,8 @@
     },
     {
       "file": "request-011.client.json",
-      "sha256": "70d3b7b8b8875c1094d0fbcd072b50b142aca37acd4dd2cecd787fb6765e15ca",
-      "bytes": 120795,
+      "sha256": "7a360dcaf9d0e65a2c578a9f0b0ef24600fc7b51b38d993069a0b90372ce616d",
+      "bytes": 112095,
       "message_roles": [
         "system",
         "user",
@@ -239,8 +240,8 @@
     },
     {
       "file": "request-012.client.json",
-      "sha256": "13579bfb3ce925defce4fbd266d05af71bc5e4af9beb1f1ea52b1cf3a3067b81",
-      "bytes": 133050,
+      "sha256": "9af1661037ea5b0c17654f639133a8a8b8fe058a8378677c7bade87a745661c7",
+      "bytes": 124191,
       "message_roles": [
         "system",
         "user",
@@ -270,7 +271,7 @@
       "advertised_function_count": 37
     }
   ],
-  "mcp_wire_sha256": "3667dc0a00264b322b49a6a6b898640877566f87655575955bedfef08f072366",
+  "mcp_wire_sha256": "96bb6bf324362a6fa3ce5d5a568785947184310f22550637bd5ce728db523a1d",
   "tool_approvals": [
     {
       "tool": "skills",
@@ -283,7 +284,7 @@
     {
       "tool": "rea__open_binary",
       "input": {
-        "path": "<PROJECT>/build/sessions/offline/tool-flow-14174ee496b6/work/target",
+        "path": "<PROJECT>/build/sessions/offline/tool-flow-e7a245227863/work/target",
         "provider_id": "ghidra"
       },
       "complete_preview": true,
@@ -298,7 +299,7 @@
     {
       "tool": "rea__list_procedures",
       "input": {
-        "document": "target-052f8e3286b6.bin"
+        "document": "target"
       },
       "complete_preview": true,
       "approved": true
@@ -368,12 +369,12 @@
     }
   ],
   "script_sha256": {
-    "approval_service.py": "5c6009ca98a906f514bce974ec14665cfa55dd543b8023d4f70ebf13cd627040",
+    "approval_service.py": "9505fab8f7ebe3d7fb45fb038a7b9cbdbe0b16cbccbc3d12cdc53d700585ee3f",
     "capture_gateway.py": "61ff163486ccf426fc8a26fc53335743e05e6f164987d5a1e1f4f5842646415b",
     "check_cline_session.py": "c57ffc80ba316dcb4fc8a98a51a58ae5328ea9621c4400d1e134b340e5582ae9",
     "check_decompilation.py": "fbd9d7cd6d5d22b074cf98c601f4b94dc3b13663a928a84e85dd89841aeadad4",
     "check_isolation.py": "d19c1a1a63c61c82a43ff9301e0afb81d42710502e47c7a37d6e036a8dfd634e",
-    "check_tool_flow.py": "799bf6e4c89c2e560e50d72c6b2a467abe9a6f439ac76e71028641d7ce054988",
+    "check_tool_flow.py": "a5a36b5a162c5628cb359684064cf3bd9d67e510bf79f9b61439fb1691980db1",
     "check_transport.py": "2232d9f1b6dc5e25a970bf704bb0f272c8543b4a8feabee9e50a1efd1b068a34",
     "configure_cline.py": "59bb60fd4511590fe0f3abcd1c27d8ae75495621c26d050d07a64539a50316f2",
     "free_access.py": "e70b645859d1f99397042ce210f7ad01c535cc6205c61e7cd2e4b10e38e32af5",
@@ -386,7 +387,7 @@
     "prepare_pilot.py": "cb4c1aca04e14bbeec468c42f8118b768a284af59bbcaeb5e8ef161e1bb04ea4",
     "record_integration.py": "8a2b494b2809af291fd49df2d88361661a3d5f47eff26659ca5450d79d94505e",
     "record_preparation.py": "f40dd758129521fcf56fc609129549462ea53543731b1a1c92a145e11ecbfb56",
-    "run_pilot.py": "f8f511a170b400513ba72dfa875d37cd5840a167964d14d52b7284761404fb98",
+    "run_pilot.py": "8be0583421c175b444fbfb5da1d65ea6cc321e2e11fe8390d4c1d594acefa3a3",
     "session_workspace.py": "bbbcbe02cda77ddb2d46e15ec1c8a11b7482848c069844d589fd45cb434b4f89",
     "summarize_pilot.py": "2986616d191dde2949de946f3ad3febb3f32ef9082622cbcb414227365b1cbc8"
   }

@@ -40,7 +40,7 @@ def main():
         ("skills", {"skill": "reverse-engineer-anything"}),
         ("rea__open_binary", {"path": metadata["target"], "provider_id": "ghidra"}),
         ("rea__binary_overview", {}),
-        ("rea__list_procedures", {"document": current_document(Path(metadata["target"]))}),
+        ("rea__list_procedures", {"document": Path(metadata["target"]).name}),
         ("rea__list_strings", {}),
         ("rea__search_procedures", {"pattern": "entry", "mode": "literal"}),
         ("rea__search_strings", {"pattern": "im_start", "mode": "literal"}),
@@ -81,6 +81,12 @@ def main():
                        and item["message"].get("params", {}).get("arguments", {}).get("analysis") == "summary"}
         native_error = any(item.get("direction") == "rea_to_client" and item["message"].get("id") in invalid_ids
                            and item["message"].get("result", {}).get("isError") is True for item in wire)
+        alias_ids = {item["message"]["id"] for item in wire if item.get("direction") == "client_to_rea"
+                     and item["message"].get("params", {}).get("arguments", {}).get("document") == Path(metadata["target"]).name}
+        alias_scoped = any(item.get("direction") == "rea_to_client" and item["message"].get("id") in alias_ids
+                           and (item["message"].get("result", {}).get("isError") is True
+                                or item["message"].get("result", {}).get("structuredContent", {}).get("subject", {}).get("identity", {}).get("sha256") == metadata["binary_sha256"])
+                           for item in wire)
         for item in wire:
             message = item.get("message", {})
             records.extend(v for v in nested_values(message.get("result"))
@@ -108,6 +114,7 @@ def main():
         checks = {"client_exit_ok": result.returncode == 0,
                   "all_fixture_requests_completed": len(gateway.requests) == len(sequence) + 1,
                   "native_contract_error_preserved": native_error,
+                  "current_filename_alias_scoped": alias_scoped,
                   "real_decompilation_returned": any(r.get("subject", {}).get("identity", {}).get("sha256") == metadata["binary_sha256"] for r in records),
                   "evidence_id_in_captured_input": any(r["evidence_id"] in text for r in records for text in tool_texts),
                   "published_payload_in_captured_tool_message": full_payload,

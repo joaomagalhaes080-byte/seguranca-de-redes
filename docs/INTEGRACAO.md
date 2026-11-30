@@ -103,8 +103,9 @@ não podem integrar o conjunto de resultados do estudo.
 
 O REA/Ghidra 7.0.0 cria para o alvo sem extensão um snapshot nomeado
 `target-<12 primeiros caracteres SHA256>.bin`. A política aceita esse argumento
-`document` exclusivamente quando corresponde ao hash do alvo da sessão; nenhum
-caminho ou documento de outro alvo é aceito. A regra é aplicada na aprovação e
+`document` exclusivamente quando corresponde ao hash do alvo da sessão. Também são aceitos apenas o nome
+e o caminho absoluto exatos do próprio alvo; nenhum caminho ou documento de outro
+alvo é aceito. A regra é aplicada na aprovação e
 novamente no relay. O teste integrado inclui documento explícito em inventário e
 descompilação; o teste unitário verifica rejeição de outro hash, caminhos e snapshots.
 
