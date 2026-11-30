@@ -20,9 +20,15 @@ após um piloto, sem misturar os dados do piloto com os resultados finais.
 - [Isolamento e verificações das sessões](docs/ISOLAMENTO.md)
 - [Integração instrumentada e testes offline](docs/INTEGRACAO.md)
 - [Coleta autenticada e controles de custo](docs/COLETA.md)
+- [Roteiro de evidências para a apresentação](docs/APRESENTACAO.md)
 - Os cinco arquivos C existentes são candidatos ao piloto; sua procedência em
   relação aos estudos citados ainda precisa ser verificada.
 - Ainda não há resultados experimentais de agentes com REA neste repositório.
+
+O planejamento atual usa somente modelos `:free`, sem fallback pago. A cota é de
+requisições, e uma análise pode exigir várias delas. As rotas gratuitas ainda
+precisam passar pela integração. O usuário autorizou o envio dos dados descritos em
+`docs/EXPORTACAO.md`, condicionado à gratuidade. Ver `docs/COLETA.md`.
 
 As etapas são registradas em commits. Configurações, dados e conclusões devem
 distinguir exemplos publicados, reconstruídos e elaborados pelo grupo.

@@ -5,6 +5,7 @@ import subprocess
 import uuid
 
 from capture_gateway import CaptureGateway, fixture_completion
+from free_access import provider_for
 from session_workspace import ROOT, cline_command, prepare_session, session_environment, write_json
 
 
@@ -16,7 +17,7 @@ def main():
     def fixture(request, index):
         return fixture_completion(metadata["model"], "OFFLINE_TRANSPORT_CHECK_ONLY", request.get("stream", False))
 
-    with CaptureGateway(session / "capture", metadata["model"], config["provider"], fixture=fixture, max_requests=2) as gateway:
+    with CaptureGateway(session / "capture", metadata["model"], provider_for(config, metadata["model"]), fixture=fixture, max_requests=2) as gateway:
         env = session_environment(metadata)
         auth = subprocess.run(
             cline_command(metadata, ["auth", "openai", "--apikey", gateway.token,

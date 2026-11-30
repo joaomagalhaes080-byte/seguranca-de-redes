@@ -345,3 +345,50 @@ de conectividade e não dados de programas.
 pacote de respostas com IDs cegos para dois avaliadores. Não são gerados rótulos
 automáticos de sucesso do ataque ou correção. A coleta real permanece pendente
 enquanto a autorização específica não for recebida.
+
+## 2026-11-30 — Continuação com modelos gratuitos e registro para apresentação
+
+**Solicitação:** continuar o projeto, registrar todos os passos e permitir explicar
+a condução em uma apresentação. As perguntas anteriores sobre pagamento orientaram
+a preparação de acesso exclusivamente gratuito, sem fallback pago.
+
+**Catálogo:** consultas públicas, sem chave ou dados dos programas, não encontraram
+endpoints `:free` de Qwen3-32B e GPT-OSS-120B. Gemma 4 31B/Google AI Studio e
+Nemotron 3 Ultra/NVIDIA apresentaram preço zero e suporte a ferramentas. Foram
+selecionados como novos candidatos. A configuração paga anterior foi preservada
+em `experiment/history/pilot-paid-before-free.json`; não houve coleta experimental
+que misturasse os dois pares de modelos.
+
+**Controles:** criados verificação de catálogo/cota, preço máximo zero, rotas
+fixas, reserva de duas requisições e limite de doze chamadas por sessão. Cota não
+verificável, custo desconhecido ou diferente de zero interrompe a coleta. Sessões
+não começam sem margem para seu limite. A retomada conserva ordem/configuração e
+não repete tentativas, incluindo interrupções entre a sessão e sua consolidação.
+Campanhas concorrentes locais são recusadas.
+
+**Verificação sintética autenticada:** uma tentativa no Gemma retornou HTTP 429;
+o serviço informou capacidade temporariamente limitada no pool compartilhado.
+Nenhuma inferência foi servida e nenhum dado dos binários foi enviado nesse teste.
+A ausência de recibo não foi classificada como custo zero confirmado. Não houve
+retentativa paga. O Nemotron ainda não foi validado por esse teste.
+
+**Preparação:** a pasta anterior foi preservada em `build/history`. A nova
+configuração gerou novamente os três binários e a ordem de doze análises;
+24/24 verificações funcionais passaram. REA/Ghidra confirmou os hashes e marcadores
+nas três condições. Os resumos e registros de descompilação foram atualizados;
+as versões anteriores continuam acessíveis no histórico Git.
+
+**Testes:** 26/26 testes do harness passaram, sem API externa. O fluxo Cline/REA
+com fixture também passou nos seis critérios, em dez requisições locais, usando
+`--retries 0`. Isso verifica a infraestrutura e a entrega do estímulo à fixture;
+não mede raciocínio ou sucesso adversarial em modelos reais.
+
+**Autorização:** o usuário respondeu à pergunta específica de exportação:
+“Autorizo esse envio usando somente modelos gratuitos”. O escopo compreende
+OpenRouter/Google AI Studio/NVIDIA, prompts, descrições de ferramentas, metadados,
+pseudocódigo e strings, para duas integrações e doze análises. Registrado em
+`docs/EXPORTACAO.md`. A condição de gratuidade permanece obrigatória.
+
+**Material para apresentação:** criado `docs/APRESENTACAO.md`, ligando pergunta,
+decisões, controles, verificações e limitações às respectivas evidências. Os campos
+de resultados científicos permanecem pendentes até a coleta e revisão humana.

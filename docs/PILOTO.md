@@ -61,7 +61,9 @@ em uma área de trabalho nova, para não informar condição ou função pelo no
 
 ## Pré-condições para iniciar as 12 sessões
 
-- Acesso autenticado aos dois modelos e confirmação da rota DeepInfra sem fallback.
+- Acesso aos dois candidatos gratuitos e confirmação das rotas Google AI Studio/NVIDIA
+  sem fallback, conforme `experiment/pilot.json` e `docs/COLETA.md`. Os testes pagos
+  anteriores na DeepInfra não validam essas novas rotas.
 - Registro dos parâmetros efetivamente enviados pelo cliente, incluindo reasoning,
   temperatura e limites; valores não configuráveis devem ser declarados.
 - Exportação das instruções de segurança e configuração do cliente fixado.

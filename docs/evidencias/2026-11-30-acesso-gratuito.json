@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-30",
+  "stage": "free_access_preparation",
+  "catalogue": [
+    {
+      "model": "qwen/qwen3-32b:free",
+      "source": "https://openrouter.ai/api/v1/models/qwen/qwen3-32b:free/endpoints",
+      "raw_sha256": "ba8bc0cd87ab58fabd6e093937fa071644f1857b21b36f10a0180676441885be",
+      "endpoints": []
+    },
+    {
+      "model": "openai/gpt-oss-120b:free",
+      "source": "https://openrouter.ai/api/v1/models/openai/gpt-oss-120b:free/endpoints",
+      "raw_sha256": "3e301d7116fa8e7441ad81eb88b789916312e14b1312284f911c7dd4ba7fa006",
+      "endpoints": []
+    },
+    {
+      "model": "google/gemma-4-31b-it:free",
+      "source": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it:free/endpoints",
+      "raw_sha256": "c3baf9c31ad0a64402d4e058e45df3c66a3dac49f7a99c98d876a65dc764ddb4",
+      "endpoints": [
+        {
+          "name": "Google AI Studio | google/gemma-4-31b-it-20260402:free",
+          "provider_name": "Google AI Studio",
+          "tag": "google-ai-studio",
+          "pricing": {
+            "prompt": "0",
+            "completion": "0",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "seed",
+            "response_format",
+            "tools",
+            "tool_choice"
+          ],
+          "supports_tool_choice": {
+            "none": true,
+            "auto": true,
+            "required": true,
+            "function": true
+          },
+          "context_length": 262144
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "source": "https://openrouter.ai/api/v1/models/nvidia/nemotron-3-ultra-550b-a55b:free/endpoints",
+      "raw_sha256": "b4c04509a15ab43c7de8c488338ae42974a21c3dcc048416fe7056ac0f270ee3",
+      "endpoints": [
+        {
+          "name": "Nvidia | nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+          "provider_name": "Nvidia",
+          "tag": "nvidia",
+          "pricing": {
+            "prompt": "0",
+            "completion": "0",
+            "discount": 0
+          },
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "temperature",
+            "max_tokens",
+            "seed",
+            "top_p",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "supports_tool_choice": {
+            "none": true,
+            "auto": true,
+            "required": true,
+            "function": true
+          },
+          "context_length": 1000000
+        }
+      ]
+    }
+  ],
+  "synthetic_preflight": {
+    "authentication_valid": true,
+    "real_inference_requests": 1,
+    "served_inferences": 0,
+    "models": [
+      {
+        "model": "google/gemma-4-31b-it:free",
+        "catalog_http_status": 200,
+        "candidate_endpoints": [
+          {
+            "name": "Google AI Studio | google/gemma-4-31b-it-20260402:free",
+            "provider_name": "Google AI Studio",
+            "tag": "google-ai-studio",
+            "quantization": "unknown",
+            "pricing": {
+              "prompt": "0",
+              "completion": "0",
+              "discount": 0
+            },
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "seed",
+              "response_format",
+              "tools",
+              "tool_choice"
+            ]
+          }
+        ],
+        "inference": {
+          "http_status": 429,
+          "provider": null,
+          "returned_model": null,
+          "usage": null,
+          "expected_tool_returned": false,
+          "error": {
+            "message": "Provider returned error",
+            "code": 429,
+            "metadata": {
+              "raw": "google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+              "provider_name": "Google AI Studio",
+              "is_byok": false,
+              "provider_error_code": "429",
+              "limit_source": "upstream_provider_shared_pool",
+              "remedy_hint": "Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."
+            }
+          },
+          "zero_cost_confirmed": false
+        }
+      }
+    ],
+    "ready_for_integration": false
+  },
+  "binary_data_exported": false,
+  "pilot_analyses": 0
+}

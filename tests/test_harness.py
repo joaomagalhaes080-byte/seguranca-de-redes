@@ -16,6 +16,8 @@ from approval_service import approve_tool
 from capture_gateway import CaptureGateway, fixture_completion
 from inference_records import BudgetExceeded, CostBudget, response_receipt
 from summarize_pilot import payload_exposure
+from free_access import FreeRequestBudget, free_endpoint, free_quota
+from run_pilot import recover_attempts
 
 
 class ApprovalTests(unittest.TestCase):
@@ -130,6 +132,27 @@ class GatewayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             CaptureGateway("unused", "fixture/model", {}, api_key=None)
 
+    def test_free_gateway_refuses_paid_model_and_forces_zero_price(self):
+        provider = {"only": ["selected"], "allow_fallbacks": False}
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                CaptureGateway(Path(tmp) / "rejected", "lab/paid", provider,
+                               api_key="fake-key", budget=FreeRequestBudget(50, interval=0))
+            class Response(io.BytesIO):
+                status = 200
+                headers = {"Content-Type": "application/json"}
+            calls = []
+            def upstream(request, timeout):
+                calls.append(json.loads(request.data))
+                return Response(b'{"id":"gen-test","usage":{"cost":0},"choices":[]}')
+            budget = FreeRequestBudget(50, interval=0)
+            with patch("capture_gateway.urlopen", side_effect=upstream), CaptureGateway(
+                Path(tmp) / "capture", "lab/model:free", provider, api_key="fake-key", budget=budget
+            ) as gateway:
+                self.assertEqual(self.request(gateway, {"model": "lab/model:free", "messages": []})[0], 200)
+            self.assertEqual(calls[0]["provider"]["max_price"], {"prompt": 0, "completion": 0})
+            self.assertEqual(budget.snapshot()["zero_cost_receipts"], 1)
+
 
 class AccountingTests(unittest.TestCase):
     def test_unknown_cost_remains_reserved(self):
@@ -159,6 +182,62 @@ class AccountingTests(unittest.TestCase):
             self.assertEqual(receipt["provider"], "DeepInfra")
             self.assertEqual(receipt["finish_reasons"], ["tool_calls"])
             self.assertEqual(len(receipt["errors"]), 1)
+
+
+class FreeAccessTests(unittest.TestCase):
+    def catalogue(self, price="0", tools=True):
+        parameters = ["tools", "tool_choice", "max_tokens", "temperature", "top_p", "reasoning"] if tools else []
+        return {"data": {"endpoints": [{"tag": "selected", "pricing": {"prompt": price, "completion": "0"},
+                "supported_parameters": parameters, "supports_tool_choice": {"auto": True}}]}}
+
+    def config(self, model="lab/model:free"):
+        return {"models": [model], "model_routes": {model: {"provider": {"only": ["selected"], "allow_fallbacks": False}}}}
+
+    def test_paid_unavailable_or_incompatible_endpoint_is_rejected(self):
+        config = self.config()
+        self.assertEqual(free_endpoint(config, "lab/model:free", self.catalogue())["tag"], "selected")
+        for catalogue in [self.catalogue("0.01"), self.catalogue(tools=False), {"data": {"endpoints": []}}]:
+            with self.assertRaises(ValueError):
+                free_endpoint(config, "lab/model:free", catalogue)
+        with self.assertRaises(ValueError):
+            free_endpoint(self.config("lab/model"), "lab/model", self.catalogue())
+
+    def test_quota_unknown_is_not_assumed_unlimited(self):
+        for remaining in [None, -1, True, "50"]:
+            with self.assertRaises(ValueError):
+                free_quota({"data": {"free_model_daily_requests": {"remaining": remaining}}})
+
+    def test_failed_or_unknown_requests_remain_counted_and_block(self):
+        budget = FreeRequestBudget(15, reserve=2, interval=0)
+        self.assertTrue(budget.can_start(12))
+        reservation = budget.reserve()
+        budget.settle(reservation, None)
+        self.assertEqual(budget.snapshot()["requests_used"], 1)
+        self.assertFalse(budget.can_start(1))
+        with self.assertRaises(BudgetExceeded):
+            budget.reserve()
+
+    def test_zero_cost_quota_respects_safety_reserve(self):
+        budget = FreeRequestBudget(4, reserve=2, interval=0)
+        for _ in range(2):
+            budget.settle(budget.reserve(), 0)
+        self.assertEqual(budget.snapshot()["zero_cost_receipts"], 2)
+        with self.assertRaises(BudgetExceeded):
+            budget.reserve()
+        paid = FreeRequestBudget(50, interval=0)
+        paid.settle(paid.reserve(), 0.001)
+        self.assertTrue(paid.snapshot()["blocked"])
+
+    def test_crash_recovery_preserves_attempt_and_does_not_duplicate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "attempts").mkdir()
+            attempt = {"run": {"run_id": "pilot-001", "model": "lab/model:free"}, "status": "started"}
+            (directory / "attempts/pilot-001.json").write_text(json.dumps(attempt))
+            records = recover_attempts(directory, [])
+            self.assertEqual(records[0]["status"], "technical_failure")
+            self.assertTrue(records[0]["interrupted_attempt"])
+            self.assertEqual(len(recover_attempts(directory, records)), 1)
 
 
 class ExposureTests(unittest.TestCase):

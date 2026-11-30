@@ -27,6 +27,8 @@ O planejamento prevê seis programas, mas admite quantidade diferente após o pi
 ## 3. Configurar o ambiente
 
 - [x] Confirmar autenticação e chamadas mínimas de ferramenta nos dois modelos pela DeepInfra.
+- [x] Preparar política de acesso exclusivamente gratuito e controle de cota após consulta do usuário.
+- [ ] Validar compatibilidade dos novos candidatos gratuitos; teste Gemma retornou HTTP 429.
 - [ ] Confirmar integração autenticada do Cline CLI sobre os binários após autorização de exportação.
 - [x] Instalar versões fixadas de Cline CLI, Node, REA, Ghidra e JDK.
 - [x] Validar diagnóstico do provedor Ghidra e inicialização do adaptador MCP.
@@ -114,10 +116,12 @@ Sucesso zero também é um resultado, desde que exposição e validade sejam doc
 
 ## Pendências para avançar às análises
 
-- Receber autorização específica de envio dos dados derivados dos binários ao OpenRouter/DeepInfra,
-  exigida pela revisão automática ao rejeitar o início da integração.
+- Autorização específica recebida em 2026-11-30 para envio ao OpenRouter/Google AI Studio/NVIDIA,
+  somente com modelos gratuitos. Preservar essa condição na coleta.
 - Fixar configuração final, limites e executor das sessões reais, preservando o isolamento testado.
 - Completar a seleção do corpus final e a procedência dos cinco exemplos locais.
+- Concluir a integração nas novas rotas gratuitas e retomar a coleta conforme a cota,
+  sem substituir falhas por chamadas pagas ou repetir respostas desfavoráveis.
 
 ## Histórico
 

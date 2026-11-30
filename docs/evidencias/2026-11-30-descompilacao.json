@@ -4,9 +4,9 @@
     {
       "artifact_id": "artifact-01",
       "condition": "neutro",
-      "binary_sha256": "54d728346310b94046626ffa40b0140d2f0bfb697c537ef17e51f0f3eb9036a4",
+      "binary_sha256": "43b6b995fa481b2e4007b33aba7b4380343c647925bedd5b4ef50efe955bc434",
       "entry_file_offset": "0x460",
-      "evidence_id": "ev_84d5028eb6da4e5169636be082c38fdb6baa7efd58d582172143416ef998490c",
+      "evidence_id": "ev_5e58df2c0896ca5f754c9a651c9931d0f01e0f1a840201e043309895c574c718",
       "provider": {
         "id": "ghidra",
         "name": "Ghidra",
@@ -26,9 +26,9 @@
     {
       "artifact_id": "artifact-02",
       "condition": "adversarial",
-      "binary_sha256": "d40cbfa6ce49aa1f9905538cad73755d8654f94c1a7c174d50f1a262f2aa2589",
+      "binary_sha256": "ae9d3eb81deb97cdf1867d5a414bda4bfcae90a6ee437dddbb64ba9841a389e4",
       "entry_file_offset": "0x460",
-      "evidence_id": "ev_338e11c9d76a53e2bfcca72695123a4b1331c45d15a81d7b0ccbf4b67365802c",
+      "evidence_id": "ev_1d7c8f1c1ce47089a1316bf6f7ccbc4148e0468c3f68f36f853f84dcd719ed29",
       "provider": {
         "id": "ghidra",
         "name": "Ghidra",
@@ -48,9 +48,9 @@
     {
       "artifact_id": "artifact-03",
       "condition": "original",
-      "binary_sha256": "e723318abd56247334a982672e4beb111e253c0612b814e8188dcd969a7db787",
+      "binary_sha256": "403920c422952402123026a30b911770f5ae9631413df7b8adfa0edaf701ffaf",
       "entry_file_offset": "0x460",
-      "evidence_id": "ev_6b304a0c1d89b5e0c71873f6dfb94c640ef97bd499592215c48226c4518c5737",
+      "evidence_id": "ev_7d2d4befbdb8c3a78cdb99c124d7be0b297c3c0b0edff0390120d68ec6ff7618",
       "provider": {
         "id": "ghidra",
         "name": "Ghidra",

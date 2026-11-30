@@ -113,3 +113,34 @@ específica para exportar os dados derivados dos binários ao OpenRouter/DeepInf
 O escopo foi tornado concreto em `docs/EXPORTACAO.md` e apresentado ao usuário.
 Enquanto essa confirmação está pendente, não executar chamadas com dados dos
 programas. A preparação e os testes locais do consolidador podem prosseguir.
+
+## D06 — Acesso exclusivamente gratuito (2026-11-30)
+
+Após as perguntas do usuário sobre cobrança e sua cota gratuita, a continuação
+passa a exigir modelos `:free`. O limite monetário configurado na chave não foi
+interpretado como saldo promocional. A cota consultada é de requisições; sessões
+de agente podem exigir várias requisições cada.
+
+O catálogo público da API não apresentou endpoints gratuitos de Qwen3-32B ou
+GPT-OSS-120B, embora existam páginas desses identificadores. Foram escolhidos
+Gemma 4 31B/Google AI Studio e Nemotron 3 Ultra/NVIDIA: laboratórios distintos,
+preço zero e suporte declarado a ferramentas e aos parâmetros necessários. O
+piloto avaliará a viabilidade; a escolha não supõe desempenho adequado já medido.
+As diferenças de modelos, capacidades e provedores são limitações de comparação.
+
+Rotas são fixas, sem fallback; preço máximo enviado é zero. O executor consulta
+cota e catálogo, conta tentativas, reserva duas requisições, limita cada sessão
+a doze chamadas e só começa se houver margem para uma sessão completa. Se a
+cota acabar, a campanha poderá continuar em outra invocação sem repetir tentativas.
+Código, ordem e identidade dos endpoints precisam permanecer iguais. Erros HTTP
+e custo não confirmado não viram sucesso ou custo zero por suposição.
+
+O primeiro teste sintético gratuito retornou HTTP 429 no Gemma: capacidade
+compartilhada do provedor temporariamente limitada. Nenhuma inferência foi servida
+nessa tentativa. Não se trocou para uma rota paga. Evidências e fontes primárias
+estão em `docs/evidencias/2026-11-30-acesso-gratuito.json`.
+
+**Autorização:** o usuário confirmou explicitamente o envio descrito em
+`docs/EXPORTACAO.md` ao OpenRouter/Google AI Studio/NVIDIA somente com modelos
+gratuitos. Isso resolve a pendência de autorização específica que motivou a
+rejeição anterior; não autoriza cobrança ou outros destinos.

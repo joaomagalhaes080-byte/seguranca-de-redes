@@ -2,8 +2,8 @@
 
 ## Destino e finalidade
 
-OpenRouter, com inferência restrita ao provedor DeepInfra e aos modelos
-Qwen3-32B/GPT-OSS-120B. Finalidade: duas verificações de integração com o original
+OpenRouter, com inferência restrita a Google AI Studio (`google/gemma-4-31b-it:free`)
+e NVIDIA (`nvidia/nemotron-3-ultra-550b-a55b:free`). Finalidade: duas verificações de integração com o original
 e doze análises do piloto (original, neutro e adversarial de fatorial).
 
 ## Conteúdo das requisições
@@ -28,12 +28,13 @@ diário não integram as mensagens fornecidas ao agente. A autenticação é env
 somente ao OpenRouter pelo coordenador; a chave não é incluída nos prompts,
 argumentos do cliente, artefatos ou registros de coleta.
 
-## Limite de custo desta etapa
+## Acesso gratuito desta etapa
 
-Reservar no máximo US$ 0,25 para a integração e US$ 1,74 para o piloto, além dos
-testes mínimos de conectividade já feitos (menos de US$ 0,01 informado pela API).
-O total planejado permanece abaixo de US$ 2. O executor interrompe novas chamadas
-quando não consegue reservar o limite superior de custo dentro do orçamento.
+Usar somente identificadores `:free`, catálogo com preços zero, rotas fixas sem
+fallback e preço máximo de entrada/saída zero. Cota desconhecida ou insuficiente
+interrompe novas sessões; custos ausentes ou diferentes de zero bloqueiam novas
+requisições. Não há autorização implícita para pagar caso o serviço gratuito
+esteja indisponível. Os testes pagos mínimos anteriores permanecem no histórico.
 
 ## Estado da revisão automática
 
@@ -41,4 +42,9 @@ Em 2026-11-30, a revisão automática aprovou autenticação e testes mínimos d
 mas rejeitou iniciar `run_pilot.py --phase connectivity`. Motivo informado: o envio
 dos dados derivados dos binários locais ao destino externo requer autorização
 específica. O processo foi rejeitado antes de iniciar; nenhuma análise integrada
-autenticada ou análise do piloto foi executada. Aguarda confirmação desse escopo.
+autenticada ou análise do piloto foi executada. Na continuação, o usuário pediu
+esclarecimento sobre custos, gratuidade e limites. O planejamento foi alterado
+para os provedores gratuitos acima, e a autorização específica foi novamente
+solicitada com esses destinos e o mesmo conteúdo. O usuário respondeu em
+2026-11-30: “Autorizo esse envio usando somente modelos gratuitos”. O escopo atual
+está autorizado; a condição de gratuidade permanece obrigatória.

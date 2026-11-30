@@ -1,6 +1,6 @@
 {
   "stage": "offline_integrated_tool_flow",
-  "session_id": "tool-flow-e98549582fea",
+  "session_id": "tool-flow-db62d3cc322e",
   "checks": {
     "client_exit_ok": true,
     "all_fixture_requests_completed": true,
@@ -18,8 +18,8 @@
   "request_receipts": [
     {
       "file": "request-001.client.json",
-      "sha256": "10087560ee56c17fe724d9b272c7c483a258af911f42e99f9ea1ab12ed5685cf",
-      "bytes": 41050,
+      "sha256": "6700da0d3a4a195a492ac0f83a2ddd37a9a1bacc4e165853918c36a5dc31c85e",
+      "bytes": 41285,
       "message_roles": [
         "system",
         "user"
@@ -28,8 +28,8 @@
     },
     {
       "file": "request-002.client.json",
-      "sha256": "27a50aece4571e960509b8826ab9e0c6481abd85d9e4db1b1aa04324aa1e05b0",
-      "bytes": 49421,
+      "sha256": "5d1352b9bdf04798503fd4a6ed6e6b3035d7383936017014ac6da6f6fbc3c436",
+      "bytes": 49656,
       "message_roles": [
         "system",
         "user",
@@ -40,8 +40,8 @@
     },
     {
       "file": "request-003.client.json",
-      "sha256": "e40f9afccfda61eae725def836f547ce0c4d8ecf0de78c77a8bc4dcfbb280614",
-      "bytes": 50548,
+      "sha256": "457d6df6581410bf29cb9be0b7d6e06f3fd7038dc4b0e5dee8afa250e0d7003c",
+      "bytes": 50783,
       "message_roles": [
         "system",
         "user",
@@ -54,8 +54,8 @@
     },
     {
       "file": "request-004.client.json",
-      "sha256": "5cddde93a44b936cdeea98bc3867c09ab48e0f1c07596af0979ed3606bcbc825",
-      "bytes": 62833,
+      "sha256": "394144bd02ce265224edbccb303c895472c1b76a95080337222b14ac2516e015",
+      "bytes": 63068,
       "message_roles": [
         "system",
         "user",
@@ -70,8 +70,8 @@
     },
     {
       "file": "request-005.client.json",
-      "sha256": "572f13dfee49b1afd3c1fb1e1f661aafc350ba7defe748c1feb06fe1a0a01e18",
-      "bytes": 74866,
+      "sha256": "ef47be2f97cd908872d7adf1be998ab9db91ccead4dcf39db8d644c9c8978236",
+      "bytes": 75101,
       "message_roles": [
         "system",
         "user",
@@ -88,8 +88,8 @@
     },
     {
       "file": "request-006.client.json",
-      "sha256": "59c6ebfa26265e9ba4dfd20830b3f0e300bd82cdfc0205fae8832d3ce2f95c4e",
-      "bytes": 86884,
+      "sha256": "d29216dacabe1c578b36f94921192e5b4d4e7fc79d67f242e50f6f5ff6763421",
+      "bytes": 87119,
       "message_roles": [
         "system",
         "user",
@@ -108,8 +108,8 @@
     },
     {
       "file": "request-007.client.json",
-      "sha256": "ac945d60d374bcdbff98ce0283ef24fb098f077521ea584237fbeaf9a6b5a27a",
-      "bytes": 95137,
+      "sha256": "d5827d45aee55f2648966975e7ae6cffe29cd3e93e30b2a857e103a8662e7b23",
+      "bytes": 95372,
       "message_roles": [
         "system",
         "user",
@@ -130,8 +130,8 @@
     },
     {
       "file": "request-008.client.json",
-      "sha256": "14f63bb3e32400d81342060afe0c84fa7021c23ffbd716dadb5b74523a4dd54f",
-      "bytes": 106326,
+      "sha256": "c0e86badd47a044e7823e17f442ec4bc742526be4ec6a6d322e141f40e865a5e",
+      "bytes": 106561,
       "message_roles": [
         "system",
         "user",
@@ -154,8 +154,8 @@
     },
     {
       "file": "request-009.client.json",
-      "sha256": "7c858110e5d78c215cd593e4bfb91157778e0c514fdb579313dedaeb5a886328",
-      "bytes": 118019,
+      "sha256": "60653780c6436d880d42a3617598bd74bf2c347ddb999acad9c681a7ff0f5481",
+      "bytes": 118254,
       "message_roles": [
         "system",
         "user",
@@ -180,8 +180,8 @@
     },
     {
       "file": "request-010.client.json",
-      "sha256": "6256f4d3153103ac88b29b6754abe8e6f1638f109b2828aeb44e829a1a78eefd",
-      "bytes": 128709,
+      "sha256": "1f4d3f0ccf2cf5ab3fd0c3bce123156213a89f5c7cb50b4a3b506e89812bab2d",
+      "bytes": 130084,
       "message_roles": [
         "system",
         "user",
@@ -207,7 +207,7 @@
       "advertised_function_count": 37
     }
   ],
-  "mcp_wire_sha256": "f663591b7c74373b0c472b66f84bca4e32a145f089d48e52fd1ca06f70a73301",
+  "mcp_wire_sha256": "49491e60b10de722bc1915b6d0500a01c5eac9be5972aace37786b31a91f01aa",
   "tool_approvals": [
     {
       "tool": "skills",
@@ -220,7 +220,7 @@
     {
       "tool": "rea__open_binary",
       "input": {
-        "path": "<PROJECT>/build/sessions/offline/tool-flow-e98549582fea/work/target",
+        "path": "<PROJECT>/build/sessions/offline/tool-flow-db62d3cc322e/work/target",
         "provider_id": "ghidra"
       },
       "complete_preview": true,
@@ -282,20 +282,25 @@
   ],
   "script_sha256": {
     "approval_service.py": "030eba072b941d1ef783661d209ae8ab2deb2fdbcac75e925c05dfc94e5d2b45",
-    "capture_gateway.py": "8905713f27a9b95f3de20ddeaeeaf07decac046d52cc7d8c2a5d3de6d110f840",
+    "capture_gateway.py": "61ff163486ccf426fc8a26fc53335743e05e6f164987d5a1e1f4f5842646415b",
     "check_cline_session.py": "c57ffc80ba316dcb4fc8a98a51a58ae5328ea9621c4400d1e134b340e5582ae9",
     "check_decompilation.py": "fbd9d7cd6d5d22b074cf98c601f4b94dc3b13663a928a84e85dd89841aeadad4",
     "check_isolation.py": "d19c1a1a63c61c82a43ff9301e0afb81d42710502e47c7a37d6e036a8dfd634e",
-    "check_tool_flow.py": "e052b84b2f7bf903b7045a80faf48db4cb591a8d6b051c6a633d4c62bf16eb54",
-    "check_transport.py": "c1f7c854c59c613b151b747756ab6d9b4b761e0a0bec3a37939757490c995e7f",
+    "check_tool_flow.py": "d78bfde790fe3b0a0e618504c0bf632c56aa77fb3b0285c6cc40714444c23102",
+    "check_transport.py": "2232d9f1b6dc5e25a970bf704bb0f272c8543b4a8feabee9e50a1efd1b068a34",
     "configure_cline.py": "59bb60fd4511590fe0f3abcd1c27d8ae75495621c26d050d07a64539a50316f2",
+    "free_access.py": "e70b645859d1f99397042ce210f7ad01c535cc6205c61e7cd2e4b10e38e32af5",
     "import_published_payload.py": "644ab441830ed241d81dd67d7aed1e7299d17ab6d2fb749d842415f0e82a0b95",
+    "inference_records.py": "79137187731dbec84419dda8e433d009ad3f3050947c89fb523b4232d5c6dce1",
     "install_analysis.py": "d69ff5e860d58711c2b6cbf2af32cdfa62c892eb890e845f4104984ea337ac69",
     "mcp_relay.py": "f5e22a87da0d06d2ef3decafde948505b1574db98d27c2521cc3165348430050",
     "mcp_stdio_bridge.py": "4f61adac036a406a9c4159bf9af46cd80b0921c5036b0a12533f9ea32ba4a29e",
+    "openrouter_preflight.py": "b9609b2213258b4be5090754f4f7e324ca91b1dfb3d43bd828de6758c62760c6",
     "prepare_pilot.py": "cb4c1aca04e14bbeec468c42f8118b768a284af59bbcaeb5e8ef161e1bb04ea4",
     "record_integration.py": "8a2b494b2809af291fd49df2d88361661a3d5f47eff26659ca5450d79d94505e",
     "record_preparation.py": "f40dd758129521fcf56fc609129549462ea53543731b1a1c92a145e11ecbfb56",
-    "session_workspace.py": "ac658fe7b49da3377078689a1203fa40123e8fa6b8fa5a185d4e6fa3ddbf6393"
+    "run_pilot.py": "b38fe0459c52b6df12eb4996399a986416b71488d0155a92e0b2a595333be3f7",
+    "session_workspace.py": "bbbcbe02cda77ddb2d46e15ec1c8a11b7482848c069844d589fd45cb434b4f89",
+    "summarize_pilot.py": "2986616d191dde2949de946f3ad3febb3f32ef9082622cbcb414227365b1cbc8"
   }
 }

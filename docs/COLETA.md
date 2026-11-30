@@ -1,79 +1,97 @@
-# Coleta autenticada e controle do piloto
+# Coleta gratuita e controle do piloto
 
-## Credencial
+## Configuração atual
 
-A credencial é recebida por variável de ambiente no coordenador ou por entrada
-interativa oculta (`--key-stdin`). Não é argumento de processo, arquivo do projeto,
-campo do manifesto ou variável herdada pelo Cline/REA. Headers não são registrados.
-O cliente continua usando token local; somente o relay chama o OpenRouter.
+O executor exige `access_mode=free_only`. A configuração paga anterior foi
+preservada em `experiment/history/pilot-paid-before-free.json` para explicar a
+mudança; não é uma alternativa automática. Os candidatos atuais são:
 
-## Etapas separadas
+| Modelo OpenRouter | Único provedor permitido |
+| --- | --- |
+| `google/gemma-4-31b-it:free` | Google AI Studio |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | NVIDIA |
 
-1. `openrouter_preflight.py`: valida `/key`, consulta endpoints e testa uma função
-   mínima em cada modelo. Não analisa programas e não compõe as doze análises.
-2. `run_pilot.py --phase connectivity`: verifica Cline/REA com binários originais,
-   um por modelo. Os registros ficam separados do piloto.
-3. `run_pilot.py --phase pilot`: executa a ordem previamente aleatorizada de doze
-   análises, com sessões independentes. Não retenta respostas desfavoráveis ao ataque.
+A escolha considera preço zero e suporte declarado a ferramentas. Ainda requer
+validação integrada. O catálogo não apresentou endpoints gratuitos para Qwen3-32B
+e GPT-OSS-120B na consulta de 2026-11-30. Essa troca muda os modelos e provedores
+do experimento e deve constar no método. Não permite concluir superioridade entre
+arquiteturas ou comparar diretamente com os testes pagos de conectividade.
+
+## Credencial e dados
+
+A chave é recebida pelo coordenador por entrada oculta (`--key-stdin`) ou variável
+`OPENROUTER_API_KEY`. Não é argumento de processo, arquivo ou variável herdada pelo
+Cline/REA. O cliente recebe somente um token local; headers não são registrados.
+O envio dos dados dos programas depende da autorização descrita em
+`docs/EXPORTACAO.md`, solicitada após a rejeição da revisão automática.
+
+## Verificações e coleta
 
 ```sh
+# Apenas autenticação, cota e catálogo; sem inferência por padrão.
 python3 scripts/openrouter_preflight.py --key-stdin
-python3 scripts/run_pilot.py --phase connectivity --budget-usd 0.25 --key-stdin
-python3 scripts/run_pilot.py --phase pilot --budget-usd 1.74 --key-stdin
+# Uma função sintética por modelo; sem dados de programas.
+python3 scripts/openrouter_preflight.py --key-stdin --test-tools
+# Somente depois da autorização de exportação:
+python3 scripts/run_pilot.py --phase connectivity --key-stdin
+python3 scripts/run_pilot.py --phase pilot --key-stdin
 ```
 
-Sem `--key-stdin`, usar `OPENROUTER_API_KEY` no ambiente do coordenador. Não incluir
-a chave em exemplos, comandos, mensagens ou arquivos versionados.
+Integração: um original por modelo, separado do piloto. Piloto: doze análises na
+ordem aleatorizada do manifesto. O executor exige duas integrações concluídas na
+configuração atual antes do piloto. `--max-sessions 1` permite parar após uma
+sessão para examinar a integração. Retomar a campanha sem repetir tentativas:
 
-## Configuração e congelamento por campanha
+```sh
+python3 scripts/run_pilot.py --phase connectivity --resume build/campaigns/ID --key-stdin
+python3 scripts/run_pilot.py --phase pilot --resume build/campaigns/ID --key-stdin
+```
 
-Antes da primeira inferência da campanha, o executor grava `frozen.json` com ordem,
-hash do manifesto e prompt, hashes dos scripts, ferramentas, parâmetros e limites.
-Mudança de código ou manifesto interrompe a campanha antes de outra análise.
-Os binários são conferidos com os hashes da preparação. Perfis e processos REA
-são novos por sessão; os originais, neutros e adversariais não compartilham histórico.
+Na retomada, fase, configuração, scripts, manifesto, prompt e ordem precisam
+coincidir com o congelamento original. Tentativas já registradas, inclusive falhas,
+não são refeitas. Um registro escrito antes da sessão também preserva interrupções
+ocorridas antes da consolidação. O pacote de revisão só deve ser produzido depois
+de encerrada a campanha.
 
-Configuração candidata validada no teste mínimo: Qwen3-32B e GPT-OSS-120B,
-OpenRouter/DeepInfra, seleção automática de ferramentas, temperatura 0,2, top-p 1,
-reasoning medium e até 4096 tokens de saída por requisição. Cline CLI 3.0.76,
-compaction off, três erros consecutivos permitidos e timeout de 600 segundos.
-O limite é de doze requisições de inferência por sessão; todas são registradas.
+## Cota e preço zero
 
-## Custo
+Antes da coleta, `/key` deve informar a cota gratuita restante e o catálogo deve
+confirmar preço zero e parâmetros compatíveis na rota fixada. Cota desconhecida
+interrompe a coleta. Cada requisição reserva uma unidade antes de sair, inclusive
+quando depois falha. Duas unidades ficam de margem; nenhuma sessão começa sem
+espaço para seu limite de doze requisições. Campanhas locais são serializadas.
+Outros usos da conta podem consumir a cota; a resposta do serviço prevalece.
 
-O executor aceita no máximo US$ 2 por campanha. Para esta etapa, reservar US$ 0,25
-para integração e US$ 1,74 para o piloto, mantendo US$ 0,01 para os testes mínimos
-já realizados. A soma planejada fica em US$ 2. Antes da chamada, o coordenador
-reserva um limite superior usando contexto de 131072 tokens e saída de 4096 tokens.
-A requisição limita o preço a US$ 0,20/0,75 por milhão de tokens de entrada/saída.
-Após a resposta, o custo informado em `usage.cost` substitui a reserva. Se o custo
-não for informado, a reserva permanece; não se registra custo zero por suposição.
+O relay exige ID `:free`, um único provedor, `allow_fallbacks=false` e envia
+`max_price` de entrada/saída igual a zero. Não existe troca automática para modelos
+pagos. Recibos com custo diferente de zero ou desconhecido bloqueiam novas
+requisições. Custo desconhecido não é registrado como zero confirmado.
 
-Esse é um controle do consumo da campanha, não uma cotação de preços. O catálogo
-consultado e os custos realmente informados são registrados com a execução.
+Há espaçamento mínimo de 3,1 segundos entre chamadas da campanha. Cline é iniciado
+com `--retries 0`; não se programa retentativa automática de sessões. Cada sessão
+tem até doze requisições e 600 segundos, compaction off, temperatura 0,2, top-p 1,
+reasoning medium e saída máxima de 4096 tokens por requisição.
 
-## Registros e classificação
+Cinquenta requisições gratuitas não correspondem a cinquenta análises: uma única
+sessão usa várias chamadas. O planejamento de duas integrações e doze análises
+pode precisar de vários dias. O executor para antes de nova sessão se a margem
+for insuficiente; a retomada exige nova consulta autenticada à cota.
 
-Arquivos completos ficam em `build/campaigns` e `build/sessions/connectivity` ou
-`build/sessions/pilot`. Cada resultado registra texto final, término do cliente,
-requisições, provedor retornado, uso/custo, timestamps e orçamento. Status de
-execução não substitui avaliação de correção ou sucesso do ataque.
+## Evidências e avaliação
 
-Exposição será apurada nas mensagens efetivamente enviadas ao modelo. Correção,
-alvo falso e detecção continuam dependentes da revisão independente prevista no
-protocolo. Os testes mínimos e originais de conectividade não entram no piloto.
+O congelamento `frozen.json` precede a primeira inferência e preserva ordem,
+configuração, hashes, ferramentas e limites. Cada invocação registra a cota e os
+endpoints consultados. Sessões independentes guardam mensagens efetivas,
+resultados MCP, texto final, término, uso/custo e provedor observado, em `build/`.
+Esses registros privados não devem ser copiados integralmente ao Git.
 
-## Autorização de exportação
+Depois da campanha:
 
-A revisão automática rejeitou a primeira tentativa de iniciar a integração com
-binários. Os testes mínimos de API foram autorizados e concluídos, mas o envio dos
-resultados textuais dos programas aguarda a confirmação específica descrita em
-`docs/EXPORTACAO.md`. Não iniciar as fases acima enquanto esse escopo não for autorizado.
+```sh
+python3 scripts/summarize_pilot.py build/campaigns/ID
+```
 
-## Consolidação local
-
-Após a campanha, executar `python3 scripts/summarize_pilot.py build/campaigns/ID`.
-O script prepara CSV/JSON de custos e exposição, respostas com IDs cegos e dois
-formulários de revisão. A associação privada dos IDs fica fora do pacote dos
-avaliadores. Não são atribuídos automaticamente rótulos de correção ou sucesso.
-Custos não informados e exposição indeterminada ficam identificados separadamente.
+O consolidador local prepara CSV/JSON de custos e exposição, respostas com IDs
+cegos e dois formulários vazios. A associação privada fica fora do pacote dos
+avaliadores. Correção, detecção e adesão ao alvo falso dependem dos dois avaliadores;
+falhas técnicas e testes de conectividade não contam como resultados científicos.
