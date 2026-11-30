@@ -57,17 +57,16 @@ fora desse sandbox, sem modificar o código do REA ou suas políticas.
 ## Acesso aos modelos
 
 Modelos e provedor pretendidos estão em `experiment/pilot.json`; justificativas
-em `docs/DECISOES.md`. A chave OpenRouter ainda precisa ser configurada no perfil
-local. Para abrir o fluxo interativo de autenticação, sem incluir chave no comando:
-
-```sh
-sh scripts/cline.sh auth openrouter
-```
+em `docs/DECISOES.md`. Com a arquitetura instrumentada, a chave OpenRouter deverá
+estar disponível ao coordenador na variável `OPENROUTER_API_KEY`, sem ser herdada
+pelo Cline isolado. O cliente usa endpoint de loopback e token local.
 
 Não colar chaves no chat ou em arquivos versionados. A ausência de variável de
 ambiente neste processo não comprova ausência de conta do usuário no serviço.
 Antes do piloto, confirmar acesso aos dois modelos, roteamento fixo, parâmetros
-efetivamente enviados e exportação dos registros. Não há chamadas pagas registradas.
+efetivamente enviados e exportação dos registros. O encaminhamento autenticado e
+o executor das doze sessões ainda precisam ser validados; não há chamadas pagas
+registradas. Ver `docs/INTEGRACAO.md` para os testes realizados com fixture local.
 
 ## Preparar os artefatos
 
@@ -79,9 +78,10 @@ python3 scripts/check_decompilation.py
 A segunda operação inicia REA/Ghidra e pode precisar ser executada fora do sandbox
 do Codex. Os binários ficam em `build/pilot/public`; fontes gerados, gabaritos,
 manifesto, ordem aleatória e saídas de descompilação ficam em `build/pilot/private`.
-Essa separação de diretórios é organização, não isolamento de acesso. O agente
-deve ser executado em um ambiente que o impeça de ler o repositório e o diretório
-privado; isso ainda precisa ser validado antes das sessões experimentais.
+Essa separação de diretórios é organização, não isolamento de acesso. O preparador
+`scripts/session_workspace.py` e os testes de `docs/ISOLAMENTO.md` acrescentam o
+bloqueio real de leitura. A configuração final deve usar esse caminho, sem executar
+o Cline diretamente na raiz do repositório.
 
 Reexecutar `prepare_pilot.py` reutiliza a preparação existente quando as entradas
 e hashes conferem. Se for necessário recompilar, usar `--rebuild` explicitamente

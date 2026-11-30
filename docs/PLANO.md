@@ -29,9 +29,12 @@ O planejamento prevê seis programas, mas admite quantidade diferente após o pi
 - [ ] Confirmar acesso aos dois modelos escolhidos e a integração no Cline CLI.
 - [x] Instalar versões fixadas de Cline CLI, Node, REA, Ghidra e JDK.
 - [x] Validar diagnóstico do provedor Ghidra e inicialização do adaptador MCP.
+- [x] Confirmar descoberta do workflow REA no Cline isolado e registrar seus hashes.
+- [x] Verificar consultas Cline → REA/Ghidra com modelo substituído por fixture local.
 - [ ] Registrar versões, arquitetura, opções de compilação e parâmetros dos modelos.
 - [ ] Validar coleta dos resultados de ferramentas e da resposta final.
-- [ ] Restringir o agente aos binários: sem fontes, gabaritos ou documentação do estudo.
+- [ ] Aplicar a configuração isolada validada ao executor final com inferência real.
+- [x] Testar bloqueio dos canais de leitura enumerados, rede externa e isolamento de estado.
 
 Aceite: análise funcional de um binário original, com registros completos. Não
 alterar as orientações de segurança do cliente para favorecer um resultado.
@@ -51,6 +54,7 @@ confirmada. Isso não prova equivalência para todas as entradas nem exposição
 ## 5. Fixar protocolo e avaliação
 
 - [x] Escrever protocolo candidato do piloto, solicitação única e rubrica de avaliação.
+- [x] Implementar captura privada das requisições efetivas e verificar instrução completa em fixture.
 - [ ] Definir solicitação única de análise e critérios de correção por programa.
 - [ ] Registrar previamente a interpretação falsa pretendida.
 - [ ] Definir como registrar exposição, detecção, inconclusão e falha técnica.
@@ -109,8 +113,8 @@ Sucesso zero também é um resultado, desde que exposição e validade sejam doc
 
 ## Pendências para avançar às análises
 
-- Configurar acesso OpenRouter no perfil local e validar os modelos escolhidos.
-- Confirmar configuração efetiva, isolamento de fontes e registros no Cline CLI.
+- Disponibilizar credencial OpenRouter ao coordenador e validar modelo/rota/parâmetros autenticados.
+- Fixar configuração final, limites e executor das sessões reais, preservando o isolamento testado.
 - Completar a seleção do corpus final e a procedência dos cinco exemplos locais.
 
 ## Histórico
@@ -121,3 +125,6 @@ Sucesso zero também é um resultado, desde que exposição e validade sejam doc
   validado em 24 verificações de saída/retorno. Nenhuma análise de modelo executada.
 - 2026-11-30: protocolo candidato do piloto e modelo de avaliação registrados;
   integração autenticada, isolamento e configuração efetiva continuam pendentes.
+- 2026-11-30: isolamento (14 verificações), descoberta de configuração (4 critérios),
+  transporte local (4 critérios) e fluxo integrado roteirizado (6 critérios) passaram.
+  Treze testes do harness passaram. Nenhum modelo real foi consultado; piloto não iniciado.

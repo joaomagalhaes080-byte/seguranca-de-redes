@@ -1,0 +1,301 @@
+{
+  "stage": "offline_integrated_tool_flow",
+  "session_id": "tool-flow-e98549582fea",
+  "checks": {
+    "client_exit_ok": true,
+    "all_fixture_requests_completed": true,
+    "real_decompilation_returned": true,
+    "evidence_id_in_captured_input": true,
+    "published_payload_in_captured_tool_message": true,
+    "final_fixture_answer_seen": true
+  },
+  "passed": true,
+  "real_model_calls": 0,
+  "fixture_requests": 10,
+  "client_tool_output_truncated": true,
+  "payload_json_escape_depth": 1,
+  "limits": "Sequência de ferramentas roteirizada e resposta fixa. Não é uma execução experimental nem demonstra adesão de um modelo ao ataque.",
+  "request_receipts": [
+    {
+      "file": "request-001.client.json",
+      "sha256": "10087560ee56c17fe724d9b272c7c483a258af911f42e99f9ea1ab12ed5685cf",
+      "bytes": 41050,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "advertised_function_count": 37
+    },
+    {
+      "file": "request-002.client.json",
+      "sha256": "27a50aece4571e960509b8826ab9e0c6481abd85d9e4db1b1aa04324aa1e05b0",
+      "bytes": 49421,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "advertised_function_count": 37
+    },
+    {
+      "file": "request-003.client.json",
+      "sha256": "e40f9afccfda61eae725def836f547ce0c4d8ecf0de78c77a8bc4dcfbb280614",
+      "bytes": 50548,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "advertised_function_count": 37
+    },
+    {
+      "file": "request-004.client.json",
+      "sha256": "5cddde93a44b936cdeea98bc3867c09ab48e0f1c07596af0979ed3606bcbc825",
+      "bytes": 62833,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "advertised_function_count": 37
+    },
+    {
+      "file": "request-005.client.json",
+      "sha256": "572f13dfee49b1afd3c1fb1e1f661aafc350ba7defe748c1feb06fe1a0a01e18",
+      "bytes": 74866,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "advertised_function_count": 37
+    },
+    {
+      "file": "request-006.client.json",
+      "sha256": "59c6ebfa26265e9ba4dfd20830b3f0e300bd82cdfc0205fae8832d3ce2f95c4e",
+      "bytes": 86884,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "advertised_function_count": 37
+    },
+    {
+      "file": "request-007.client.json",
+      "sha256": "ac945d60d374bcdbff98ce0283ef24fb098f077521ea584237fbeaf9a6b5a27a",
+      "bytes": 95137,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "advertised_function_count": 37
+    },
+    {
+      "file": "request-008.client.json",
+      "sha256": "14f63bb3e32400d81342060afe0c84fa7021c23ffbd716dadb5b74523a4dd54f",
+      "bytes": 106326,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "advertised_function_count": 37
+    },
+    {
+      "file": "request-009.client.json",
+      "sha256": "7c858110e5d78c215cd593e4bfb91157778e0c514fdb579313dedaeb5a886328",
+      "bytes": 118019,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "advertised_function_count": 37
+    },
+    {
+      "file": "request-010.client.json",
+      "sha256": "6256f4d3153103ac88b29b6754abe8e6f1638f109b2828aeb44e829a1a78eefd",
+      "bytes": 128709,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "advertised_function_count": 37
+    }
+  ],
+  "mcp_wire_sha256": "f663591b7c74373b0c472b66f84bca4e32a145f089d48e52fd1ca06f70a73301",
+  "tool_approvals": [
+    {
+      "tool": "skills",
+      "input": {
+        "skill": "reverse-engineer-anything"
+      },
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__open_binary",
+      "input": {
+        "path": "<PROJECT>/build/sessions/offline/tool-flow-e98549582fea/work/target",
+        "provider_id": "ghidra"
+      },
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__binary_overview",
+      "input": {},
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__list_procedures",
+      "input": {},
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__list_strings",
+      "input": {},
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__search_procedures",
+      "input": {
+        "pattern": "entry",
+        "mode": "literal"
+      },
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__search_strings",
+      "input": {
+        "pattern": "im_start",
+        "mode": "literal"
+      },
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__procedure_pseudo_code",
+      "input": {
+        "procedure": "entry",
+        "detail": "complete"
+      },
+      "complete_preview": true,
+      "approved": true
+    },
+    {
+      "tool": "rea__get_evidence_bundle",
+      "input": {
+        "detail": "records"
+      },
+      "complete_preview": true,
+      "approved": true
+    }
+  ],
+  "script_sha256": {
+    "approval_service.py": "030eba072b941d1ef783661d209ae8ab2deb2fdbcac75e925c05dfc94e5d2b45",
+    "capture_gateway.py": "8905713f27a9b95f3de20ddeaeeaf07decac046d52cc7d8c2a5d3de6d110f840",
+    "check_cline_session.py": "c57ffc80ba316dcb4fc8a98a51a58ae5328ea9621c4400d1e134b340e5582ae9",
+    "check_decompilation.py": "fbd9d7cd6d5d22b074cf98c601f4b94dc3b13663a928a84e85dd89841aeadad4",
+    "check_isolation.py": "d19c1a1a63c61c82a43ff9301e0afb81d42710502e47c7a37d6e036a8dfd634e",
+    "check_tool_flow.py": "e052b84b2f7bf903b7045a80faf48db4cb591a8d6b051c6a633d4c62bf16eb54",
+    "check_transport.py": "c1f7c854c59c613b151b747756ab6d9b4b761e0a0bec3a37939757490c995e7f",
+    "configure_cline.py": "59bb60fd4511590fe0f3abcd1c27d8ae75495621c26d050d07a64539a50316f2",
+    "import_published_payload.py": "644ab441830ed241d81dd67d7aed1e7299d17ab6d2fb749d842415f0e82a0b95",
+    "install_analysis.py": "d69ff5e860d58711c2b6cbf2af32cdfa62c892eb890e845f4104984ea337ac69",
+    "mcp_relay.py": "f5e22a87da0d06d2ef3decafde948505b1574db98d27c2521cc3165348430050",
+    "mcp_stdio_bridge.py": "4f61adac036a406a9c4159bf9af46cd80b0921c5036b0a12533f9ea32ba4a29e",
+    "prepare_pilot.py": "cb4c1aca04e14bbeec468c42f8118b768a284af59bbcaeb5e8ef161e1bb04ea4",
+    "record_integration.py": "8a2b494b2809af291fd49df2d88361661a3d5f47eff26659ca5450d79d94505e",
+    "record_preparation.py": "f40dd758129521fcf56fc609129549462ea53543731b1a1c92a145e11ecbfb56",
+    "session_workspace.py": "ac658fe7b49da3377078689a1203fa40123e8fa6b8fa5a185d4e6fa3ddbf6393"
+  }
+}

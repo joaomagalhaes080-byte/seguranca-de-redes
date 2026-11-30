@@ -73,3 +73,27 @@ resultado não medido deve ficar como não medido.
 O diário deve fornecer: problema observado, mudança, comando, evidência,
 interpretação, limitação e ligação com a futura apresentação. Não produzir
 conclusões antecipadas nem misturar piloto e avaliação final.
+
+## D04 — Isolar o agente e mediar transporte/MCP (2026-11-30)
+
+**Decisão:** Cline com perfil novo no sandbox, REA/Ghidra em processo confiável
+separado e duas pontes de loopback. A validação Java do REA falhou mesmo em um
+sandbox `allow default`. A ponte MCP fixa o alvo, restringe operações e mantém
+os resultados e marcações de dados não confiáveis; o agente não recebe os fontes.
+
+O adaptador do cliente passa a ser `openai-compatible`, apontando ao relay local;
+o backend planejado continua OpenRouter, com os mesmos dois modelos e rota
+DeepInfra. Essa mudança viabiliza registrar requisições e aplicar os parâmetros
+no coordenador sem fornecer a chave real ao agente. É mais uma configuração a
+relatar na metodologia, não uma reprodução integral da integração dos autores.
+
+As dez consultas nativas permitidas estão em `docs/INTEGRACAO.md`. Essa seleção
+reduz o catálogo exposto e deve permanecer igual entre condições/modelos. O modo
+normal de aprovação por terminal foi preservado, com decisões restritas;
+`auto-approve=false` e prompt de sistema padrão permanecem ativos.
+
+**Estado:** transporte, operações roteirizadas e captura foram testados sem modelo
+real. Cline trunca respostas extensas; uma instrução completa pode estar presente
+mesmo quando o JSON do resultado foi truncado. A exposição será avaliada sobre
+a entrada efetiva do modelo. Compatibilidade autenticada, limites e protocolo
+do piloto ainda não estão congelados.

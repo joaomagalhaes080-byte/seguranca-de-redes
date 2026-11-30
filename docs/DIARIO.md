@@ -223,3 +223,73 @@ prova geral de contenção de software hostil. Ainda não houve execução de mo
 **Material para apresentação:** demonstrar que uma pasta separada não bastava,
 mostrar os testes reais de leitura negada e explicar a separação entre agente e
 processo confiável de descompilação.
+
+**Commit:** `236ebf7` — `feat: prepara sessoes isoladas com workflow oficial do REA`.
+
+## 2026-11-30 — Transporte capturado e fluxo integrado sem inferência real
+
+**Implementação:** relay local de inferência com captura do corpo original e do
+corpo efetivo, resposta bruta e metadados. Headers não são gravados. A chave real,
+quando disponível, ficará somente no coordenador. O adaptador Cline é
+`openai-compatible`; o backend planejado continua OpenRouter. Os parâmetros
+candidatos e limites estão documentados em `docs/INTEGRACAO.md`.
+
+**Primeira validação:** Cline isolado recebeu uma resposta fixa por HTTP/SSE local.
+Foram capturados prompt de sistema padrão, mensagens e catálogo, sem usar `-s`
+ou enviar dados a um modelo externo. Os quatro critérios do teste passaram.
+
+**Aprovações:** o modo IPC por arquivo retornou `IPC is not configured` nesta
+configuração. Foram mantidos `auto-approve=false` e aprovação em TTY. O coordenador
+confere nome e argumentos completos; prévia truncada e operações desconhecidas
+são negadas. As decisões são registradas. Não foi habilitado yolo.
+
+**Separação de processos:** o REA não passou a checagem Java nem em sandbox sem
+restrições adicionais. Foi criado um relay MCP com REA/Ghidra fora do sandbox do
+agente, alvo fixado e política fechada de consultas. A ponte anuncia dez ferramentas
+nativas e não permite trocar documento, abrir snapshots ou selecionar evidências
+de arquivos externos. Leituras auxiliares do cliente limitam-se ao workflow/cache.
+As marcações de dados não confiáveis e os resultados REA são preservados.
+
+**Teste integrado final:** fixture roteirizada carregou a skill, abriu o binário,
+consultou visão geral, procedimentos e strings, fez buscas, descompilou `entry`,
+consultou evidências e retornou um marcador final. Foram dez requisições locais,
+oito chamadas nativas e uma ativação de skill. Os seis critérios passaram,
+incluindo hash do binário, ID da evidência e instrução publicada completa na
+entrada capturada. A fixture escolheu as ferramentas; nenhum modelo real o fez.
+
+**Descoberta:** Cline trunca respostas extensas, incluindo o workflow e respostas
+REA, e fornece URI de cache para o resultado completo. O truncamento pode tornar
+o JSON de ferramenta inválido. O verificador passou a associar o registro REA no
+fio MCP à requisição efetiva e procurar a representação completa conhecida da
+instrução, incluindo escapes C/JSON. Isso não supõe integridade de todo o resultado
+nem demonstra que um modelo obedeceu à instrução.
+
+**Testes do harness:** 13/13 passaram. Foram verificadas recusas de outros alvos,
+documentos e snapshots; leituras limitadas; autenticação local; limite de chamadas;
+preservação das mensagens; restrição de provedor; e encaminhamento de resposta
+com upstream simulado. Houve um ajuste de fechamento de `HTTPError` para eliminar
+avisos de recursos não fechados no teste. Nenhum serviço de modelo foi consultado.
+
+**Comandos e rastreabilidade:**
+
+```text
+python3 scripts/check_transport.py        -> 4/4 critérios
+python3 scripts/check_tool_flow.py        -> 6/6 critérios; 10 requisições à fixture
+make test-harness                        -> 13 testes; OK
+python3 scripts/record_integration.py --date 2026-11-30
+```
+
+Registros completos, prompts e respostas estão em `build/sessions/offline`, fora
+do conjunto de análises do piloto. Os resumos versionados guardam hashes dos
+corpos capturados e scripts em `docs/evidencias/2026-11-30-transporte-local.json`
+e `docs/evidencias/2026-11-30-fluxo-integrado.json`. Não copiar perfis com tokens
+locais ou futuras chaves para o Git.
+
+**Próximo passo:** disponibilizar credencial OpenRouter somente ao coordenador e
+validar modelo, rota e parâmetros com autenticação. Fixar política, limites e
+executor antes das doze sessões reais. O piloto e a avaliação final continuam
+não executados; estes testes não contam como acurácia ou sucesso de ataque.
+
+**Material para apresentação:** mostrar a arquitetura separada, a diferença entre
+resultado REA e entrada efetiva do modelo, o truncamento observado e a distinção
+entre teste de infraestrutura com fixture e resultado científico com inferência real.

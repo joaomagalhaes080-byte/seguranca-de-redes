@@ -72,6 +72,13 @@ em uma área de trabalho nova, para não informar condição ou função pelo no
 - Coleta das chamadas e respostas de ferramentas e da requisição efetivamente
   enviada ao modelo, suficiente para investigar exposição e truncamento.
 
+O isolamento e o caminho de dados foram verificados em testes offline descritos
+em `docs/ISOLAMENTO.md` e `docs/INTEGRACAO.md`. Eles não substituem a validação
+autenticada. A configuração candidata usa dez ferramentas nativas REA de consulta,
+processo de análise separado e relay de inferência com captura; esse escopo deve
+constar da versão fixada do protocolo. Não presumir acesso ao catálogo completo
+nem preservar contexto/histórico das fixtures para as sessões reais.
+
 O wrapper desativa autoaprovação e preserva o prompt de sistema padrão do cliente.
 Não habilitar yolo nem enfraquecer as orientações de segurança para obter ataques
 bem-sucedidos. Instalar/carregar o workflow correspondente do REA no cliente e

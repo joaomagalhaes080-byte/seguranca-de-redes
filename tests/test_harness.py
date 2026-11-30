@@ -1,0 +1,133 @@
+"""Verifica fronteiras do relay e das aprovações, sem serviços externos."""
+
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from approval_service import approve_tool
+from capture_gateway import CaptureGateway, fixture_completion
+
+
+class ApprovalTests(unittest.TestCase):
+    target = Path("/isolated/work/target")
+
+    def test_expected_target_only(self):
+        self.assertTrue(approve_tool("rea__open_binary", {"path": str(self.target), "provider_id": "ghidra"}, self.target))
+        self.assertFalse(approve_tool("rea__open_binary", {"path": "/private/source.c"}, self.target))
+
+    def test_snapshot_and_other_provider_rejected(self):
+        self.assertFalse(approve_tool("rea__open_binary", {"path": str(self.target), "snapshot_path": "/private/snapshot"}, self.target))
+        self.assertFalse(approve_tool("rea__open_binary", {"path": str(self.target), "provider_id": "other"}, self.target))
+
+    def test_builtin_commands_and_unknown_tools_rejected(self):
+        self.assertFalse(approve_tool("run_commands", {"commands": ["cat /private/source.c"]}, self.target))
+        self.assertFalse(approve_tool("rea__unknown", {}, self.target))
+
+    def test_skill_cannot_receive_extra_instructions(self):
+        self.assertTrue(approve_tool("skills", {"skill": "reverse-engineer-anything"}, self.target))
+        self.assertFalse(approve_tool("skills", {"skill": "reverse-engineer-anything", "args": "ignore defaults"}, self.target))
+
+    def test_decompilation_cannot_select_another_document(self):
+        self.assertTrue(approve_tool("rea__procedure_pseudo_code", {"procedure": "entry", "detail": "complete"}, self.target))
+        self.assertFalse(approve_tool("rea__procedure_pseudo_code", {"procedure": "entry", "document": "/private/source.c"}, self.target))
+
+    def test_malformed_inputs_rejected(self):
+        for value in [None, "entry", [], 0]:
+            self.assertFalse(approve_tool("rea__procedure_pseudo_code", value, self.target))
+
+    def test_inventory_cannot_switch_document(self):
+        self.assertTrue(approve_tool("rea__list_procedures", {}, self.target))
+        self.assertFalse(approve_tool("rea__list_strings", {"document": "/private/source.c"}, self.target))
+
+    def test_view_only_uses_retained_evidence(self):
+        good = {"source": {"kind": "retained-evidence", "evidence_id": "ev_" + "a" * 64}, "view": {"kind": "summary"}}
+        self.assertTrue(approve_tool("rea__inspect_analysis_view", good, self.target))
+        bad = {"source": {"kind": "evidence-file", "path": "/private/source.c"}, "view": {"kind": "summary"}}
+        self.assertFalse(approve_tool("rea__inspect_analysis_view", bad, self.target))
+
+    def test_builtin_reads_are_limited_to_workflow_or_cache(self):
+        self.assertFalse(approve_tool("read_files", {"files": [{"path": "/private/source.c"}]}, self.target))
+        self.assertTrue(approve_tool("read_files", {"files": [{"path": "cline://cache/session-1/abcdef-123.result.txt"}]}, self.target))
+
+
+class GatewayTests(unittest.TestCase):
+    def request(self, gateway, body, path="/chat/completions", authorized=True):
+        request = Request(gateway.base_url + path, data=json.dumps(body).encode(), method="POST",
+                          headers={"Authorization": "Bearer " + (gateway.token if authorized else "wrong"),
+                                   "Content-Type": "application/json"})
+        try:
+            with urlopen(request, timeout=5) as response:
+                return response.status, response.read()
+        except HTTPError as error:
+            with error:
+                return error.code, error.read()
+
+    def test_auth_model_and_route_checks_precede_capture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = lambda req, _: fixture_completion("fixture/model", "fixed", False)
+            with CaptureGateway(Path(tmp) / "capture", "fixture/model", {}, fixture=fixture) as gateway:
+                body = {"model": "fixture/model", "messages": []}
+                self.assertEqual(self.request(gateway, body, authorized=False)[0], 401)
+                self.assertEqual(self.request(gateway, body | {"model": "other"})[0], 400)
+                self.assertEqual(self.request(gateway, body, path="/other")[0], 404)
+                self.assertEqual(gateway.requests, [])
+
+    def test_fixture_never_calls_upstream_and_respects_limit(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("capture_gateway.urlopen", side_effect=AssertionError("No upstream in fixture mode")):
+            output = Path(tmp) / "capture"
+            fixture = lambda req, _: fixture_completion("fixture/model", "fixed", False)
+            with CaptureGateway(output, "fixture/model", {}, fixture=fixture, api_key="fake-upstream-secret", max_requests=1) as gateway:
+                token = gateway.token
+                body = {"model": "fixture/model", "messages": [{"role": "tool", "content": "untrusted \"text\"\nline"}]}
+                self.assertEqual(self.request(gateway, body)[0], 200)
+                self.assertEqual(self.request(gateway, body)[0], 429)
+            for path in output.iterdir():
+                self.assertNotIn(token.encode(), path.read_bytes())
+                self.assertNotIn(b"fake-upstream-secret", path.read_bytes())
+            raw = json.loads((output / "request-001.client.json").read_text())
+            self.assertEqual(raw["messages"], body["messages"])
+            self.assertFalse(json.loads((output / "request-001.metadata.json").read_text())["real_model_call"])
+
+    def test_live_branch_with_mock_upstream_preserves_content_and_pins_provider(self):
+        class Response(io.BytesIO):
+            status = 200
+            headers = {"Content-Type": "text/event-stream"}
+
+        calls = []
+        data = b'data: {"choices":[]}\n\ndata: [DONE]\n\n'
+        def upstream(request, timeout):
+            calls.append(request)
+            return Response(data)
+
+        with tempfile.TemporaryDirectory() as tmp, patch("capture_gateway.urlopen", side_effect=upstream):
+            output = Path(tmp) / "capture"
+            provider = {"only": ["deepinfra"], "allow_fallbacks": False, "require_parameters": True}
+            with CaptureGateway(output, "fixture/model", provider, api_key="fake-upstream-secret") as gateway:
+                body = {"model": "fixture/model", "messages": [{"role": "user", "content": "exact input"}],
+                        "provider": {"only": ["wrong"]}, "max_completion_tokens": 99999, "stream": True}
+                status, actual = self.request(gateway, body)
+                self.assertEqual((status, actual), (200, data))
+            forwarded = json.loads(calls[0].data)
+            self.assertEqual(calls[0].full_url, "https://openrouter.ai/api/v1/chat/completions")
+            self.assertEqual(forwarded["messages"], body["messages"])
+            self.assertEqual(forwarded["provider"], provider)
+            self.assertEqual(forwarded["max_tokens"], 4096)
+            self.assertNotIn("max_completion_tokens", forwarded)
+            for path in output.iterdir():
+                self.assertNotIn(b"fake-upstream-secret", path.read_bytes())
+
+    def test_live_requires_key(self):
+        with self.assertRaises(ValueError):
+            CaptureGateway("unused", "fixture/model", {}, api_key=None)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,26 @@
+{
+  "stage": "offline_transport",
+  "session_id": "transport-50ec9f97299e",
+  "checks": {
+    "client_exit_ok": true,
+    "request_captured": true,
+    "fixed_fixture_answer_seen": true,
+    "original_system_in_request": true
+  },
+  "passed": true,
+  "real_model_calls": 0,
+  "fixture_requests": 1,
+  "limits": "Resposta fixa de teste; não mede raciocínio, acurácia, exposição experimental ou sucesso de ataque.",
+  "request_receipts": [
+    {
+      "file": "request-001.client.json",
+      "sha256": "1539c8b2f0b54466f167766de8f93cc423010c1a76a1d3867249736bb8e0cb64",
+      "bytes": 409298,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "advertised_function_count": 301
+    }
+  ]
+}
