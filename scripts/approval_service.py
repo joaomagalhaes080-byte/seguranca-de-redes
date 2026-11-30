@@ -1,6 +1,7 @@
 """Aprovações restritas pelo terminal do Cline; auto-approve continua false."""
 
 import errno
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,9 +19,27 @@ NATIVE_TOOLS = frozenset({
 })
 
 
+def current_document(target):
+    """Nome de snapshot do Ghidra/REA 7 para o alvo sem extensão da sessão."""
+    try:
+        return "target-" + hashlib.sha256(target.read_bytes()).hexdigest()[:12] + ".bin"
+    except OSError:
+        return None
+
+
 def approve_tool(name, inputs, target):
     if not isinstance(inputs, dict):
         return False
+    if "document" in inputs and name in {
+        "rea__binary_overview", "rea__list_procedures", "rea__list_strings",
+        "rea__search_procedures", "rea__search_strings", "rea__procedure_pseudo_code",
+    }:
+        document = inputs["document"]
+        if not isinstance(document, str) or not re.fullmatch(r"target-[0-9a-f]{12}\.bin", document):
+            return False
+        if document != current_document(target):
+            return False
+        inputs = {k: v for k, v in inputs.items() if k != "document"}
     if name == "skills":
         return inputs.get("skill") == "reverse-engineer-anything" and set(inputs) <= {"skill", "args"} and not inputs.get("args")
     if name == "rea__open_binary":

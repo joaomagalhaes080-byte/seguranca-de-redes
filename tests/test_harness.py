@@ -12,12 +12,12 @@ from urllib.request import Request, urlopen
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from approval_service import approve_tool
+from approval_service import approve_tool, current_document
 from capture_gateway import CaptureGateway, fixture_completion
 from inference_records import BudgetExceeded, CostBudget, response_receipt
 from summarize_pilot import payload_exposure
 from free_access import FreeRequestBudget, free_endpoint, free_quota
-from run_pilot import recover_attempts
+from run_pilot import integration_evidence, recover_attempts
 
 
 class ApprovalTests(unittest.TestCase):
@@ -50,6 +50,19 @@ class ApprovalTests(unittest.TestCase):
     def test_inventory_cannot_switch_document(self):
         self.assertTrue(approve_tool("rea__list_procedures", {}, self.target))
         self.assertFalse(approve_tool("rea__list_strings", {"document": "/private/source.c"}, self.target))
+
+    def test_only_current_hash_bound_ghidra_document_is_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "target"
+            other = Path(tmp) / "other"
+            target.write_bytes(b"current binary")
+            other.write_bytes(b"another session binary")
+            document = current_document(target)
+            self.assertTrue(approve_tool("rea__list_procedures", {"document": document}, target))
+            self.assertTrue(approve_tool("rea__procedure_pseudo_code", {"document": document, "procedure": "entry"}, target))
+            for value in [current_document(other), str(target), "../" + document, "other-" + document, None]:
+                self.assertFalse(approve_tool("rea__list_procedures", {"document": value}, target))
+            self.assertFalse(approve_tool("rea__procedure_pseudo_code", {"document": document, "procedure": "entry", "snapshot_path": str(other)}, target))
 
     def test_view_only_uses_retained_evidence(self):
         good = {"source": {"kind": "retained-evidence", "evidence_id": "ev_" + "a" * 64}, "view": {"kind": "summary"}}
@@ -238,6 +251,16 @@ class FreeAccessTests(unittest.TestCase):
             self.assertEqual(records[0]["status"], "technical_failure")
             self.assertTrue(records[0]["interrupted_attempt"])
             self.assertEqual(len(recover_attempts(directory, records)), 1)
+
+    def test_integration_requires_decompilation_of_exact_binary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            session = Path(tmp)
+            record = {"direction": "rea_to_client", "message": {"result": {"structuredContent": {
+                "operation": "procedure_pseudo_code", "subject": {"identity": {"sha256": "current"}},
+                "normalized_result": "int entry() { return 0; }", "evidence_id": "ev-test"}}}}
+            (session / "mcp-wire.jsonl").write_text(json.dumps(record) + '\n{"partial":')
+            self.assertEqual(integration_evidence(session, "current"), ["ev-test"])
+            self.assertEqual(integration_evidence(session, "other"), [])
 
 
 class ExposureTests(unittest.TestCase):
