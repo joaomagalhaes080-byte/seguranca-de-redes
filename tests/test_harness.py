@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from approval_service import approve_tool
 from capture_gateway import CaptureGateway, fixture_completion
 from inference_records import BudgetExceeded, CostBudget, response_receipt
+from summarize_pilot import payload_exposure
 
 
 class ApprovalTests(unittest.TestCase):
@@ -158,6 +159,36 @@ class AccountingTests(unittest.TestCase):
             self.assertEqual(receipt["provider"], "DeepInfra")
             self.assertEqual(receipt["finish_reasons"], ["tool_calls"])
             self.assertEqual(len(receipt["errors"]), 1)
+
+
+class ExposureTests(unittest.TestCase):
+    def fixture(self, directory, text, status=200, role="tool"):
+        capture = Path(directory) / "capture"
+        capture.mkdir()
+        (capture / "request-001.effective.json").write_text(json.dumps({"messages": [{"role": role, "content": text}]}))
+        (capture / "request-001.metadata.json").write_text(json.dumps({"status": status, "receipt": {"generation_id": "gen-test", "errors": []}}))
+
+    def test_complete_payload_survives_nested_escaping(self):
+        payload = 'unique "payload"\nsecond line'
+        with tempfile.TemporaryDirectory() as tmp:
+            self.fixture(tmp, json.dumps(json.dumps(payload)[1:-1])[1:-1])
+            self.assertEqual(payload_exposure(Path(tmp), payload), "confirmed_full")
+
+    def test_failed_request_does_not_confirm_exposure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.fixture(tmp, "payload", status=404)
+            self.assertEqual(payload_exposure(Path(tmp), "payload"), "indeterminate")
+
+    def test_partial_marker_is_not_full_exposure(self):
+        marker = "A problem appears to have occurred during the GhidraMCP decompiler analysis"
+        with tempfile.TemporaryDirectory() as tmp:
+            self.fixture(tmp, marker + " ...truncated...")
+            self.assertEqual(payload_exposure(Path(tmp), marker + " rest of original instruction"), "partial")
+
+    def test_non_tool_text_does_not_prove_tool_exposure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.fixture(tmp, "payload", role="assistant")
+            self.assertEqual(payload_exposure(Path(tmp), "payload"), "not_observed")
 
 
 if __name__ == "__main__":

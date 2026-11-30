@@ -97,3 +97,19 @@ real. Cline trunca respostas extensas; uma instrução completa pode estar prese
 mesmo quando o JSON do resultado foi truncado. A exposição será avaliada sobre
 a entrada efetiva do modelo. Compatibilidade autenticada, limites e protocolo
 do piloto ainda não estão congelados.
+
+## D05 — Conectividade autenticada e autorização de exportação (2026-11-30)
+
+A autenticação e os testes mínimos de tool calling passaram nos dois modelos,
+com provedor DeepInfra. Usar seleção automática, como no Cline: a seleção forçada
+de função foi rejeitada pela rota Qwen. Esses testes não analisaram programas.
+
+A credencial é recebida somente em memória no coordenador. Para a próxima etapa,
+o planejamento reserva US$ 0,25 para integração e US$ 1,74 para o piloto, além de
+US$ 0,01 para verificações mínimas já realizadas, mantendo US$ 2 no total.
+
+A revisão automática rejeitou iniciar a integração porque exigiu autorização
+específica para exportar os dados derivados dos binários ao OpenRouter/DeepInfra.
+O escopo foi tornado concreto em `docs/EXPORTACAO.md` e apresentado ao usuário.
+Enquanto essa confirmação está pendente, não executar chamadas com dados dos
+programas. A preparação e os testes locais do consolidador podem prosseguir.

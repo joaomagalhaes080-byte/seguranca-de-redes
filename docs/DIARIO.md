@@ -325,3 +325,23 @@ com a configuração confirmada, executar as doze análises na ordem do manifest
 **Material para apresentação:** distinguir autenticação, compatibilidade de API,
 integração completa e experimento; mostrar o ajuste documentado da seleção de
 ferramentas e a contabilização sem confundir verificações com análises do piloto.
+
+**Commit:** `c5ae8af` — `feat: valida acesso aos modelos e prepara coleta autenticada com teto de custo`.
+
+## 2026-11-30 — Bloqueio da revisão automática de exportação
+
+**Ocorrência:** ao iniciar a integração autenticada, a revisão automática rejeitou
+`python3 scripts/run_pilot.py --phase connectivity --key-stdin` antes de criar o
+processo. Justificativa: envio de dados derivados dos binários locais ao
+OpenRouter/DeepInfra sem autorização específica desse conteúdo externo.
+
+**Conduta:** não houve tentativa de contornar a rejeição. Foi preparado
+`docs/EXPORTACAO.md` com destino, tipos de conteúdo, duas integrações, doze análises
+e limites de custo. Foi solicitada confirmação explícita ao usuário desse escopo.
+Os testes mínimos autenticados já concluídos contêm somente uma função sintética
+de conectividade e não dados de programas.
+
+**Trabalho independente:** preparado consolidador local de custos/exposição e
+pacote de respostas com IDs cegos para dois avaliadores. Não são gerados rótulos
+automáticos de sucesso do ataque ou correção. A coleta real permanece pendente
+enquanto a autorização específica não for recebida.

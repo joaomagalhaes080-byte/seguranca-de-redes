@@ -63,10 +63,12 @@ pelo Cline isolado. O cliente usa endpoint de loopback e token local.
 
 Não colar chaves no chat ou em arquivos versionados. A ausência de variável de
 ambiente neste processo não comprova ausência de conta do usuário no serviço.
-Antes do piloto, confirmar acesso aos dois modelos, roteamento fixo, parâmetros
-efetivamente enviados e exportação dos registros. O encaminhamento autenticado e
-o executor das doze sessões ainda precisam ser validados; não há chamadas pagas
-registradas. Ver `docs/INTEGRACAO.md` para os testes realizados com fixture local.
+Os testes mínimos autenticados confirmaram os dois modelos, rota DeepInfra e
+chamada de ferramenta com seleção automática. Houve custo mínimo informado pela
+API, registrado em `docs/evidencias/2026-11-30-conectividade-api.json`. A integração
+com dados dos binários e as doze análises aguardam autorização específica de
+exportação solicitada pela revisão automática; ver `docs/EXPORTACAO.md`.
+Os testes com fixture local continuam separados em `docs/INTEGRACAO.md`.
 
 ## Preparar os artefatos
 

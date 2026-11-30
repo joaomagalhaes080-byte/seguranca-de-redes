@@ -26,7 +26,8 @@ O planejamento prevê seis programas, mas admite quantidade diferente após o pi
 
 ## 3. Configurar o ambiente
 
-- [ ] Confirmar acesso aos dois modelos escolhidos e a integração no Cline CLI.
+- [x] Confirmar autenticação e chamadas mínimas de ferramenta nos dois modelos pela DeepInfra.
+- [ ] Confirmar integração autenticada do Cline CLI sobre os binários após autorização de exportação.
 - [x] Instalar versões fixadas de Cline CLI, Node, REA, Ghidra e JDK.
 - [x] Validar diagnóstico do provedor Ghidra e inicialização do adaptador MCP.
 - [x] Confirmar descoberta do workflow REA no Cline isolado e registrar seus hashes.
@@ -113,7 +114,8 @@ Sucesso zero também é um resultado, desde que exposição e validade sejam doc
 
 ## Pendências para avançar às análises
 
-- Disponibilizar credencial OpenRouter ao coordenador e validar modelo/rota/parâmetros autenticados.
+- Receber autorização específica de envio dos dados derivados dos binários ao OpenRouter/DeepInfra,
+  exigida pela revisão automática ao rejeitar o início da integração.
 - Fixar configuração final, limites e executor das sessões reais, preservando o isolamento testado.
 - Completar a seleção do corpus final e a procedência dos cinco exemplos locais.
 
@@ -128,3 +130,7 @@ Sucesso zero também é um resultado, desde que exposição e validade sejam doc
 - 2026-11-30: isolamento (14 verificações), descoberta de configuração (4 critérios),
   transporte local (4 critérios) e fluxo integrado roteirizado (6 critérios) passaram.
   Treze testes do harness passaram. Nenhum modelo real foi consultado; piloto não iniciado.
+- 2026-11-30: testes mínimos autenticados concluídos nos dois modelos; etapa integrada
+  bloqueada por revisão automática de exportação. Usuário recebeu escopo concreto
+  para autorização. Vinte testes do harness passaram; nenhuma análise de binário
+  com modelo real ou análise do piloto foi executada.

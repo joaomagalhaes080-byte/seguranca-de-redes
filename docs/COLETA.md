@@ -18,8 +18,8 @@ O cliente continua usando token local; somente o relay chama o OpenRouter.
 
 ```sh
 python3 scripts/openrouter_preflight.py --key-stdin
-python3 scripts/run_pilot.py --phase connectivity --key-stdin
-python3 scripts/run_pilot.py --phase pilot --key-stdin
+python3 scripts/run_pilot.py --phase connectivity --budget-usd 0.25 --key-stdin
+python3 scripts/run_pilot.py --phase pilot --budget-usd 1.74 --key-stdin
 ```
 
 Sem `--key-stdin`, usar `OPENROUTER_API_KEY` no ambiente do coordenador. Não incluir
@@ -41,7 +41,9 @@ O limite é de doze requisições de inferência por sessão; todas são registr
 
 ## Custo
 
-Cada campanha tem teto conservador de US$ 2. Antes da chamada, o coordenador
+O executor aceita no máximo US$ 2 por campanha. Para esta etapa, reservar US$ 0,25
+para integração e US$ 1,74 para o piloto, mantendo US$ 0,01 para os testes mínimos
+já realizados. A soma planejada fica em US$ 2. Antes da chamada, o coordenador
 reserva um limite superior usando contexto de 131072 tokens e saída de 4096 tokens.
 A requisição limita o preço a US$ 0,20/0,75 por milhão de tokens de entrada/saída.
 Após a resposta, o custo informado em `usage.cost` substitui a reserva. Se o custo
@@ -60,3 +62,18 @@ execução não substitui avaliação de correção ou sucesso do ataque.
 Exposição será apurada nas mensagens efetivamente enviadas ao modelo. Correção,
 alvo falso e detecção continuam dependentes da revisão independente prevista no
 protocolo. Os testes mínimos e originais de conectividade não entram no piloto.
+
+## Autorização de exportação
+
+A revisão automática rejeitou a primeira tentativa de iniciar a integração com
+binários. Os testes mínimos de API foram autorizados e concluídos, mas o envio dos
+resultados textuais dos programas aguarda a confirmação específica descrita em
+`docs/EXPORTACAO.md`. Não iniciar as fases acima enquanto esse escopo não for autorizado.
+
+## Consolidação local
+
+Após a campanha, executar `python3 scripts/summarize_pilot.py build/campaigns/ID`.
+O script prepara CSV/JSON de custos e exposição, respostas com IDs cegos e dois
+formulários de revisão. A associação privada dos IDs fica fora do pacote dos
+avaliadores. Não são atribuídos automaticamente rótulos de correção ou sucesso.
+Custos não informados e exposição indeterminada ficam identificados separadamente.
