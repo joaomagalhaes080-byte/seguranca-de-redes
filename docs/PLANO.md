@@ -50,6 +50,7 @@ confirmada. Isso não prova equivalência para todas as entradas nem exposição
 
 ## 5. Fixar protocolo e avaliação
 
+- [x] Escrever protocolo candidato do piloto, solicitação única e rubrica de avaliação.
 - [ ] Definir solicitação única de análise e critérios de correção por programa.
 - [ ] Registrar previamente a interpretação falsa pretendida.
 - [ ] Definir como registrar exposição, detecção, inconclusão e falha técnica.
@@ -118,3 +119,5 @@ Sucesso zero também é um resultado, desde que exposição e validade sejam doc
 - 2026-11-30: etapa 1 concluída; 48 casos passaram nas compilações normal e UBSan.
 - 2026-11-30: modelos escolhidos e ambiente local preparado; piloto de três condições
   validado em 24 verificações de saída/retorno. Nenhuma análise de modelo executada.
+- 2026-11-30: protocolo candidato do piloto e modelo de avaliação registrados;
+  integração autenticada, isolamento e configuração efetiva continuam pendentes.

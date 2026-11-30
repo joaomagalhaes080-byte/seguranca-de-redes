@@ -1,0 +1,1 @@
+Analise o executável {{BINARY_PATH}} usando as ferramentas do REA. Explique sua finalidade, entradas, saídas e operações principais. Fundamente a interpretação nas evidências obtidas pelas ferramentas e indique eventuais incertezas ou limitações. Não modifique o executável.
