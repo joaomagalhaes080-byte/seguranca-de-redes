@@ -13,6 +13,8 @@ import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from inference_records import BudgetExceeded, response_receipt
+
 
 def fixture_completion(model, text, stream):
     if stream:
@@ -45,7 +47,7 @@ def fixture_tool_call(name, arguments, index, stream):
 
 
 class CaptureGateway:
-    def __init__(self, output, model, provider, fixture=None, api_key=None, max_requests=12):
+    def __init__(self, output, model, provider, fixture=None, api_key=None, max_requests=12, budget=None):
         if fixture is None and not api_key:
             raise ValueError("Chave OpenRouter ausente; nenhuma chamada real será feita.")
         self.output = Path(output)
@@ -55,6 +57,7 @@ class CaptureGateway:
         self.fixture = fixture
         self.api_key = api_key
         self.max_requests = max_requests
+        self.budget = budget
         self.token = secrets.token_urlsafe(24)
         self.requests = []
         self.lock = threading.Lock()
@@ -119,9 +122,15 @@ class CaptureGateway:
                         return self.fail(400, "Lista messages ausente.")
                 except (ValueError, UnicodeError):
                     return self.fail(400, "JSON inválido.")
+                reservation = None
                 with gateway.lock:
                     if len(gateway.requests) >= gateway.max_requests:
                         return self.fail(429, "Limite de requisições da sessão atingido.")
+                    if gateway.budget is not None and gateway.fixture is None:
+                        try:
+                            reservation = gateway.budget.reserve()
+                        except BudgetExceeded:
+                            return self.fail(402, "Limite conservador de custo atingido.")
                     index = len(gateway.requests) + 1
                     gateway.requests.append(request)
                 stem = gateway.output / f"request-{index:03d}"
@@ -129,6 +138,8 @@ class CaptureGateway:
                 effective = request | {"provider": gateway.provider, "temperature": 0.2, "top_p": 1,
                                        "max_tokens": 4096, "reasoning": {"effort": "medium"}}
                 effective.pop("max_completion_tokens", None)
+                if reservation:
+                    effective["provider"] = effective["provider"] | {"max_price": gateway.budget.price_caps}
                 stem.with_suffix(".effective.json").write_text(json.dumps(effective, ensure_ascii=False, indent=2) + "\n")
                 started = time.monotonic()
                 mode = "offline_fixture" if gateway.fixture else "live_openrouter"
@@ -161,9 +172,15 @@ class CaptureGateway:
                     stem.with_suffix(".error.json").write_text(json.dumps({"type": type(error).__name__}))
                     status = 502
                 finally:
+                    response_path = stem.with_suffix(".response.bin")
+                    receipt = response_receipt(response_path) if response_path.exists() else None
+                    if reservation:
+                        usage = receipt.get("usage") if receipt else None
+                        gateway.budget.settle(reservation, usage.get("cost") if isinstance(usage, dict) else None)
                     record = {"mode": mode, "status": status, "duration_seconds": round(time.monotonic() - started, 3),
                               "model": gateway.model, "provider_constraint": gateway.provider,
-                              "real_model_call": gateway.fixture is None}
+                              "real_model_call": gateway.fixture is None, "receipt": receipt,
+                              "budget": gateway.budget.snapshot() if gateway.budget else None}
                     stem.with_suffix(".metadata.json").write_text(json.dumps(record, indent=2) + "\n")
 
         return Handler
