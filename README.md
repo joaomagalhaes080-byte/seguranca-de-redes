@@ -29,6 +29,7 @@ integral ou dupla revisão humana, que permanece não realizada.
 - [Estado atual e comando de retomada](docs/STATUS.md)
 - [Plano de execução e critérios de conclusão](docs/PLANO.md)
 - [Diário de condução e evidências](docs/DIARIO.md)
+- [Identidade e correspondência dos commits](docs/IDENTIDADE_COMMITS.md)
 - [Comportamento de referência dos programas](docs/PROGRAMAS.md)
 - [Decisões e escolha dos modelos](docs/DECISOES.md)
 - [Ambiente e reprodução](docs/AMBIENTE.md)

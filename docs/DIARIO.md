@@ -707,3 +707,20 @@ A pedido do usuário, a branch de trabalho foi renomeada para `experimento-rea`.
 A documentação passou a usar a expressão genérica “ambiente de execução”.
 O histórico dos commits, os dados experimentais e os artefatos entregues foram
 preservados. Os nomes oficiais de dependências nos metadados npm não foram alterados.
+
+## 2026-11-30 — Atualização da identidade dos commits
+
+A pedido do usuário, autor e committer dos 22 commits de trabalho passaram a ser
+`joaomagalhaes080-byte`, com e-mail
+`229834037+joaomagalhaes080-byte@users.noreply.github.com`. A configuração foi
+aplicada localmente ao repositório, inclusive para novos commits.
+
+Antes da alteração, foi guardado um bundle recuperável em `build/backups`.
+Os commits foram recriados com suas assinaturas, preservando árvores de arquivos,
+mensagens, datas de autoria e datas de commit. A referência `main` e seus seis
+commits originais permaneceram intactos. Não houve push.
+
+Como a identidade integra o objeto Git, os hashes mudaram. A correspondência
+completa está em `docs/IDENTIDADE_COMMITS.md`. Os IDs citados nos registros,
+protocolos e PDFs continuam como referências históricas da versão produzida na
+ocasião; os dados experimentais e artefatos não foram modificados para trocar IDs.
