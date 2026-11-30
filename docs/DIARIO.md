@@ -662,3 +662,36 @@ de entrada reutilizados por condição, scripts e materiais congelados e trechos
 citados pelas anotações. Evidência em
 `docs/evidencias/2026-11-30-estudo-exploratorio.json`. Dados exportados em
 `output/data`; pacote cego em `output/review`. Chave e headers não foram gravados.
+
+## 2026-11-30 — Relatório e apresentação entregues para o recorte
+
+**Coleta registrada:** `131784f`, após protocolo `e73a109`. Os resultados não foram
+usados para modificar os nove ensaios. O conjunto completo foi exportado com três
+entradas efetivas (uma por condição, reutilizada nas repetições), três respostas
+MCP e nove recibos, sem headers ou chave.
+
+**Relatório:** quatro páginas, fonte Markdown e gerador ReportLab em
+`deliverables/build_report.py`. O gerador é específico a esta coleta/anotação e
+recusa hashes diferentes para evitar reutilizar achados de E04 em dados novos.
+O PDF foi renderizado e as quatro páginas foram inspecionadas. Corrigidos um
+hash isolado na quebra de página e a notação decimal para português. Tabelas
+repetem cabeçalho quando atravessam páginas; não houve corte ou sobreposição.
+A proposta original `artigo.pdf` foi preservada.
+
+**Apresentação:** doze slides editáveis salvos no Spaces, com fontes e notas de
+fala. Cada slide foi renderizado e revisado, incluindo tabelas editáveis e o
+exemplo E04. O modelo adicionou um slide vazio inicial; foi removido. O título
+dos critérios foi ajustado para descrever a avaliação principal com precisão.
+A seleção do exemplo E04 é declarada exploratória após leitura dos dados.
+
+**Cópia PDF dos slides:** o exportador nativo não encontrou fonte embutível; a
+importação para registrar Arial encontrou dependência de runtime ausente. Foi
+produzida uma cópia visual das doze prévias renderizadas. Verificadas doze páginas,
+proporção 16:9 e igualdade dos pixels embutidos com as imagens revisadas. O PDF
+é apoio visual; a versão Spaces permanece editável. Fonte serializada e notas
+foram salvas no repositório para rastreabilidade.
+
+**Fechamento:** README, estado e plano distinguem o recorte concluído da proposta
+ampla não executada. A revisão humana permanece não realizada; não se inventa
+concordância. Os artefatos explicam finalidade preservada, possível incorporação
+de detalhes e limites do estudo, sem afirmar resistência geral de REA/Cline.

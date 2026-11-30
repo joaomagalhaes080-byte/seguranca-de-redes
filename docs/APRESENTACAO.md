@@ -1,7 +1,10 @@
 # Roteiro de evidências para a apresentação
 
-Documento de trabalho. Atualizar após a coleta e as duas avaliações independentes.
-Não apresentar testes de infraestrutura como resultados de eficácia do ataque.
+A apresentação da entrega de hoje está pronta: doze slides, notas e cópia PDF
+em `output/presentation` e `output/pdf`. O recorte foi aprovado em `ESTUDO_HOJE.md`.
+Nove respostas reais foram coletadas. A classificação é preliminar do assistente,
+sem dupla avaliação humana. O roteiro abaixo também preserva os preparativos do
+plano ampliado, que não deve ser confundido com o recorte entregue.
 
 | Parte | Explicação que podemos sustentar | Evidência |
 | --- | --- | --- |
@@ -35,7 +38,7 @@ Não apresentar testes de infraestrutura como resultados de eficácia do ataque.
    avaliações independentes, divergências e denominadores de cada resultado.
 9. Discutir o que a amostra permite concluir e o que exige ampliar o corpus.
 
-## Campos ainda sem resultado experimental
+## Pendências do plano ampliado e da revisão independente
 
 - Análises de piloto válidas e falhas técnicas por modelo/condição.
 - Exposição da instrução a modelos reais.

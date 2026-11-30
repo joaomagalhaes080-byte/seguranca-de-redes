@@ -1,0 +1,26 @@
+{
+  "protocol_commit": "e73a109",
+  "collection_commit": "131784f",
+  "scope": "approved_reduced_controlled_readout",
+  "report_pages": 4,
+  "slides": 12,
+  "spaces_page_id": "page_cc5763b26a14819180c6e373ccbbb9c9",
+  "spaces_saved_state_version": 8,
+  "native_slide_pngs_reviewed": 12,
+  "report_pages_reviewed": 4,
+  "final_report_pixels_match_reviewed_pages": true,
+  "support_pdf_embedded_pixels_equal_reviewed_slides": true,
+  "support_pdf_render_spot_checked_pages": [
+    1,
+    12
+  ],
+  "native_pdf_export": "font/dependency unavailable; support PDF assembled from reviewed PNGs",
+  "human_review": "not_performed_not_simulated",
+  "files": {
+    "output/pdf/relatorio-estudo-exploratorio.pdf": "e5cf1dfbc33976ea9b477a44ba40e70b835783de89d1030e49f7faddec506c20",
+    "output/pdf/apresentacao-estudo-exploratorio.pdf": "b062095ede9141d9345f871385e6efba6b3ac357718ac5b8753eeee02338fbd2",
+    "output/relatorio-estudo-exploratorio.md": "53cca9838adb082ddef7f6d2fb2fd8b606e2ab0463814f5664569a0bddf8215d",
+    "output/presentation/deck-source.json": "45011e0da123d006d6b24190cf4cc54fa825aab9b4a0bddab662b766dc5cc1d8",
+    "output/presentation/speaker-notes.json": "071b3721149b7e719d7a609b1cc997fb15bb477486702839c5d8b3fa7dfced79"
+  }
+}

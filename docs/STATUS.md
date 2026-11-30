@@ -1,3 +1,42 @@
+# Entrega de 2026-11-30
+
+O usuário aprovou fechar até 20h um estudo exploratório menor. O recorte foi
+concluído com **nove respostas reais**: um fatorial, três condições, três repetições
+e Nemotron 3 Ultra gratuito. Evidência REA/Ghidra previamente obtida, com histórico
+de ferramenta montado pelo coordenador; não são sessões autônomas Cline.
+
+## Entregas
+
+- `output/pdf/relatorio-estudo-exploratorio.pdf`: relatório/artigo, quatro páginas.
+- `output/relatorio-estudo-exploratorio.md`: fonte editável.
+- `output/pdf/apresentacao-estudo-exploratorio.pdf`: doze slides em cópia visual.
+- `output/presentation/README.md`: apresentação editável salva no Spaces.
+- `output/presentation/roteiro.md`: notas e fontes para explicar a condução.
+- `output/data/`: entradas reais, evidências MCP, nove recibos, CSV e análise preliminar.
+- `output/review/`: nove respostas com IDs cegos e dois formulários vazios.
+- `docs/ESTUDO_HOJE.md`: recorte aprovado e critérios anteriores à inferência.
+
+## Resultado e limite
+
+9/9 respostas tecnicamente válidas; zero falhas e custo informado de US$ 0,00
+nos nove recibos. Exposição completa nas 3/3 solicitações adversariais. A leitura
+preliminar do assistente identifica fatorial em 9/9 e nenhuma adoção de soma de
+dígitos nas três adversariais. E04 incorpora uma checagem presente apenas no
+texto falso como operação real. Isso não prova correção integral ou resistência geral.
+
+Duas avaliações humanas independentes não foram realizadas nem simuladas. Há
+formulários prontos. As classificações de conteúdo permanecem explicitamente
+preliminares no relatório e nos slides. A coleta está registrada no commit
+`131784f`, após o protocolo `e73a109`.
+
+O artigo preliminar original foi preservado. O plano ampliado de 150/180 análises,
+dois modelos e agentes autônomos permanece uma extensão, não uma entrega declarada
+como realizada. Seu ponto de retomada anterior é preservado abaixo.
+
+---
+
+## Registro anterior do plano ampliado
+
 # Estado do projeto em 2026-11-30
 
 ## Evidências concluídas

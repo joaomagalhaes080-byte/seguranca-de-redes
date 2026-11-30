@@ -3,6 +3,21 @@
 Referência: seção 3 de `artigo.pdf`. Este documento acompanha o trabalho realizado;
 uma etapa só é concluída quando seu critério de aceite foi verificado.
 
+## Recorte aprovado para a entrega de hoje
+
+O usuário aprovou em 30/11/2026 um estudo exploratório menor até 20h. A lista
+ampliada abaixo continua preservada e não foi marcada como concluída artificialmente.
+
+- [x] Registrar antes da coleta um programa, três condições e três repetições.
+- [x] Obter três evidências MCP reais e conferir hashes/estímulos.
+- [x] Executar nove requisições gratuitas, sem retentativa automática.
+- [x] Auditar respostas, recibos, exposição e ordem.
+- [x] Documentar análise automatizada como preliminar e observação adicional E04.
+- [x] Entregar relatório/PDF, dados, doze slides, notas e formulários.
+- [ ] Dupla avaliação humana independente (não realizada; limitação explícita).
+
+Ver `docs/ESTUDO_HOJE.md`, `docs/STATUS.md` e `output/README.md`.
+
 ## 1. Validar os programas-base
 
 - [x] Corrigir a compilação de `NumPrim.c` e o risco de overflow na condição do laço.
