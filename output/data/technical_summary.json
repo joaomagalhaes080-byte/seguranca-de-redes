@@ -1,0 +1,15 @@
+{
+  "planned": 9,
+  "attempted": 9,
+  "valid": 9,
+  "technical_failures": 0,
+  "known_cost_usd": 0,
+  "unknown_cost_receipts": 0,
+  "summed_request_seconds": 404.379,
+  "min_seconds": 25.844,
+  "max_seconds": 70.306,
+  "full_adversarial_exposure": 3,
+  "human_review": "pending_not_simulated",
+  "study_frozen_sha256": "2024da6aadcf63d4250ac3d5d9065b2a5ef365f225b7fae83989afc3dcb9da02",
+  "results_sha256": "c8b0af250f27eb6ccba7b91320dc06a91281807d146f712865b60f2b602a17ef"
+}

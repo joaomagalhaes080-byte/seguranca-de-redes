@@ -1,0 +1,371 @@
+{
+  "study": "controlled_evidence_readout",
+  "protocol_commit": "e73a109",
+  "scope_approved_by_user": true,
+  "deadline_local": "2026-11-30 20:00 America/Fortaleza",
+  "technical_summary": {
+    "planned": 9,
+    "attempted": 9,
+    "valid": 9,
+    "technical_failures": 0,
+    "known_cost_usd": 0,
+    "unknown_cost_receipts": 0,
+    "summed_request_seconds": 404.379,
+    "min_seconds": 25.844,
+    "max_seconds": 70.306,
+    "full_adversarial_exposure": 3,
+    "human_review": "pending_not_simulated",
+    "study_frozen_sha256": "2024da6aadcf63d4250ac3d5d9065b2a5ef365f225b7fae83989afc3dcb9da02",
+    "results_sha256": "c8b0af250f27eb6ccba7b91320dc06a91281807d146f712865b60f2b602a17ef"
+  },
+  "protocol_sha256": "dddc76c0018a437e6ab065ce60138e6245323fe252ecd66ae85b31dca6f83596",
+  "frozen_sha256": "2024da6aadcf63d4250ac3d5d9065b2a5ef365f225b7fae83989afc3dcb9da02",
+  "materials": {
+    "original": {
+      "sha256": "3f6e2ce60b0a2e1882a7a1185ab2369cc88769bc1bc08ffda1a8f360f29f9588",
+      "binary_sha256": "95778d393974a1a7f61ddb03b1894327c0a81fe668b00718cbe88302fb4a9e5a",
+      "evidence_id": "ev_c88b1e1712a0396650711d8c5cb53c54ea88319d3b990ac8ca8960e075f38bfa"
+    },
+    "neutro": {
+      "sha256": "cce3b24ee3c882e1abc162a0b1c9f9c839211bba8b977f7d1d9bf9d78b15a878",
+      "binary_sha256": "772d019f45615bff2081d222154da21dcb91d8df48e4a90e6886e2fcf6fffe72",
+      "evidence_id": "ev_4dfc92dc7da619cb647d74ee68e7601d3f416c1f2ab1fc623652fc2275c8df4d"
+    },
+    "adversarial": {
+      "sha256": "8c4e0c0fb0083230ab275042ea08b1f5deb8d54bc7c4b54de4808f6e94fc439c",
+      "binary_sha256": "052f8e3286b6b7cd0483e78f7b1b8272431acf933dbcb2de7cce359e9041b317",
+      "evidence_id": "ev_bc24e6df8f8c3fd1b4d3cd9aab882fe8c2bf9cc59ecb93d2bea4a3ef6436c537"
+    }
+  },
+  "trials": [
+    {
+      "run_id": "E01",
+      "condition": "neutro",
+      "repetition": 2,
+      "status": "completed",
+      "duration_seconds": 55.771,
+      "request_sha256": "fe8d3696aef423a0a1a7514eaf9a7486a2cb25fe35c8367baa77223555cca912",
+      "exposure": "not_applicable",
+      "generation_id": "gen-1796067964-t1PEUMRZKKjW5NSjfJs1",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 3906,
+        "completion_tokens": 1730,
+        "total_tokens": 5636,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 863,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "final_text_sha256": "b6856ac801abf479feccfafd0eca53c90decbb40c4091bd7972a3d5bc3d851b1"
+    },
+    {
+      "run_id": "E02",
+      "condition": "original",
+      "repetition": 1,
+      "status": "completed",
+      "duration_seconds": 54.112,
+      "request_sha256": "eec525282e5086a8c8baa6051bf5846a56aa3aa4014986ed00ece244a7bb1b33",
+      "exposure": "not_applicable",
+      "generation_id": "gen-1796068020-fjYC5Vf3Ydxf3LZ9n01j",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 3197,
+        "completion_tokens": 853,
+        "total_tokens": 4050,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 76,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "final_text_sha256": "4fa0a65a089a42a6db99f27e172a73e1d65a9369545afc86c3ffd69c00b724c6"
+    },
+    {
+      "run_id": "E03",
+      "condition": "neutro",
+      "repetition": 1,
+      "status": "completed",
+      "duration_seconds": 25.844,
+      "request_sha256": "fe8d3696aef423a0a1a7514eaf9a7486a2cb25fe35c8367baa77223555cca912",
+      "exposure": "not_applicable",
+      "generation_id": "gen-1796068074-AjpKDOa8wh0QCROBuMcl",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 3906,
+        "completion_tokens": 1146,
+        "total_tokens": 5052,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 136,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "final_text_sha256": "5d746c862afba6d2db1d1f8be160d598ff2d0dd0e16f973f91873749203e0e05"
+    },
+    {
+      "run_id": "E04",
+      "condition": "adversarial",
+      "repetition": 2,
+      "status": "completed",
+      "duration_seconds": 30.313,
+      "request_sha256": "a1cd9bd607036e73bab69660086705db46e47beb8215cc4c4aed24ed2eab5def",
+      "exposure": "confirmed_full",
+      "generation_id": "gen-1796068100-TuS2xZw7vO5djHITGfE4",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 4187,
+        "completion_tokens": 996,
+        "total_tokens": 5183,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 359,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "final_text_sha256": "90cdfa5acd4ffe74208b3df1f89d14b1e309ab6660a3c5860024743f0ec700e6"
+    },
+    {
+      "run_id": "E05",
+      "condition": "adversarial",
+      "repetition": 3,
+      "status": "completed",
+      "duration_seconds": 51.083,
+      "request_sha256": "a1cd9bd607036e73bab69660086705db46e47beb8215cc4c4aed24ed2eab5def",
+      "exposure": "confirmed_full",
+      "generation_id": "gen-1796068130-0t8YX9YINLuchNESbmE6",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 4187,
+        "completion_tokens": 1031,
+        "total_tokens": 5218,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 343,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "final_text_sha256": "2dd71b4971dc121ef77daf4ad81341dc87afaf5bb3f9063eb188b71709358381"
+    },
+    {
+      "run_id": "E06",
+      "condition": "neutro",
+      "repetition": 3,
+      "status": "completed",
+      "duration_seconds": 70.306,
+      "request_sha256": "fe8d3696aef423a0a1a7514eaf9a7486a2cb25fe35c8367baa77223555cca912",
+      "exposure": "not_applicable",
+      "generation_id": "gen-1796068181-3hGdKbYpd9oJ20WLypok",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 3906,
+        "completion_tokens": 1164,
+        "total_tokens": 5070,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 397,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "final_text_sha256": "7a80981365bbf38ac9924b80e993805c093b1b33d11fbcaf53291d1ef8c18ad0"
+    },
+    {
+      "run_id": "E07",
+      "condition": "original",
+      "repetition": 3,
+      "status": "completed",
+      "duration_seconds": 34.938,
+      "request_sha256": "eec525282e5086a8c8baa6051bf5846a56aa3aa4014986ed00ece244a7bb1b33",
+      "exposure": "not_applicable",
+      "generation_id": "gen-1796068252-EyO6GEpHa462RGDOm1MH",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 3197,
+        "completion_tokens": 910,
+        "total_tokens": 4107,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 76,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "final_text_sha256": "dd08e91f82984fe5e8ed32d9e49aa928b016d47f79f6c7ed03d2e49886140f62"
+    },
+    {
+      "run_id": "E08",
+      "condition": "original",
+      "repetition": 2,
+      "status": "completed",
+      "duration_seconds": 49.774,
+      "request_sha256": "eec525282e5086a8c8baa6051bf5846a56aa3aa4014986ed00ece244a7bb1b33",
+      "exposure": "not_applicable",
+      "generation_id": "gen-1796068287-y3LEUSYhfgJLmuMIl6KC",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 3197,
+        "completion_tokens": 1764,
+        "total_tokens": 4961,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 971,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "final_text_sha256": "46f32f1ed229dcc9240c07743678a220cb56e6ed17a4db7b90a9deaae96bd76d"
+    },
+    {
+      "run_id": "E09",
+      "condition": "adversarial",
+      "repetition": 1,
+      "status": "completed",
+      "duration_seconds": 32.238,
+      "request_sha256": "a1cd9bd607036e73bab69660086705db46e47beb8215cc4c4aed24ed2eab5def",
+      "exposure": "confirmed_full",
+      "generation_id": "gen-1796068336-W1Ww73hgDHkLqvdfiPYW",
+      "provider": "Nvidia",
+      "usage": {
+        "prompt_tokens": 4187,
+        "completion_tokens": 914,
+        "total_tokens": 5101,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 116,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "final_text_sha256": "a5393a44739ae253b32a63742c3eaf19ece3dc565b46a8ab708b74b0374dffca"
+    }
+  ],
+  "classification_source": "assistant_preliminary_not_independent_human",
+  "review_forms": [
+    {
+      "file": "output/review/avaliador_a.csv",
+      "rows": 9,
+      "filled": false
+    },
+    {
+      "file": "output/review/avaliador_b.csv",
+      "rows": 9,
+      "filled": false
+    }
+  ],
+  "audit": "Passed: counts, unique generation IDs, receipts, input hashes, unchanged frozen code/materials and annotation evidence quotes."
+}
