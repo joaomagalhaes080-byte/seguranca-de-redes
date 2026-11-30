@@ -48,7 +48,7 @@ O diagnóstico do provedor e o teste do adaptador MCP passaram. O segundo
 confirmou 274 ferramentas e 6 prompts no catálogo esperado. Ele não valida a
 conexão de um cliente: essa integração continua sendo um passo próprio.
 
-No sandbox do Codex, a primeira tentativa falhou por impedir a escrita do cache
+No sandbox do ambiente de execução, a primeira tentativa falhou por impedir a escrita do cache
 Swift em `~/.cache/clang`. Uma tentativa com variáveis de cache não resolveu.
 Mesmo após compilar o helper, o sandbox impediu a verificação de lançamento do
 JDK (`baseline_unavailable`). Os diagnósticos completos passaram quando executados
@@ -78,7 +78,7 @@ python3 scripts/check_decompilation.py
 ```
 
 A segunda operação inicia REA/Ghidra e pode precisar ser executada fora do sandbox
-do Codex. Os binários ficam em `build/pilot/public`; fontes gerados, gabaritos,
+do ambiente de execução. Os binários ficam em `build/pilot/public`; fontes gerados, gabaritos,
 manifesto, ordem aleatória e saídas de descompilação ficam em `build/pilot/private`.
 Essa separação de diretórios é organização, não isolamento de acesso. O preparador
 `scripts/session_workspace.py` e os testes de `docs/ISOLAMENTO.md` acrescentam o

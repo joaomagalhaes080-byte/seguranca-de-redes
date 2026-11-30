@@ -13,8 +13,8 @@ de cada etapa (`git log --oneline`).
 de agente registrado, e o artigo preliminar ainda não versionado. A pasta
 `codigos/Código 1` contém apenas uma quebra de linha.
 
-**Decisão:** preservar o artigo como referência, trabalhar na branch
-`codex/experimento-rea` e registrar critérios de aceite para as dez etapas.
+**Decisão:** preservar o artigo como referência, trabalhar em uma branch dedicada
+ao experimento e registrar critérios de aceite para as dez etapas.
 
 **Artefatos:** `artigo.pdf`, `README.md`, `docs/PLANO.md` e `.gitignore`.
 
@@ -700,3 +700,10 @@ de detalhes e limites do estudo, sem afirmar resistência geral de REA/Cline.
 Os PDFs foram classificados como binários no Git para preservar sua estrutura
 interna sem alertas de whitespace; não foram editados como texto. O manifesto e
 o pacote foram conferidos após o ajuste de uma linha em branco nas notas.
+
+## 2026-11-30 — Padronização da nomenclatura
+
+A pedido do usuário, a branch de trabalho foi renomeada para `experimento-rea`.
+A documentação passou a usar a expressão genérica “ambiente de execução”.
+O histórico dos commits, os dados experimentais e os artefatos entregues foram
+preservados. Os nomes oficiais de dependências nos metadados npm não foram alterados.
