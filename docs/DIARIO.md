@@ -724,3 +724,17 @@ Como a identidade integra o objeto Git, os hashes mudaram. A correspondência
 completa está em `docs/IDENTIDADE_COMMITS.md`. Os IDs citados nos registros,
 protocolos e PDFs continuam como referências históricas da versão produzida na
 ocasião; os dados experimentais e artefatos não foram modificados para trocar IDs.
+
+## 2026-11-30 — Publicação da branch
+
+O usuário solicitou o push. A primeira tentativa foi recusada pelo GitHub com
+HTTP 403 porque a credencial ativa não tinha permissão no repositório. O usuário
+concluiu a autenticação oficial pelo navegador, e a conta
+`joaomagalhaes080-byte` foi confirmada antes de publicar.
+
+Foi configurado somente neste repositório o uso das credenciais do GitHub CLI.
+A branch `experimento-rea` foi publicada em `origin`, com acompanhamento de
+`origin/experimento-rea`, sem force push, merge ou criação de pull request.
+O primeiro commit publicado foi `8906919`; os hashes remotos foram conferidos.
+A `main` permaneceu em `34d1013`. Nenhum token ou código temporário de autenticação
+foi incluído nos arquivos do projeto.

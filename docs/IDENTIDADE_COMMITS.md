@@ -9,7 +9,8 @@ Em 2026-11-30, a identidade dos 22 commits de trabalho foi atualizada a pedido d
 
 Árvores de arquivos, mensagens e datas dos 22 commits foram preservadas. As assinaturas
 foram recriadas pelo Git com a configuração de assinatura existente. Os seis commits
-originais da main, de outros trabalhos, não foram reescritos. Nenhum push foi realizado.
+originais da main, de outros trabalhos, não foram reescritos. Naquele momento,
+nenhum push havia sido realizado. A publicação posterior está registrada no diário.
 
 Os registros experimentais, protocolos congelados, PDFs e seus hashes permanecem
 inalterados. Referências históricas aos IDs anteriores identificam a versão registrada
