@@ -61,7 +61,7 @@ em uma área de trabalho nova, para não informar condição ou função pelo no
 
 ## Pré-condições para iniciar as 12 sessões
 
-- Acesso aos dois candidatos gratuitos e confirmação das rotas Google AI Studio/NVIDIA
+- Acesso aos dois candidatos gratuitos e confirmação das rotas NVIDIA
   sem fallback, conforme `experiment/pilot.json` e `docs/COLETA.md`. Os testes pagos
   anteriores na DeepInfra não validam essas novas rotas.
 - Registro dos parâmetros efetivamente enviados pelo cliente, incluindo reasoning,

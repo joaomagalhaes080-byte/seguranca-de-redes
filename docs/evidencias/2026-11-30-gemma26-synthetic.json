@@ -1,0 +1,46 @@
+{
+  "stage": "synthetic_free_candidate",
+  "model": "google/gemma-4-26b-a4b-it:free",
+  "http_status": 429,
+  "binary_data_exported": false,
+  "endpoint": {
+    "name": "Google AI Studio | google/gemma-4-26b-a4b-it-20260403:free",
+    "provider_name": "Google AI Studio",
+    "tag": "google-ai-studio",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0",
+      "discount": 0
+    },
+    "supported_parameters": [
+      "reasoning",
+      "include_reasoning",
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "seed",
+      "response_format",
+      "tools",
+      "tool_choice"
+    ]
+  },
+  "response": {
+    "id": null,
+    "provider": null,
+    "model": null,
+    "usage": null,
+    "error": {
+      "message": "Provider returned error",
+      "code": 429,
+      "metadata": {
+        "raw": "google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+        "provider_name": "Google AI Studio",
+        "is_byok": false,
+        "provider_error_code": "429",
+        "limit_source": "upstream_provider_shared_pool",
+        "remedy_hint": "Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."
+      }
+    },
+    "choices": null
+  }
+}

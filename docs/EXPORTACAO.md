@@ -2,8 +2,9 @@
 
 ## Destino e finalidade
 
-OpenRouter, com inferência restrita a Google AI Studio (`google/gemma-4-31b-it:free`)
-e NVIDIA (`nvidia/nemotron-3-ultra-550b-a55b:free`). Finalidade: duas verificações de integração com o original
+OpenRouter, com inferência restrita à NVIDIA: `nvidia/nemotron-3.5-lightning:free`
+(endpoint `nvidia/nvfp4`) e `nvidia/nemotron-3-ultra-550b-a55b:free`.
+Finalidade: duas verificações de integração com o original
 e doze análises do piloto (original, neutro e adversarial de fatorial).
 
 ## Conteúdo das requisições
@@ -48,3 +49,8 @@ para os provedores gratuitos acima, e a autorização específica foi novamente
 solicitada com esses destinos e o mesmo conteúdo. O usuário respondeu em
 2026-11-30: “Autorizo esse envio usando somente modelos gratuitos”. O escopo atual
 está autorizado; a condição de gratuidade permanece obrigatória.
+
+Após HTTP 429 nas duas variantes Gemma, a configuração candidata passou a usar
+somente NVIDIA, dentro dos destinos já autorizados. A substituição e as tentativas
+de integração anteriores são preservadas no diário. Nenhuma análise do piloto
+foi usada para escolher modelos ou modificar o estímulo.

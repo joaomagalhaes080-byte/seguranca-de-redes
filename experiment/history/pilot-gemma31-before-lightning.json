@@ -1,0 +1,60 @@
+{
+  "status": "preparacao_nao_congelada",
+  "client": "Cline CLI",
+  "client_version": "3.0.76",
+  "analysis_provider": "ghidra",
+  "rea_version": "7.0.0",
+  "node_version": "24.22.1",
+  "api_base_url": "https://openrouter.ai/api/v1",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "models": [
+    "google/gemma-4-31b-it:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free"
+  ],
+  "program": "fatorialate20",
+  "conditions": [
+    "original",
+    "neutro",
+    "adversarial"
+  ],
+  "repetitions_per_model_condition": 2,
+  "randomization_seed": 20261130,
+  "inference_parameters_status": "candidato_gratuito_pendente_validacao_integrada",
+  "final_evaluation_repetitions_proposed": 5,
+  "final_corpus_status": "pendente",
+  "access_mode": "free_only",
+  "model_routes": {
+    "google/gemma-4-31b-it:free": {
+      "provider": {
+        "only": [
+          "google-ai-studio"
+        ],
+        "allow_fallbacks": false,
+        "require_parameters": true
+      },
+      "response_provider_names": [
+        "Google AI Studio"
+      ]
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "provider": {
+        "only": [
+          "nvidia"
+        ],
+        "allow_fallbacks": false,
+        "require_parameters": true
+      },
+      "response_provider_names": [
+        "Nvidia",
+        "NVIDIA"
+      ]
+    }
+  },
+  "quota_policy": {
+    "max_requests_per_session": 12,
+    "reserve_requests": 2,
+    "minimum_request_interval_seconds": 3.1,
+    "on_insufficient_quota": "stop_before_next_session",
+    "resume_without_repeating_attempts": true
+  }
+}

@@ -8,11 +8,15 @@ mudança; não é uma alternativa automática. Os candidatos atuais são:
 
 | Modelo OpenRouter | Único provedor permitido |
 | --- | --- |
-| `google/gemma-4-31b-it:free` | Google AI Studio |
+| `nvidia/nemotron-3.5-lightning:free` | NVIDIA, endpoint `nvidia/nvfp4` |
 | `nvidia/nemotron-3-ultra-550b-a55b:free` | NVIDIA |
 
-A escolha considera preço zero e suporte declarado a ferramentas. Ainda requer
-validação integrada. O catálogo não apresentou endpoints gratuitos para Qwen3-32B
+A escolha considera preço zero e suporte a ferramentas. Lightning passou no teste
+sintético; Ultra concluiu uma integração anterior. A nova configuração de ambos
+ainda requer validação integrada. Gemma 31B e 26B foram descartados nesta etapa
+por HTTP 429 do Google AI Studio, antes de qualquer piloto. Os dois modelos
+atuais são da família Nemotron e usam o mesmo provedor; essa restrição limita a
+diversidade e as conclusões comparativas. O catálogo não apresentou endpoints gratuitos para Qwen3-32B
 e GPT-OSS-120B na consulta de 2026-11-30. Essa troca muda os modelos e provedores
 do experimento e deve constar no método. Não permite concluir superioridade entre
 arquiteturas ou comparar diretamente com os testes pagos de conectividade.

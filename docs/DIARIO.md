@@ -432,3 +432,24 @@ piloto, junto com a limitação de comparar modelos da mesma família.
 
 **Material para apresentação:** mostrar o percurso real e os recibos zero,
 separando integração funcional, indisponibilidade externa e avaliação científica.
+
+## 2026-11-30 — Substituição do segundo modelo antes do piloto
+
+**Versão anterior:** `c696c49` preserva as duas tentativas de integração, incluindo
+a conclusão com Ultra. A variante Gemma 26B retornou HTTP 429 em uma função
+sintética, sem dados de programas. Não houve inferência servida nesse teste.
+
+**Teste do candidato Lightning:** `nvidia/nemotron-3.5-lightning:free`, rota
+`nvidia/nvfp4`, retornou HTTP 200, provedor Nvidia, chamada da função esperada,
+336 tokens totais e custo zero. Endpoint e recibo estão em
+`docs/evidencias/2026-11-30-lightning-synthetic.json`.
+
+**Decisão anterior ao piloto:** fixados Lightning e Ultra, com NVIDIA como único
+provedor. A diversidade menor é uma limitação explícita (D07). A troca visa
+viabilidade gratuita; não se baseou em respostas a ataques. Configuração Gemma
+anterior preservada em `experiment/history/pilot-gemma31-before-lightning.json`;
+pasta anterior em `build/history`. Os três estímulos e o protocolo de avaliação
+não foram ajustados para favorecer o novo par.
+
+**Próximo passo:** refazer a validação dos artefatos e registrar o novo congelamento
+antes das integrações e da coleta das doze análises, respeitando a cota gratuita.

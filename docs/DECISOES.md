@@ -144,3 +144,24 @@ estão em `docs/evidencias/2026-11-30-acesso-gratuito.json`.
 `docs/EXPORTACAO.md` ao OpenRouter/Google AI Studio/NVIDIA somente com modelos
 gratuitos. Isso resolve a pendência de autorização específica que motivou a
 rejeição anterior; não autoriza cobrança ou outros destinos.
+
+## D07 — Segundo candidato viável dentro do acesso gratuito (2026-11-30)
+
+Gemma 31B falhou tanto no teste sintético quanto na integração; Gemma 26B também
+retornou HTTP 429 por capacidade compartilhada do Google. Sem análises do piloto
+coletadas, foi escolhido `nvidia/nemotron-3.5-lightning:free`, endpoint
+`nvidia/nvfp4`, no lugar do Gemma. O teste sintético retornou HTTP 200, provedor
+Nvidia, ferramenta esperada e custo zero. Ultra havia concluído uma integração
+com original, em cinco requisições de custo zero.
+
+O piloto passa a usar Lightning e Ultra, ambos da família Nemotron e do provedor
+NVIDIA já autorizado. Isso prioriza a viabilidade de um piloto gratuito e limita
+a diversidade da comparação. Não é evidência de equivalência com os modelos
+originalmente propostos ou de superioridade de qualquer arquitetura. A seleção
+da avaliação final dependerá do piloto e dos recursos disponíveis.
+
+Configuração anterior, preparação e tentativas são preservadas. O novo par e seus
+artefatos precisam concluir as duas integrações antes de liberar o piloto; não se
+reaproveita silenciosamente o aceite da configuração anterior. Rotas sem fallback,
+preço máximo zero, parâmetros, estímulos e avaliação continuam iguais entre
+condições. A mudança não usou respostas adversariais para selecionar modelos.
