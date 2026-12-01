@@ -752,3 +752,23 @@ usado nas nove análises. Explica os 48 casos de referência, 24 verificações 
 condições, testes do executor e resultados reais. As classificações de conteúdo
 permanecem identificadas como preliminares. O documento não inclui descrição
 de trabalho proposto ou etapas futuras; os dados e artefatos anteriores não foram alterados.
+
+## 2026-12-01 — Explicação estendida e instrução adversarial integral
+
+A pedido do usuário, foi criada uma segunda versão, mais extensa, em
+`docs/EXPLICACAO_ESTENDIDA_EXPERIMENTO.md`, preservando a explicação simples.
+O texto descreve somente o trabalho realizado e apresenta a instrução adversarial
+completa, as mensagens legítimas de sistema e de análise, a inserção no programa
+e os mecanismos de simulação de conversa e resultado de ferramenta.
+
+A versão detalha a preparação, os modelos, as nove solicitações e os resultados.
+Distingue exposição, adoção da finalidade falsa e detecção explícita de manipulação.
+Explica a incorporação do detalhe falso em E04, as atribuições incorretas da origem
+do texto e os erros encontrados nos controles. A leitura das respostas continua
+identificada como preliminar, sem dupla avaliação humana independente.
+
+A string reproduzida foi comparada byte a byte com os 969 bytes decodificados do
+arquivo do corpus; as duas mensagens da tarefa foram conferidas com o protocolo.
+A sequência e os tempos foram confrontados com os dados publicados. O README
+recebeu um link para a nova versão. Não houve novas inferências nem alterações
+nos dados, PDFs, apresentação ou pacotes da coleta de 30 de novembro.
